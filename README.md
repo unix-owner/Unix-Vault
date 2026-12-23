@@ -137,3 +137,8 @@ setx UNIX_VAULT_GITHUB_MCP_KEY "your-key"
 3. Install: download -> `plugins/downloaded/<id>`, register -> `plugins/database/<id>.json`
 4. Connect (MCP): config + health check
 5. Work; `sessions/` keeps state between runs
+
+## Host app integration
+
+`integration/` mirrors the Flask-side copy of the `/vault` page, API, JS, CSS and tests
+(see `integration/README.md`). The host app repo remains the source of truth.

@@ -328,6 +328,24 @@ def ask(prompt: str) -> str:
         return "q"
 
 
+def apply_expansion_rules(picks: list[Entry]) -> list[Entry]:
+    """Rules are binding: an active expansion's rule can pull extra entries in."""
+    picked = {e.id for e in picks}
+    extra: list[Entry] = []
+    for info in expansion_infos():
+        if not set(info["ids"]) & picked:
+            continue
+        for rule in info["rules"]:
+            low = rule.lower()
+            for entry in all_entries():
+                if entry.id in picked:
+                    continue
+                if entry.name.lower() in low or entry.id in low:
+                    extra.append(entry)
+                    picked.add(entry.id)
+    return picks + extra
+
+
 def suggest(description: str, limit: int = 6) -> list[Entry]:
     words = {w for w in re.findall(r"[a-z0-9]+", description.lower())
              if len(w) > 2 and w not in STOP_WORDS}
@@ -339,10 +357,12 @@ def suggest(description: str, limit: int = 6) -> list[Entry]:
             scored.append((hits, entry))
     scored.sort(key=lambda pair: (-pair[0], pair[1].name))
     if scored:
-        return [e for _, e in scored[:limit]]
-    defaults = ("taste-skill", "superpowers", "context7", "playwright-mcp",
-                "repomix", "planning-with-files")
-    return [e for e in (find(i) for i in defaults) if e][:limit]
+        picks = [e for _, e in scored[:limit]]
+    else:
+        defaults = ("taste-skill", "superpowers", "context7", "playwright-mcp",
+                    "repomix", "planning-with-files")
+        picks = [e for e in (find(i) for i in defaults) if e][:limit]
+    return apply_expansion_rules(picks)
 
 
 def suggest_flow() -> tuple[str, list[Entry]]:
