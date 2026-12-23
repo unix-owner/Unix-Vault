@@ -6,26 +6,26 @@ Local home for the Unix Vault plugin system: catalogs, installed plugins, expans
 
 ```
 Unix Vault\
-├─ vault.py                    CLI + interactive menu (stdlib only)
-├─ vault.json                  config: paths, catalogs, version
-├─ plugins.txt                 MASTER catalog (90 entries)
-├─ agent.md                    global agent instructions
-├─ rules.md                    global rules / constraints
-├─ skill.md                    default skill injected into sessions
-├─ templates\                  scaffolding for `vault new`
-├─ expansions\
-│  ├─ expansion rules.txt      what an expansion may contain
-│  └─ expansion database\      one file per expansion pack
-├─ plugins\
-│  ├─ plugin list.txt          generated view: type = plugin
-│  ├─ skill list.txt           generated view: type = skill
-│  ├─ mcp list.txt             generated view: type = mcp
-│  ├─ registry.schema.json     shape of database entries
-│  ├─ downloaded\              installed plugin files (<id>\)
-│  ├─ database\                registry (<id>.json)
-│  └─ cache\                   temp downloads, context.md, plans.md
-├─ sessions\                   one Markdown file per session
-└─ backups\                    zips from `vault backup`
+â”œâ”€ vault.py                    CLI + interactive menu (stdlib only)
+â”œâ”€ vault.json                  config: paths, catalogs, version
+â”œâ”€ plugins.txt                 MASTER catalog (90 entries)
+â”œâ”€ agent.md                    global agent instructions
+â”œâ”€ rules.md                    global rules / constraints
+â”œâ”€ skill.md                    default skill injected into sessions
+â”œâ”€ templates\                  scaffolding for `vault new`
+â”œâ”€ expansions\
+â”‚  â”œâ”€ expansion rules.txt      what an expansion may contain
+â”‚  â””â”€ expansion database\      one file per expansion pack
+â”œâ”€ plugins\
+â”‚  â”œâ”€ plugin list.txt          generated view: type = plugin
+â”‚  â”œâ”€ skill list.txt           generated view: type = skill
+â”‚  â”œâ”€ mcp list.txt             generated view: type = mcp
+â”‚  â”œâ”€ registry.schema.json     shape of database entries
+â”‚  â”œâ”€ downloaded\              installed plugin files (<id>\)
+â”‚  â”œâ”€ database\                registry (<id>.json)
+â”‚  â””â”€ cache\                   temp downloads, context.md, plans.md
+â”œâ”€ sessions\                   one Markdown file per session
+â””â”€ backups\                    zips from `vault backup`
 ```
 
 ## Commands
@@ -46,82 +46,11 @@ python vault.py backup
 
 ## Tutorial
 
-### 1. Open the Vault
+Unix Vault is a catalog and installer for AI tooling - MCP servers, skills and plugins - that lives in this folder. Open the menu with `python vault.py` (or the same menu at `/vault` in the web app): option 1 starts a project, 3 browses the catalog, 4 opens settings, and 10 closes it. Every entry reads `name · type · what it does` and is numbered, so you pick by number.
 
-```
-python vault.py
-```
+To start, select entries from the catalog (up to the current listing capacity), or choose `AI will suggest` and describe your project in a sentence - the Vault ranks the catalog against it, explains each pick, and lets you add more, remove some or re-ask before confirming with `Let's start working!`. Installing downloads git sources into `plugins/downloaded/`, registers every entry in `plugins/database/`, health-checks each MCP, and writes a session file holding your instructions, the active expansion rules and the selected plugins.
 
-The menu is the whole product:
-
-```
- 1.) Start a project        (pick plugins / skills / MCPs)
- ...
-10.) Close vault
-```
-
-Type `10` (or `q`) to leave.
-
-### 2. Pick plugins for a project
-
-- `1` → Start a project opens the catalog, capped at your listing capacity.
-- Pick entries by number (they toggle ✅), `n` / `p` to page, `s` to search, `d`
-  when done.
-- Or choose `1.) AI will suggest`, describe the project in a sentence ("a
-  Roblox game with a custom UI"), and the Vault ranks the catalog against it.
-- Confirm with `1.) Let's start working!` - or `2/3/4` to add more, remove some,
-  or re-ask with a custom message.
-
-### 3. What "install" does
-
-For every selected entry the Vault:
-
-1. downloads it into `plugins/downloaded/<id>/` (git sources) or registers its
-   command / endpoint,
-2. writes `plugins/database/<id>.json` (source, health, key needed),
-3. health-checks MCPs (`✅ ok` / `⏸ waiting`),
-4. saves `sessions/<date>-<slug>.md` with the project, the picks and the
-   composed session context (instructions + expansion rules).
-
-### 4. Add your own plugin
-
-```
-python vault.py add my-mcp mcp "My MCP" "npx my-mcp" "what it does"
-python vault.py install my-mcp
-python vault.py connect my-mcp
-```
-
-Or in the menu: `4 Settings → 04 Add plugin`.
-
-### 5. Create an expansion
-
-`4 Settings → 01 Add expansion` asks for a name, ids, capacity and rules:
-
-```
-# expansion: UI Pack
-# capacity: 100
-# rule: always include Playwright MCP with a design skill
-```
-
-With one 100-slot expansion the listing capacity is `100 + 100 = 200`
-entries, and the rule is binding: suggestions and sessions must follow it.
-
-### 6. Use it from the web UI
-
-The host app serves the same menu at `/vault` (admin only): picker, AI suggest,
-confirm loop, install + health check, and settings for expansions, import,
-backup / restore / reset.
-
-### 7. Keep the repo healthy
-
-```
-python vault.py validate                 # catalog, registry and expansions
-python vault.py sync                     # regenerate the per-type list views
-powershell -File .\sync-integration.ps1   # mirror the host app integration
-```
-
-CI runs the same checks on every push.
-
+Everything is extensible: add entries with `vault.py add` or Settings → Add plugin, group them into expansions with a capacity (the listing is 100 entries plus each expansion's capacity) and binding rules the AI must follow, and manage keys, imports, backups and resets from Settings. Keep it healthy with `python vault.py validate`, `python vault.py sync` and `.\sync-integration.ps1` - CI runs the same checks on every push.
 ## Catalog format (`plugins.txt`)
 
 ```
