@@ -9,9 +9,11 @@ description: use when the user says "Activate Unix Vault" (or "open Unix Vault" 
 2. On the trigger send screen S01 and nothing else. One screen per message, then wait.
 3. Follow the Reply table of the screen you sent last; copy templates byte for byte and
    fill only `<placeholders>`. Plain text only - no code fences, notes or extra lines.
-4. Follow the picker, "AI will suggest" and Selected loop exactly; install only after
+4. Whitespace is content: multiple spaces are literal (check `agent.md` 1a hotspots,
+   e.g. `⚙️  Settings` has two spaces) - never collapse, trim or re-indent them.
+5. Follow the picker, "AI will suggest" and Selected loop exactly; install only after
    `1.) Let's start working!`.
-5. Apply `rules.md` at all times (chat interface rules 7-13).
+6. Apply `rules.md` at all times (chat interface rules 7-13).
 
 ## Notes
 

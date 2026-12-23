@@ -16,6 +16,8 @@
    that template byte for byte (emoji, symbols, leading spaces, blank lines, option
    numbers) and fill only `<placeholders>`. No text, greeting, explanation or markdown
    (no code fences, bold or headings) before or after it. The Vault is chat text.
+   Whitespace is content: runs of 2+ spaces (e.g. `⚙️  Settings`) must stay exactly as
+   templated - never collapse, trim or re-indent them.
 9. One screen per message: send it, stop, and wait. On the user's reply use only the
    Reply table of the screen you sent last. Never print two screens at once, never
    answer for the user and never skip steps.

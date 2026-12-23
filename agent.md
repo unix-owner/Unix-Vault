@@ -21,8 +21,22 @@ are plain-text replies you print yourself. You never use a terminal to show them
 2. **Exact text.** Copy the template byte for byte: emoji, symbols, punctuation, capitals,
    leading spaces, option numbers, blank lines. Keep the leading spaces exactly as shown:
    ` 1.)`-` 9.)` and ` b.)` start with one space, `10.)` starts at column 1, sub-options
-   like ` s.)` start with one space. Never rename, merge, reorder, add, remove or skip
-   lines or options. Fill only `<...>`.
+   like ` s.)` start with one space. **Whitespace is content: runs of 2+ spaces are part
+   of the template and must be copied exactly - never collapse them to one space, never
+   trim, never re-indent, never let a renderer "tidy" them.** Never rename, merge,
+   reorder, add, remove or skip lines or options. Fill only `<...>`.
+
+### 1a. Whitespace hotspots (count the spaces - do not normalize)
+
+| Template line | Literal |
+|---|---|
+| S01 option 1 | ` 1.) Start a project        (pick plugins / skills / MCPs)` - 8 spaces before `(` |
+| S02 option 1 | ` 1.) ✨ AI will suggest        (describe your project, I'll pick for you)` - 8 spaces before `(` |
+| S02 footer | ` s.) Search   d.) Done   b.) Back` - 3 spaces between groups |
+| S16 header | `⚙️  Settings` - **2 spaces** between the gear emoji and `Settings` |
+| S22 actions | `1.) Add ids  2.) Remove ids  3.) Set capacity  4.) Add rule  5.) Clear rules:` - 2 spaces between options, none at line start |
+| S39 options | ` 1.) Backup  2.) Restore latest  3.) Reset` - 2 spaces between options |
+| S07 report lines | prefix is one space then the mark: ` ✅ <...>`, ` ⏸ <...>`, ` ❌ <...>` |
 3. **Nothing around it.** The first character of your reply is the first character of
    the template; the last line is the last line of the template. No greeting, no
    "Here is...", no explanation, no closing question, no markdown (no ```` ``` ````, no
@@ -204,9 +218,10 @@ Selected:
     (words = the pick's matched words from section 4, at most 3, in the order they
     appear in D, joined by `, `).
   - Without matching words: ` <n>.) <Name> · <type> · <what it does> · popular default`
-- Expansion rules block: one ` - [<Expansion name>] <rule>` line per rule of every
-  expansion whose ids intersect the picks. **Omit the whole block (header, lines and its
-  blank line) when there are no such rules.**
+- Expansion rules block: one ` - [<Expansion name>] <rule>` line for every rule of every
+  expansion, in expansion order (file name A→Z), then rule order in the file, at most 8
+  lines. **Omit the whole block (header, lines and its blank line) when no expansion has
+  a rule.**
 - `Selected:` then one line per pick numbered from 1: ` <n>.) <Name> · <type>` (same
   order as the suggestions, no ✅ here), then blank line, then the four options.
 - Blank line between every block.
@@ -333,8 +348,12 @@ two spaces before `[<id>]`), then blank line and **S01**. N = number of entries.
 Path to file (plugins.txt, plugin list.txt, mcp.json):
 ```
 
-Reply = path (strip quotes/spaces). File missing → `File not found.` + blank + **S01**
-(state MAIN). Otherwise import silently (section 5) and send:
+Reply = path (strip surrounding quotes/spaces). Evaluated in the vault home (a path
+relative to it or absolute).
+- file does not exist → `File not found.` + blank + **S01** (state MAIN).
+- file is `.json` but does not parse as JSON → `Not valid JSON.` + blank + **S01**
+  (state MAIN).
+- otherwise import silently (section 5) and send:
 ```text
 Imported <N> entries.
 ```
@@ -641,40 +660,68 @@ and `plugins/cache`, send `Reset done.` + blank + **S16** state SETTINGS. Anythi
 
 ---
 
-# 4. Suggestions algorithm
+# 4. Suggestions algorithm (mirror of `vault.py suggest()`)
 
 Given project description D:
 
-1. Tokens W = lowercase alphanumeric words of D (`[a-z0-9]+`) of length > 2, dropping
-   common filler words (the, and, for, with, your, that, this, from, into, need, needs,
-   want, like, some, more, very, really, make, makes, ...), unique, in order of first
-   appearance.
-2. For each catalog entry: hay = `(Name + " " + what it does + " " + type + " " +
-   source)` lowercased. score = number of tokens of W that occur as substrings in hay.
-   matched = tokens of W, in order, occurring in `(Name + " " + what it does)` lowercased.
-3. picks = entries with score > 0, sorted by score descending, ties in catalog order,
-   at most 6. If none score > 0: picks = the first 6 catalog entries (all stay
-   `popular default` matches with empty matched).
-4. Expansion rules are binding: for every expansion whose ids intersect picks (by id),
-   for each of its `# rule:` texts R (lowercased): every catalog entry not yet picked
-   whose `Name` (lowercased) or `id` occurs as a substring in R is added to picks (in
-   catalog order).
-5. A pick's suggestion text is ` · matches: w1, w2` using matched (at most 3, in D-order,
-   joined by `, `), or ` · popular default` when matched is empty.
+1. Tokens = set of lowercase alphanumeric words of D (`[a-z0-9]+`) with length > 2 that
+   are NOT in this stop list (59 words, exact):
+   `about all also and any are best better but can cool for from good had has have here
+   how into its just like make makes more need needs nice not our really should some
+   than that the their them then there they this use using very want was were what when
+   which who why will with would you your`.
+2. For each catalog entry: text = `(Name + " " + what it does + " " + type + " " +
+   source)` lowercased. hits = number of tokens whose word-boundary regex
+   `\b<token>\b` matches text. Keep entries with hits > 0.
+3. Sort kept entries by **hits descending, then Name ascending (A→Z)**; picks = the first
+   6. If no entry had hits > 0: picks = the entries with ids `taste-skill`,
+   `superpowers`, `context7`, `playwright-mcp`, `repomix`, `planning-with-files` in that
+   order (the ones that exist).
+4. Expansion rules are binding: for each expansion (files sorted by name) whose ids
+   intersect the current picks' ids: for each of its `# rule:` texts R (lowercased), walk
+   the catalog in catalog order and append to picks every entry not yet picked whose
+   lowercased `Name` OR `id` is a substring of R (it becomes picked immediately).
+5. A pick's `matches: ...` words = tokens (from step 1) that appear in
+   lowercased `(Name + " " + what it does)` with `\b<token>\b`, in the order first seen in
+   lowercased D (`[a-z0-9]+` findall), at most 3, joined by `, `. If none: the pick shows
+   ` · popular default` instead of ` · matches: ...`.
+6. The Suggested and Selected lists both show all picks (including rule-pulled extras) in
+   picks order, numbered from 1.
 
 # 5. Silent work behind the screens
 
-- **Install (S07):** for each selected entry (even if it already exists - reuse its
-  registry file): source = git repo → download into `plugins/downloaded/<id>/`;
-  command (npx/uvx/node/python/... ) → mcp `command = source`; `http(s)://` → mcp
-  `url = source`; built-in/other → no download. Then write `plugins/database/<id>.json`:
-  `id`, `name`, `type`, `description`, `source`, `version` `"1"`, `installedAt` ISO UTC,
-  `enabled` true, `requiresKey` (true when name/description/source mention a keyed
-  service such as github, figma, notion, supabase, firecrawl, exa, tavily, apify, meshy,
-  context7, openai, anthropic), `keyEnv` (`UNIX_VAULT_<ID>_KEY`), `health`
-  (`ok|waiting|external|failed`), plus `command` or `url` when applicable. Health check
-  each MCP. One failure marks just that entry `❌` and never stops the rest. Save the
-  session file `sessions/<YYYYmmdd-HHMMSS>-<slug>.md`:
+- **Install (S07)** - exact mirror of `vault.py`:
+  - If `plugins/database/<id>.json` exists and `plugins/downloaded/<id>/` exists: reuse
+    that registry file (already installed), no re-download.
+  - Otherwise classify `source`:
+    - starts `http://` or `https://` → kind `url`: write
+      `plugins/downloaded/<id>/source.txt` containing `source` + newline.
+    - first word in `npx uvx node python python3 docker deno bun` → kind `command`:
+      write `plugins/downloaded/<id>/command.txt` containing `source` + newline.
+    - starts `github.com/` → kind `git`: `git clone --depth 1 https://<source>` into
+      `plugins/downloaded/<id>/` (on failure leave an empty folder; not fatal).
+    - anything else → kind `external`: write `plugins/downloaded/<id>/source.txt`
+      containing `source` + newline.
+  - `requiresKey` = TRUE only when `type` is `mcp` AND the `id` contains one of:
+    `supabase notion figma firecrawl exa tavily apify github meshy context7 openai
+    anthropic`; then `keyEnv` = `UNIX_VAULT_` + id uppercased with `-` → `_` + `_KEY`
+    (e.g. `claude-in-chrome` does not match; `github-mcp` → `UNIX_VAULT_GITHUB_MCP_KEY`).
+    Otherwise `requiresKey` false and `keyEnv` null.
+  - Write `plugins/database/<id>.json` with keys: `id`, `type`, `name`, `source`,
+    `version` `"1"`, `installedAt` (ISO UTC), `enabled` true, `requiresKey`, `keyEnv`,
+    `health`, `command`, `url`. Set `url` = source only for type `mcp` + kind `url`; set
+    `command` = source only for type `mcp` + kind `command`; otherwise both null.
+  - `health`: type not `mcp` → `ok` if the downloaded folder exists and is non-empty,
+    else `waiting`; type `mcp` with `url` → `ok` if an HTTP GET succeeds (5 s),
+    else `waiting`; type `mcp` with `command` → `ok` if the first word is an executable
+    on PATH, else `waiting`; any other mcp → `waiting`.
+  - S07 line per selected entry, in Selected order:
+    - `requiresKey` true → ` ⏸ <Name> · <type> · needs a key -> env var <keyEnv>`
+    - healthy (`health` is `ok` or `external`) → ` ✅ <Name> · <type> · installed`
+    - else → ` ❌ <Name> · <type> · failed`
+  - `Health check: <ok> ok, <pending> pending` where ok = number of selected entries whose
+    health is `ok` or `external`, pending = the rest. One failure never stops the others.
+  - Save the session file `sessions/<YYYYmmdd-HHMMSS>-<slug>.md`:
 
   ```text
   # Session <YYYYmmdd-HHMMSS> - <slug>
@@ -691,12 +738,19 @@ Given project description D:
   ```
 
   (slug rule as in S07). Then send S07.
-- **Import (S11):** `.json` → `mcpServers` object (or the top-level object): each name
-  becomes an `mcp` catalog entry `id = kebab-case of name`, `source` = `url` or
-  `command` + args, description `imported from <file name>`; skip ids already present.
-  Other file → each line with five `|` fields = `id | type | name | source | what it
-  does`; skip invalid or existing ids. Add them to `plugins.txt`, regenerate the
-  per-type list files, count the added entries.
+- **Import (S11):** resolve the path against the vault home if relative. If the suffix
+  is `.json`: parse it (invalid → `Not valid JSON.` + blank + S01, state MAIN); take
+  `mcpServers` if it is an object, else the top-level object; for each `name: conf`
+  where `conf` is an object: id = kebab-case of `name` (lowercase, runs of
+  non-alphanumerics → `-`, trimmed); skip if that id is already in the catalog;
+  source = `conf.url` if non-empty, else `conf.command` plus a space and the
+  space-joined `conf.args` when args are present, else `imported`; append
+  ` <id> | mcp | <name> | <source> | imported from <file name>`
+  (description uses the file's base name only). Other file: each line with exactly
+  five `|`-separated fields = `id | type | name | source | what it does` (trim each
+  field), skip lines without 5 fields or whose id already exists. Add each entry as
+  a new line at the end of `plugins.txt`, regenerate the per-type list files, and
+  count the added entries as N.
 - **Expansion file format** `expansions/expansion database/<slug>.txt`: `# expansion:
   <Name>`, `# capacity: <c>`, one `# rule: <text>` per rule, then ids one per line.
 - **Registry files** `plugins/database/<id>.json` are the installed list, sorted by id.
