@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block title %}Unix Vault{% endblock %}
+{% block page_title %}Unix Vault{% endblock %}
+{% block page_sub %}plugin catalog &amp; installer{% endblock %}
+
+{% block content %}
+<div class="grid dash" id="vault" data-home="{{ vault_home }}">
+
+  <div class="grid stack" id="v-stage">
+
+    {# ---------------------------------------------------------- main menu #}
+    <section class="card" id="v-main" data-view>
+      <header><h2>Hello User!</h2><span class="hint">what are we working with?</span></header>
+      <div class="body">
+        <ol class="vmenu">
+          <li><button class="vopt" data-act="start"><b>01</b><span>Start a project</span><small>pick plugins / skills / MCPs</small></button></li>
+          <li><button class="vopt" data-act="resume"><b>02</b><span>Resume last session</span><small id="v-session-label">none yet</small></button></li>
+          <li><button class="vopt" data-act="browse"><b>03</b><span>Browse catalog</span><small id="v-catalog-label">0 entries</small></button></li>
+          <li><button class="vopt" data-act="settings"><b>04</b><span>Settings</span><small>catalog, expansions, health</small></button></li>
+          <li><button class="vopt" data-act="add"><b>05</b><span>Add plugin</span><small>append to plugins.txt</small></button></li>
+          <li><button class="vopt" data-act="export"><b>06</b><span>Export / share setup</span><small>write a backup zip</small></button></li>
+          <li><button class="vopt" data-act="search"><b>07</b><span>Search plugins</span><small>name, type or capability</small></button></li>
+          <li><button class="vopt" data-act="help"><b>08</b><span>Help</span><small>how the vault works</small></button></li>
+          <li><button class="vopt" data-act="refresh"><b>09</b><span>Update catalog</span><small>reload from disk</small></button></li>
+          <li><button class="vopt" data-act="close"><b>10</b><span>Close vault</span><small>back to the dashboard</small></button></li>
+        </ol>
+      </div>
+    </section>
+
+    {# ------------------------------------------------------------- picker #}
+    <section class="card" id="v-picker" data-view hidden>
+      <header><h2>Pick plugins</h2><span class="hint" id="v-sel-count">0 selected</span></header>
+      <div class="body">
+        <div class="vrow first">
+          <button class="btn ghost sm" id="v-ai-btn">Let the AI suggest</button>
+          <small class="hint-b">describe your project and it picks from the catalog</small>
+        </div>
+        <label class="f"><span>Search</span>
+          <input id="v-search" type="search" placeholder="browser, design, memory, roblox..." autocomplete="off"></label>
+        <p class="hint-b" id="v-limit">listing capacity 100</p>
+        <div class="vlist" id="v-list" role="listbox" aria-label="Plugin catalog"></div>
+        <div class="vfoot">
+          <button class="btn ghost sm" id="v-prev">Previous</button>
+          <button class="btn ghost sm" id="v-next">Next</button>
+          <button class="btn primary sm" id="v-done">Done</button>
+          <button class="btn ghost sm" id="v-back">Back</button>
+        </div>
+      </div>
+    </section>
+
+    {# ------------------------------------------------------------ suggest #}
+    <section class="card" id="v-suggest" data-view hidden>
+      <header><h2>AI will suggest</h2></header>
+      <div class="body">
+        <p class="hint-b">Talk with other AI agents to plan your project, then describe it here &mdash; a long prompt is fine. The suggester matches the catalog on what you write.</p>
+        <label class="f"><span>Describe your project</span>
+          <textarea id="v-desc" rows="5" placeholder="A Roblox game with a custom UI, needs browser checks and a memory of past sessions..."></textarea></label>
+        <div class="vfoot">
+          <button class="btn primary sm" id="v-suggest-go">Suggest plugins</button>
+          <button class="btn ghost sm" id="v-suggest-back">Back</button>
+        </div>
+      </div>
+    </section>
+
+    {# ------------------------------------------------------------ confirm #}
+    <section class="card" id="v-confirm" data-view hidden>
+      <header><h2>Suggested for you</h2><span class="hint" id="v-why">based on your description</span></header>
+      <div class="body">
+        <div class="vlist" id="v-suggest-list"></div>
+        <div class="vfoot">
+          <button class="btn primary sm" id="v-start">Let's start working!</button>
+          <button class="btn ghost sm" id="v-more">Add more</button>
+          <button class="btn ghost sm" id="v-less">Remove some</button>
+          <button class="btn ghost sm" id="v-custom">Custom message</button>
+        </div>
+      </div>
+    </section>
+
+    {# ------------------------------------------------------------ install #}
+    <section class="card" id="v-install" data-view hidden>
+      <header><h2>Installing</h2><span class="hint" id="v-install-sum">0 ok</span></header>
+      <div class="body tight"><div class="vlist" id="v-results"></div></div>
+      <div class="body">
+        <div class="vfoot">
+          <button class="btn ghost sm" id="v-copy-context">Copy session context</button>
+          <button class="btn primary sm" id="v-install-back">Back to menu</button>
+        </div>
+      </div>
+    </section>
+
+    {# ----------------------------------------------------------- settings #}
+    <section class="card" id="v-settings" data-view hidden>
+      <header><h2>Settings</h2><span class="hint">catalog &amp; vault housekeeping</span></header>
+      <div class="body">
+        <ol class="vmenu">
+          <li><button class="vopt" data-set="expansion-add"><b>01</b><span>Add expansion</span><small>named pack of ids</small></button></li>
+          <li><button class="vopt" data-set="expansion-edit"><b>02</b><span>Edit expansion</span><small>ids, capacity, rules</small></button></li>
+          <li><button class="vopt" data-set="expansion-remove"><b>03</b><span>Remove expansion</span><small>delete a pack</small></button></li>
+          <li><button class="vopt" data-set="plugin-add"><b>04</b><span>Add plugin</span><small>append to plugins.txt</small></button></li>
+          <li><button class="vopt" data-set="plugin-remove"><b>05</b><span>Remove plugin</span><small>catalog, optionally files</small></button></li>
+          <li><button class="vopt" data-set="installed"><b>06</b><span>Enable / disable installed</span><small>toggle without removing</small></button></li>
+          <li><button class="vopt" data-set="keys"><b>07</b><span>API keys &amp; tokens</span><small>environment variables only</small></button></li>
+          <li><button class="vopt" data-set="health"><b>08</b><span>Health check</span><small>re-test every MCP</small></button></li>
+          <li><button class="vopt" data-set="backup"><b>09</b><span>Backup / restore / reset</span><small>local state</small></button></li>
+          <li><button class="vopt" data-set="import"><b>10</b><span>Import setup</span><small>catalog lines or mcp.json</small></button></li>
+        </ol>
+        <button class="btn ghost sm" data-set="back">Back</button>
+        <div id="v-settings-panel"></div>
+      </div>
+    </section>
+
+    {# ------------------------------------------------------------- browse #}
+    <section class="card" id="v-browse" data-view hidden>
+      <header><h2>Catalog</h2><span class="hint" id="v-browse-count">0</span></header>
+      <div class="body tight"><div class="vlist" id="v-browse-list"></div></div>
+      <div class="body"><div class="vfoot"><button class="btn ghost sm" data-back>Back</button></div></div>
+    </section>
+
+    {# --------------------------------------------------------------- help #}
+    <section class="card" id="v-help" data-view hidden>
+      <header><h2>Help</h2></header>
+      <div class="body">
+        <ul class="vhelp">
+          <li><b>plugins.txt</b> is the master catalog: <span class="mono">id | type | name | source | what it does</span></li>
+          <li>The picker lists the catalog; <b>AI will suggest</b> ranks it from your project description.</li>
+          <li><b>Let's start working!</b> installs the selection, registers it and health-checks every MCP.</li>
+          <li><b>agent.md</b>, <b>rules.md</b> and <b>skill.md</b> from the vault home are injected at session start.</li>
+          <li>Expansions bundle ids into packs; a plugin may belong to many.</li>
+          <li>API keys are never stored in catalog or registry files &mdash; use environment variables.</li>
+        </ul>
+        <div class="vfoot"><button class="btn ghost sm" data-back>Back</button></div>
+      </div>
+    </section>
+
+  </div>
+
+  {# --------------------------------------------------------------- rail #}
+  <div class="grid stack" id="v-rail">
+    <section class="card">
+      <header><h2>Status</h2></header>
+      <div class="body">
+        <div class="vstat"><i>catalog</i><b id="v-stat-catalog">0</b></div>
+        <div class="vstat"><i>installed</i><b id="v-stat-installed">0</b></div>
+        <div class="vstat"><i>skills</i><b id="v-stat-skill">0</b></div>
+        <div class="vstat"><i>mcps</i><b id="v-stat-mcp">0</b></div>
+        <div class="vstat"><i>listing</i><b id="v-stat-limit">100</b></div>
+        <p class="hint-b mono" id="v-home">{{ vault_home }}</p>
+      </div>
+    </section>
+    <section class="card">
+      <header><h2>Expansions</h2></header>
+      <div class="body tight"><div class="vlist" id="v-expansions"></div></div>
+    </section>
+    <section class="card">
+      <header><h2>Expansion rules</h2></header>
+      <div class="body tight"><div class="vlist" id="v-rules"></div></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vault.js') }}"></script>
+{% endblock %}

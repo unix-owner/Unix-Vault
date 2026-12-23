@@ -1,0 +1,23 @@
+{
+  "name": "Unix Vault",
+  "version": 1,
+  "home": "C:\\Users\\Admin\\Downloads\\Unix Vault",
+  "catalogs": {
+    "master": "plugins.txt",
+    "pluginList": "plugins/plugin list.txt",
+    "skillList": "plugins/skill list.txt",
+    "mcpList": "plugins/mcp list.txt"
+  },
+  "instructions": {
+    "agent": "agent.md",
+    "rules": "rules.md",
+    "skill": "skill.md"
+  },
+  "paths": {
+    "downloaded": "plugins/downloaded",
+    "database": "plugins/database",
+    "cache": "plugins/cache",
+    "expansions": "expansions",
+    "sessions": "sessions"
+  }
+}

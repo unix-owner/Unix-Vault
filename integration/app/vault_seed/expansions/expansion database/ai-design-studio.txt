@@ -1,0 +1,10 @@
+# expansion: AI Design Studio
+# description: the 5-tool frontend design stack
+# capacity: 100
+# rule: when a design skill is picked, also offer Playwright MCP so the result can be checked in a browser
+# rule: prefer skill-type entries over agents for UI work
+awesome-design-md
+impeccable
+taste-skill
+web-design-guidelines
+playwright-mcp

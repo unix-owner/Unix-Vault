@@ -1,0 +1,29 @@
+# generated from plugins.txt - type = mcp
+# id | name | source | what it does
+playwright-mcp | Playwright MCP | npx @playwright/mcp@latest | real browser control via accessibility snapshots
+figma-context | Figma Context | github.com/GLips/Figma-Context-MCP | Figma frames and tokens to code
+figma-console | Figma Console | github.com/southleft/figma-console-mcp | Figma console and design-system access
+claude-in-chrome | Claude in Chrome | Anthropic built-in connector | Claude drives the user's Chrome browser
+mcp-servers | MCP Reference Servers | github.com/modelcontextprotocol/servers | filesystem, fetch, git, memory, time
+chrome-devtools | Chrome DevTools | github.com/ChromeDevTools/chrome-devtools-mcp | live Chrome console, network, performance
+codebase-memory | codebase-memory-mcp | github.com/DeusData/codebase-memory-mcp | persistent code knowledge graph
+github-mcp | GitHub MCP | github.com/github/github-mcp-server | repos, issues, PRs, Actions, code search
+serena | Serena | github.com/oraios/serena | symbol-level code search and edits (GPL-3.0)
+fastmcp | FastMCP | github.com/jlowin/fastmcp | framework to build MCP servers
+n8n-mcp | n8n MCP | github.com/n8n-io/n8n-mcp | build and debug n8n workflows
+mcp-toolbox | MCP Toolbox | github.com/googleapis/mcp-toolbox | databases with pooling and auth
+apify-mcp | Apify MCP | github.com/apify/apify-mcp-server | scraping and data actors
+windows-mcp | Windows MCP | github.com/CursorTouch/Windows-MCP | computer use on Windows
+desktop-commander | Desktop Commander | github.com/wonderwhy-er/DesktopCommanderMCP | terminal, processes, files
+mobile-mcp | Mobile MCP | github.com/mobile-next/mobile-mcp | iOS/Android devices and emulators
+firecrawl-mcp | Firecrawl MCP | github.com/firecrawl/firecrawl-mcp-server | search, scrape, crawl to Markdown (AGPL-3.0)
+exa-mcp | Exa MCP | github.com/exa-labs/exa-mcp-server | web search and extraction
+tavily-mcp | Tavily MCP | github.com/tavily-ai/tavily-mcp | web search and extraction
+notion-mcp | Notion MCP | github.com/makenotion/notion-mcp-server | Notion pages
+supabase-mcp | Supabase MCP | github.com/supabase/mcp | Postgres schema, queries, migrations
+blender-mcp | Blender MCP | github.com/ahujasid/mcp-for-blender | scene editing, materials, renders (GPL-3.0)
+roblox-studio | Roblox Studio MCP | github.com/Roblox/roblox-studio-agent-plugin | live Studio: data model, Luau, Open Cloud
+unreal-mcp | Unreal MCP | github.com/ChiR24/Unreal_mcp | actors, Blueprints, materials, Niagara
+unity-mcp | Unity MCP | github.com/CoplayDev/unity-mcp | editor control via MCP
+godot-mcp | Godot MCP | github.com/Coding-Solo/godot-mcp | editor control via MCP
+context7 | Context7 | https://mcp.context7.com/mcp | up-to-date version-specific library docs

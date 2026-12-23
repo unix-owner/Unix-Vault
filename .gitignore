@@ -1,0 +1,15 @@
+# installed content + registry + cache are local state
+plugins/downloaded/
+plugins/database/
+plugins/cache/
+sessions/
+backups/
+exports/
+
+# never commit keys
+keys.json
+*.key
+.env
+
+__pycache__/
+*.pyc
