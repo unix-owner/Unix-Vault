@@ -24,6 +24,13 @@ CONFIG = json.loads((ROOT / "vault.json").read_text(encoding="utf-8"))
 KEY_HINTS = ("supabase", "notion", "figma", "firecrawl", "exa", "tavily",
              "apify", "github", "meshy", "context7", "openai", "anthropic")
 COMMAND_PREFIXES = ("npx", "uvx", "node", "python", "python3", "docker", "deno", "bun")
+STOP_WORDS = {"with", "the", "and", "for", "your", "from", "that", "this", "into",
+              "using", "use", "can", "will", "would", "should", "need", "needs",
+              "want", "like", "just", "more", "some", "any", "all", "are", "was",
+              "were", "has", "have", "had", "not", "but", "you", "our", "its",
+              "about", "when", "what", "how", "why", "who", "which", "their",
+              "them", "they", "there", "here", "then", "than", "also", "very",
+              "really", "good", "nice", "cool", "best", "better", "make", "makes"}
 
 MAIN_MENU = """
 🧰 Unix Vault activated.
@@ -322,11 +329,12 @@ def ask(prompt: str) -> str:
 
 
 def suggest(description: str, limit: int = 6) -> list[Entry]:
-    words = {w for w in re.findall(r"[a-z0-9]+", description.lower()) if len(w) > 2}
+    words = {w for w in re.findall(r"[a-z0-9]+", description.lower())
+             if len(w) > 2 and w not in STOP_WORDS}
     scored: list[tuple[int, Entry]] = []
     for entry in all_entries():
         text = f"{entry.name} {entry.description} {entry.type} {entry.source}".lower()
-        hits = sum(1 for w in words if w in text)
+        hits = sum(1 for w in words if re.search(rf"\b{re.escape(w)}\b", text))
         if hits:
             scored.append((hits, entry))
     scored.sort(key=lambda pair: (-pair[0], pair[1].name))
@@ -349,7 +357,7 @@ def suggest_flow() -> tuple[str, list[Entry]]:
     print("\nBased on your project, I suggest:")
     for n, entry in enumerate(picks, 1):
         words = [w for w in re.findall(r"[a-z0-9]+", description.lower())
-                 if len(w) > 2 and w in f"{entry.name} {entry.description}".lower()]
+                 if len(w) > 2 and re.search(rf"\b{w}\b", f"{entry.name} {entry.description}".lower())]
         why = f"matches: {', '.join(words[:3])}" if words else "popular default"
         print(f" {n}.) {entry.name} · {entry.type} · {why}")
     return description, picks
