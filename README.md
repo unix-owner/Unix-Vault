@@ -46,11 +46,11 @@ python vault.py backup
 
 ## Tutorial
 
-Unix Vault is a catalog and installer for AI tooling - MCP servers, skills and plugins - that lives in this folder. Open the menu with `python vault.py` (or the same menu at `/vault` in the web app): option 1 starts a project, 3 browses the catalog, 4 opens settings, and 10 closes it. Every entry reads `name · type · what it does` and is numbered, so you pick by number.
+Unix Vault is a catalog and installer for AI tooling - MCP servers, skills and plugins - that lives in this folder. Open the menu with `python vault.py` (or the same menu at `/vault` in the web app): option 1 starts a project, 3 browses the catalog, 4 opens settings, and 10 closes it. Every entry reads `name - type - what it does` and is numbered, so you pick by number.
 
 To start, select entries from the catalog (up to the current listing capacity), or choose `AI will suggest` and describe your project in a sentence - the Vault ranks the catalog against it, explains each pick, and lets you add more, remove some or re-ask before confirming with `Let's start working!`. Installing downloads git sources into `plugins/downloaded/`, registers every entry in `plugins/database/`, health-checks each MCP, and writes a session file holding your instructions, the active expansion rules and the selected plugins.
 
-Everything is extensible: add entries with `vault.py add` or Settings → Add plugin, group them into expansions with a capacity (the listing is 100 entries plus each expansion's capacity) and binding rules the AI must follow, and manage keys, imports, backups and resets from Settings. Keep it healthy with `python vault.py validate`, `python vault.py sync` and `.\sync-integration.ps1` - CI runs the same checks on every push.
+Everything is extensible: add entries with `vault.py add` or Settings - Add plugin, group them into expansions with a capacity (the listing is 100 entries plus each expansion's capacity) and binding rules the AI must follow, and manage keys, imports, backups and resets from Settings. Keep it healthy with `python vault.py validate`, `python vault.py sync` and `.\sync-integration.ps1` - CI runs the same checks on every push.
 ## Catalog format (`plugins.txt`)
 
 ```
