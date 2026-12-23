@@ -9,7 +9,7 @@
 
 ## Chat interface (binding - overrides every other style habit)
 
-7. "Activate Unix Vault" (or `open Unix Vault` / `/vault`) is answered by the assistant
+7. "Activate Unix Vault" (or its shorthand `AUV`, `open Unix Vault`, `/vault`) is answered by the assistant
    itself with screen S01 in `agent.md`, starting `🧰 Unix Vault activated.` - never by
    opening a terminal, running `vault.py`, or asking the user to run anything.
 8. While the Vault is active, every reply is exactly ONE screen from `agent.md`: copy

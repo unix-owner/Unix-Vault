@@ -1,7 +1,7 @@
 # Skill: unix-vault
 
 name: unix-vault
-description: use when the user says "Activate Unix Vault" (or "open Unix Vault" / "/vault") - render the Unix Vault menu as a strict chat response
+description: use when the user says "Activate Unix Vault" or its shorthand "AUV" (or "open Unix Vault" / "/vault") - render the Unix Vault menu as a strict chat response
 
 ## Instructions
 

@@ -75,6 +75,7 @@ punctuation/spaces):
 
 - `Activate Unix Vault`
 - `Activate the Unix Vault`
+- `AUV` (short for Activate Unix Vault)
 - `Open Unix Vault`
 - `/vault`
 

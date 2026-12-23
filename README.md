@@ -46,7 +46,7 @@ python vault.py backup
 
 ## Tutorial
 
-Unix Vault is a catalog and installer for AI tooling - MCP servers, skills and plugins - that lives in this folder. Open the menu with `python vault.py` (or the same menu at `/vault` in the web app): option 1 starts a project, 3 browses the catalog, 4 opens settings, and 10 closes it. Every entry reads `name - type - what it does` and is numbered, so you pick by number. In chat, say `Activate Unix Vault` and the agent itself types that same menu as a strict response (protocol in `agent.md` + `rules.md`) - no terminal needed.
+Unix Vault is a catalog and installer for AI tooling - MCP servers, skills and plugins - that lives in this folder. Open the menu with `python vault.py` (or the same menu at `/vault` in the web app): option 1 starts a project, 3 browses the catalog, 4 opens settings, and 10 closes it. Every entry reads `name - type - what it does` and is numbered, so you pick by number. In chat, say `Activate Unix Vault` (or just `AUV`) and the agent itself types that same menu as a strict response (protocol in `agent.md` + `rules.md`) - no terminal needed.
 
 To start, select entries from the catalog (up to the current listing capacity), or choose `AI will suggest` and describe your project in a sentence - the Vault ranks the catalog against it, explains each pick, and lets you add more, remove some or re-ask before confirming with `Let's start working!`. Installing downloads git sources into `plugins/downloaded/`, registers every entry in `plugins/database/`, health-checks each MCP, and writes a session file holding your instructions, the active expansion rules and the selected plugins.
 
