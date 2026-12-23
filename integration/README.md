@@ -4,6 +4,15 @@ Snapshot of the Flask integration that serves Unix Vault at `/vault` inside the 
 app (Aurex Checker). The host app repo stays the source of truth; this copy lives here
 so the whole Unix Vault product is in one place.
 
+Re-sync after a host app change:
+
+```powershell
+powershell -File .\sync-integration.ps1 -AppDir "C:\ult checkier\app"
+```
+
+CI (`.github/workflows/ci.yml`) runs `vault.py validate`, the engine tests, a Python
+compile check and a JS syntax check on every push.
+
 ## Files (mirror of `app/`)
 
 | path | role |

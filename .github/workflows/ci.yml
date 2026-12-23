@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  vault:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate catalog, registry and expansions
+        run: python vault.py validate
+
+      - name: Engine tests
+        run: python integration/app/tests/vault_engine.py
+
+      - name: Python compile check
+        run: python -m py_compile vault.py integration/app/modules/unix_vault.py integration/app/routes/vault_api.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: JS syntax check
+        run: node --check integration/app/static/js/vault.js
