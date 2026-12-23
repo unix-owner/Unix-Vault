@@ -109,3 +109,5 @@ bmad-method | plugin | BMAD Method | github.com/bmad-code-org/BMAD-METHOD | team
 
 
 context7 | mcp | Context7 | https://mcp.context7.com/mcp | up-to-date version-specific library docs
+
+figcraft | mcp | Figcraft | npx figcraft-mcp | code-driven SVG diagrams (flowcharts, architecture) via MCP
