@@ -82,16 +82,27 @@ Health: `ok` | `waiting` (offline / needs key or app) | `external` (built-in, no
 
 ## Expansions
 
-`expansions/expansion database/<name>.txt` lists catalog ids:
+`expansions/expansion database/<name>.txt` lists catalog ids **plus rules that
+change how the Vault lists and responds**:
 
 ```
-# expansion: ai-design-studio
+# expansion: AI Design Studio
+# description: the 5-tool frontend design stack
+# capacity: 100
+# rule: when a design skill is picked, also offer Playwright MCP
 awesome-design-md
 impeccable
 taste-skill
-web-design-guidelines
-playwright-mcp
 ```
+
+- **capacity** = extra listing slots (default 100). Listing limit = 100 base +
+  every expansion's capacity: one expansion -> 200, two -> 300, ...
+- **rules** are binding instructions: the AI must update its behaviour to match
+  them and account for them in every response while the expansion is active.
+- `0` capacity adds ids without raising the limit. `vault validate` checks that
+  every id exists in `plugins.txt`.
+
+The full format lives in `expansions/expansion rules.txt`.
 
 ## Sessions
 

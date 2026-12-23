@@ -1,5 +1,8 @@
-# expansion: game-3d-builder
+# expansion: Game & 3D Builder
 # description: game engines and 3D asset creation
+# capacity: 100
+# rule: ask which engine (Roblox, Unity, Unreal, Godot) before installing more than one engine MCP
+# rule: include Meshy 3D only when the user needs new assets, not when editing an existing project
 blender-mcp
 roblox-studio
 unreal-mcp

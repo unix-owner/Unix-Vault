@@ -360,18 +360,24 @@ def suggest_flow() -> tuple[str, list[Entry]]:
                  if len(w) > 2 and re.search(rf"\b{w}\b", f"{entry.name} {entry.description}".lower())]
         why = f"matches: {', '.join(words[:3])}" if words else "popular default"
         print(f" {n}.) {entry.name} · {entry.type} · {why}")
+    rules = expansion_rules()
+    if rules:
+        print("\nExpansion rules in effect (follow them):")
+        for name, rule in rules[:8]:
+            print(f" - [{name}] {rule}")
     return description, picks
 
 
 def picker(initial: list[Entry] | None = None) -> list[Entry] | None:
     selected = {e.id for e in initial or []}
-    entries = all_entries()
+    entries = all_entries()[:listing_limit()]
     page, per = 0, 10
     while True:
         pages = max(1, (len(entries) + per - 1) // per)
         page = min(page, pages - 1)
         chunk = entries[page * per:(page + 1) * per]
-        print(f"\nWhat plugins / MCPs would you like to work with?   (page {page + 1}/{pages})")
+        print(f"\nWhat plugins / MCPs would you like to work with?   "
+              f"(page {page + 1}/{pages} · capacity {listing_limit()})")
         print(" 1.) ✨ AI will suggest        (describe your project, I'll pick for you)")
         for n, entry in enumerate(chunk, 2 + page * per):
             mark = "✅" if entry.id in selected else "  "
@@ -387,7 +393,7 @@ def picker(initial: list[Entry] | None = None) -> list[Entry] | None:
             page = max(0, page - 1)
         elif choice == "s":
             query = ask("Search: ").lower()
-            found = [e for e in all_entries()
+            found = [e for e in all_entries()[:listing_limit()]
                      if query and query in (e.name + e.description + e.id).lower()]
             if found:
                 entries = found
@@ -500,13 +506,60 @@ def expansion_dir() -> Path:
     return P("expansions") / "expansion database"
 
 
+def parse_expansion(path: Path) -> dict:
+    info = {"file": path.stem, "name": path.stem, "description": "",
+            "capacity": 100, "rules": [], "ids": []}
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("#"):
+            body = line.lstrip("#").strip()
+            if ":" not in body:
+                continue
+            key, value = (part.strip() for part in body.split(":", 1))
+            key = key.lower()
+            if key == "expansion" and value:
+                info["name"] = value
+            elif key == "description":
+                info["description"] = value
+            elif key == "capacity":
+                try:
+                    info["capacity"] = max(0, int(value))
+                except ValueError:
+                    pass
+            elif key == "rule" and value:
+                info["rules"].append(value)
+            continue
+        info["ids"].append(line)
+    return info
+
+
+def expansion_infos() -> list[dict]:
+    return [parse_expansion(p) for p in sorted(expansion_dir().glob("*.txt"))]
+
+
 def expansions() -> dict[str, list[str]]:
-    out: dict[str, list[str]] = {}
-    for path in sorted(expansion_dir().glob("*.txt")):
-        ids = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines()
-               if ln.strip() and not ln.startswith("#")]
-        out[path.stem] = ids
-    return out
+    return {info["file"]: info["ids"] for info in expansion_infos()}
+
+
+def listing_limit() -> int:
+    """Base listing is 100 entries; every expansion adds its capacity."""
+    return 100 + sum(info["capacity"] for info in expansion_infos())
+
+
+def expansion_rules() -> list[tuple[str, str]]:
+    return [(info["name"], rule) for info in expansion_infos() for rule in info["rules"]]
+
+
+def save_expansion(info: dict) -> None:
+    expansion_dir().mkdir(parents=True, exist_ok=True)
+    header = [f"# expansion: {info['name']}", f"# capacity: {info['capacity']}"]
+    if info.get("description"):
+        header.append(f"# description: {info['description']}")
+    header += [f"# rule: {rule}" for rule in info["rules"]]
+    (expansion_dir() / f"{info['file']}.txt").write_text(
+        "\n".join(header + info["ids"]) + "\n", encoding="utf-8")
 
 
 def settings() -> None:
@@ -523,34 +576,53 @@ def settings() -> None:
             if unknown:
                 print("Unknown ids (skipped): " + ", ".join(unknown))
             ids = [i for i in ids if find(i)]
+            cap_raw = ask("Capacity (extra listing slots, default 100): ") or "100"
+            try:
+                capacity = max(0, int(cap_raw))
+            except ValueError:
+                capacity = 100
+            rules_raw = ask("Rules (semicolon separated, optional): ")
+            rules = [r.strip() for r in rules_raw.split(";") if r.strip()]
             if name and ids:
-                expansion_dir().mkdir(parents=True, exist_ok=True)
-                (expansion_dir() / f"{name}.txt").write_text(
-                    f"# expansion: {name}\n" + "\n".join(ids) + "\n", encoding="utf-8")
-                print(f"Expansion '{name}' saved with {len(ids)} plugins.")
+                safe = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+                save_expansion({"file": safe, "name": name, "description": "",
+                                "capacity": capacity, "rules": rules, "ids": ids})
+                print(f"Expansion '{safe}' saved: {len(ids)} plugins, capacity {capacity}, {len(rules)} rules.")
         elif choice == "2":
-            packs = expansions()
-            if not packs:
+            infos = {i["file"]: i for i in expansion_infos()}
+            if not infos:
                 print("No expansions yet.")
                 continue
-            for n, name in enumerate(packs, 1):
-                print(f" {n}.) {name} ({len(packs[name])})")
+            for n, info in enumerate(infos.values(), 1):
+                print(f" {n}.) {info['name']} ({len(info['ids'])} ids · capacity {info['capacity']} · {len(info['rules'])} rules)")
             try:
-                name = list(packs)[int(ask("Edit which: ")) - 1]
+                info = list(infos.values())[int(ask("Edit which: ")) - 1]
             except (ValueError, IndexError):
                 print("Bad choice.")
                 continue
-            action = ask("1.) Add ids  2.) Remove ids: ")
-            raw = ask("Ids (comma separated): ")
-            ids = [i.strip() for i in raw.split(",") if i.strip()]
-            current = packs[name]
-            if action == "1":
-                current += [i for i in ids if find(i) and i not in current]
-            else:
-                current = [i for i in current if i not in ids]
-            (expansion_dir() / f"{name}.txt").write_text(
-                f"# expansion: {name}\n" + "\n".join(current) + "\n", encoding="utf-8")
-            print(f"Expansion '{name}' now has {len(current)} plugins.")
+            action = ask("1.) Add ids  2.) Remove ids  3.) Set capacity  4.) Add rule  5.) Clear rules: ")
+            if action in ("1", "2"):
+                raw = ask("Ids (comma separated): ")
+                ids = [i.strip() for i in raw.split(",") if i.strip()]
+                if action == "1":
+                    info["ids"] += [i for i in ids if find(i) and i not in info["ids"]]
+                else:
+                    info["ids"] = [i for i in info["ids"] if i not in ids]
+            elif action == "3":
+                raw = ask(f"Capacity (now {info['capacity']}): ")
+                try:
+                    info["capacity"] = max(0, int(raw))
+                except ValueError:
+                    print("Not a number.")
+            elif action == "4":
+                rule = ask("Rule: ")
+                if rule:
+                    info["rules"].append(rule)
+            elif action == "5":
+                info["rules"] = []
+            save_expansion(info)
+            print(f"Expansion '{info['file']}' saved: {len(info['ids'])} ids, "
+                  f"capacity {info['capacity']}, {len(info['rules'])} rules.")
         elif choice == "3":
             packs = expansions()
             for n, name in enumerate(packs, 1):

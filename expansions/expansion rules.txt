@@ -1,21 +1,40 @@
 # Expansion rules
 
-An expansion is a named pack of catalog ids, stored as one file per pack in
-expansion database/<name>.txt.
+An expansion is a named pack of catalog ids **plus rules that change how the
+Vault lists and responds**. Every expansion file lives in
+`expansion database/<name>.txt`.
 
-Format:
+## Format
+
+Header lines start with `#`, ids follow one per line:
 
 ```
-# expansion: <name>
-# description: <optional>
-<id>
-<id>
-...
+# expansion: AI Design Studio
+# description: the 5-tool frontend design stack
+# capacity: 100
+# rule: when a design skill is picked, also offer Playwright MCP
+# rule: prefer skills over agents for UI work
+awesome-design-md
+impeccable
+taste-skill
 ```
 
-Rules:
+| key | meaning |
+|---|---|
+| `# expansion:` | display name (file stem stays the id) |
+| `# description:` | one-liner shown in the UI |
+| `# capacity:` | extra listing slots, default **100** |
+| `# rule:` | one instruction the AI must follow (repeatable) |
 
-1. Every id must exist in plugins.txt (vault validate checks this).
-2. An id may appear in any number of expansions.
-3. Expansions never copy files - installing an expansion installs its members.
-4. Names are kebab-case file stems: ai-design-studio.txt -> "ai-design-studio".
+## Semantics
+
+- **Listing capacity** = `100` (base) + the capacity of every expansion.
+  The default plugin listing is up to 100 entries; one 100-slot expansion makes
+  it 200, two make it 300, and so on.
+- **Rules are binding.** When an expansion is active, the AI must update its
+  behaviour to match its rules, and every response should account for them.
+- `capacity` is a non-negative integer. `0` means the expansion adds ids
+  without raising the listing limit.
+- An id may appear in any number of expansions, but every id must exist in
+  `plugins.txt` (`vault validate` checks this).
+- Names are kebab-case file stems: `ai-design-studio.txt` -> `ai-design-studio`.
