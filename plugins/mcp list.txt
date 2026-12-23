@@ -26,3 +26,4 @@ roblox-studio | Roblox Studio MCP | github.com/Roblox/roblox-studio-agent-plugin
 unreal-mcp | Unreal MCP | github.com/ChiR24/Unreal_mcp | actors, Blueprints, materials, Niagara
 unity-mcp | Unity MCP | github.com/CoplayDev/unity-mcp | editor control via MCP
 godot-mcp | Godot MCP | github.com/Coding-Solo/godot-mcp | editor control via MCP
+context7 | Context7 | https://mcp.context7.com/mcp | up-to-date version-specific library docs

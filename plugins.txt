@@ -107,3 +107,5 @@ spec-kit | plugin | Spec Kit | github.com/github/spec-kit | spec-driven developm
 openspec | plugin | OpenSpec | github.com/Fission-AI/OpenSpec | delta specs for adding features
 bmad-method | plugin | BMAD Method | github.com/bmad-code-org/BMAD-METHOD | team-simulation framework (v7 on Agent Skills)
 
+
+context7 | mcp | Context7 | https://mcp.context7.com/mcp | up-to-date version-specific library docs
