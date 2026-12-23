@@ -1,0 +1,109 @@
+# Unix Vault master catalog
+# id | type | name | source | what it does
+# types: skill | mcp | plugin | agent
+
+# --- design & ui ---
+taste-skill | skill | TasteSkill | github.com/Leonxlnx/taste-skill | art direction + real imagery + browser check at 1440/768/390
+impeccable | skill | Impeccable | github.com/pbakaus/impeccable | 24 design commands + 62-rule AI-slop detector
+awesome-design-md | skill | Awesome DESIGN.md | github.com/VoltAgent/awesome-design-md | brand design systems distilled into DESIGN.md
+web-design-guidelines | skill | Web Design Guidelines | github.com/vercel-labs/agent-skills | 100+ interface rules: a11y, focus, forms, motion
+ui-ux-pro-max | skill | ui-ux-pro-max | github.com/nextlevelbuilder/ui-ux-pro-max-skill | design intelligence across platforms
+playwright-mcp | mcp | Playwright MCP | npx @playwright/mcp@latest | real browser control via accessibility snapshots
+figma-context | mcp | Figma Context | github.com/GLips/Figma-Context-MCP | Figma frames and tokens to code
+figma-console | mcp | Figma Console | github.com/southleft/figma-console-mcp | Figma console and design-system access
+canvas-design | skill | Canvas Design | github.com/anthropics/skills | design philosophy to rendered PDF/PNG artifacts
+
+# --- skills & methodology ---
+superpowers | skill | Superpowers | github.com/obra/superpowers | TDD + brainstorming + subagent-driven development
+mattpocock-skills | skill | mattpocock/skills | github.com/mattpocock/skills | 27 small composable engineering skills
+ecc | skill | ECC | github.com/affaan-m/ECC | agent harness: 328 skills, 72 agents, hooks, memory
+rea | skill | Rea | github.com/morluto/rea | reverse engineer anything via MCP (dual-use)
+karpathy-rules | skill | Karpathy rules | github.com/multica-ai/andrej-karpathy-skills | 4 LLM coding principles in one CLAUDE.md
+ponytail | skill | Ponytail | github.com/DietrichGebert/ponytail | laziest senior dev: write less, stay safe (YAGNI)
+anthropic-skills | skill | Anthropic Skills | github.com/anthropics/skills | official Agent Skills + skill-creator
+graphify | skill | Graphify | github.com/Graphify-Labs/graphify | codebase to knowledge graph
+gstack | skill | gstack | github.com/garrytan/gstack | role-based agent team
+anthropic-plugins | plugin | Claude Plugins Official | github.com/anthropics/claude-plugins-official | Anthropic-managed plugin directory
+knowledge-work-plugins | plugin | Knowledge Work Plugins | github.com/anthropics/knowledge-work-plugins | plugins for knowledge workers (incl. google-workspace)
+vercel-skills | plugin | Vercel Skills CLI | github.com/vercel-labs/skills | npx installer for any skill repo
+agentskills-spec | plugin | Agent Skills Spec | github.com/agentskills/agentskills | open SKILL.md format spec
+agents-md | plugin | AGENTS.md | github.com/agentsmd/agents.md | open AGENTS.md format
+awesome-claude-code | plugin | Awesome Claude Code | github.com/hesreallyhim/awesome-claude-code | curated index of Claude Code resources
+deep-research | skill | Deep Research | Anthropic built-in plugin | multi-source web research
+claude-in-chrome | mcp | Claude in Chrome | Anthropic built-in connector | Claude drives the user's Chrome browser
+
+# --- mcp servers ---
+mcp-servers | mcp | MCP Reference Servers | github.com/modelcontextprotocol/servers | filesystem, fetch, git, memory, time
+chrome-devtools | mcp | Chrome DevTools | github.com/ChromeDevTools/chrome-devtools-mcp | live Chrome console, network, performance
+codebase-memory | mcp | codebase-memory-mcp | github.com/DeusData/codebase-memory-mcp | persistent code knowledge graph
+github-mcp | mcp | GitHub MCP | github.com/github/github-mcp-server | repos, issues, PRs, Actions, code search
+serena | mcp | Serena | github.com/oraios/serena | symbol-level code search and edits (GPL-3.0)
+fastmcp | mcp | FastMCP | github.com/jlowin/fastmcp | framework to build MCP servers
+n8n-mcp | mcp | n8n MCP | github.com/n8n-io/n8n-mcp | build and debug n8n workflows
+mcp-toolbox | mcp | MCP Toolbox | github.com/googleapis/mcp-toolbox | databases with pooling and auth
+apify-mcp | mcp | Apify MCP | github.com/apify/apify-mcp-server | scraping and data actors
+windows-mcp | mcp | Windows MCP | github.com/CursorTouch/Windows-MCP | computer use on Windows
+desktop-commander | mcp | Desktop Commander | github.com/wonderwhy-er/DesktopCommanderMCP | terminal, processes, files
+mobile-mcp | mcp | Mobile MCP | github.com/mobile-next/mobile-mcp | iOS/Android devices and emulators
+firecrawl-mcp | mcp | Firecrawl MCP | github.com/firecrawl/firecrawl-mcp-server | search, scrape, crawl to Markdown (AGPL-3.0)
+exa-mcp | mcp | Exa MCP | github.com/exa-labs/exa-mcp-server | web search and extraction
+tavily-mcp | mcp | Tavily MCP | github.com/tavily-ai/tavily-mcp | web search and extraction
+notion-mcp | mcp | Notion MCP | github.com/makenotion/notion-mcp-server | Notion pages
+supabase-mcp | mcp | Supabase MCP | github.com/supabase/mcp | Postgres schema, queries, migrations
+
+# --- game & 3d ---
+blender-mcp | mcp | Blender MCP | github.com/ahujasid/mcp-for-blender | scene editing, materials, renders (GPL-3.0)
+roblox-studio | mcp | Roblox Studio MCP | github.com/Roblox/roblox-studio-agent-plugin | live Studio: data model, Luau, Open Cloud
+unreal-mcp | mcp | Unreal MCP | github.com/ChiR24/Unreal_mcp | actors, Blueprints, materials, Niagara
+unity-mcp | mcp | Unity MCP | github.com/CoplayDev/unity-mcp | editor control via MCP
+godot-mcp | mcp | Godot MCP | github.com/Coding-Solo/godot-mcp | editor control via MCP
+meshy-3d | skill | Meshy 3D | github.com/meshy-dev/meshy-3d-agent | text/image to 3D, textures, rigging (paid credits)
+
+# --- memory & context ---
+claude-mem | plugin | claude-mem | github.com/thedotmack/claude-mem | persistent memory for Claude Code
+headroom | plugin | Headroom | github.com/headroomlabs-ai/headroom | compresses what an agent reads
+hindsight | plugin | Hindsight | github.com/hindsightai/hindsight | agents that learn over time
+mem0 | plugin | mem0 | github.com/mem0ai/mem0 | drop-in user/session/agent memory
+mempalace | plugin | MemPalace | github.com/MemPalace/mempalace | verbatim local archive of sessions/files
+openviking | plugin | OpenViking | github.com/volcengine/OpenViking | context DB: memory, docs, skills as folders (AGPL-3.0)
+cognee | plugin | Cognee | github.com/topoteretes/cognee | knowledge graphs from docs/code/chat
+graphiti | plugin | Graphiti | github.com/getzep/graphiti | temporal knowledge graph
+supermemory | plugin | Supermemory | github.com/supermemoryai/supermemory | memory + RAG + connectors
+tencent-agent-memory | plugin | TencentDB Agent Memory | github.com/TencentCloud/TencentDB-Agent-Memory | shared team memory hub
+agentmemory | plugin | AgentMemory | github.com/rohitg00/agentmemory | agent memory
+planning-with-files | skill | Planning with files | github.com/OthmanAdi/planning-with-files | persistent plan and progress in Markdown
+obsidian-second-brain | plugin | Obsidian Second Brain | github.com/eugeniughelbur/obsidian-second-brain | agent memory stored as Obsidian notes
+basic-memory | plugin | Basic Memory | github.com/basicmachines-co/basic-memory | Markdown memory over MCP (Obsidian-compatible, AGPL-3.0)
+ob1 | plugin | OB1 | github.com/NateBJones-Projects/OB1 | one shared memory DB for all AI tools
+tigerless-agent-memory | plugin | Agent Memory | github.com/tigerless-labs/agent-memory | Markdown memory + local search
+
+# --- repo context ---
+repomix | plugin | Repomix | github.com/yamadashy/repomix | repo to one AI file with secret scanning
+gitingest | plugin | Gitingest | github.com/coderamp-labs/gitingest | GitHub URL to prompt-friendly digest
+claude-context | plugin | Claude Context | github.com/zilliztech/claude-context | vector semantic code search
+code2prompt | plugin | code2prompt | github.com/mufeedvh/code2prompt | templated prompt packs from repos
+files-to-prompt | plugin | files-to-prompt | github.com/simonw/files-to-prompt | directory to prompt
+
+# --- agent harnesses ---
+openclaw | agent | OpenClaw | github.com/openclaw/openclaw | agent harness
+deepseek-harness | agent | DeepSeek Harness | github.com/deepseek-ai/deepseek-harness | plugin-based agent harness
+hermes-agent | agent | Hermes Agent | github.com/NousResearch/hermes-agent | agent that grows with you
+opencode | agent | OpenCode | github.com/anomalyco/opencode | open coding agent, 75+ providers
+orca | agent | Orca | github.com/stablyai/orca | many agents in parallel, one worktree each
+claude-code | agent | Claude Code | github.com/anthropics/claude-code | Anthropic terminal agent
+codex | agent | Codex | github.com/openai/codex | OpenAI coding agent
+pi | agent | Pi | github.com/earendil-works/pi | minimal extensible harness
+gemini-cli | agent | Gemini CLI | github.com/google-gemini/gemini-cli | Google terminal agent
+zed | agent | Zed | github.com/zed-industries/zed | editor + agent
+openhands | agent | OpenHands | github.com/OpenHands/OpenHands | platform that manages other agents
+cline | agent | Cline | github.com/cline/cline | IDE agent with approval before edits
+open-interpreter | agent | Open Interpreter | github.com/openinterpreter/openinterpreter | natural language to code execution
+goose | agent | Goose | github.com/aaif-goose/goose | Linux Foundation MCP-native agent
+aider | agent | Aider | github.com/Aider-AI/aider | classic pair programmer
+continue | agent | Continue | github.com/continuedev/continue | IDE extension agent
+
+# --- workflow & spec ---
+spec-kit | plugin | Spec Kit | github.com/github/spec-kit | spec-driven development with gated specs
+openspec | plugin | OpenSpec | github.com/Fission-AI/OpenSpec | delta specs for adding features
+bmad-method | plugin | BMAD Method | github.com/bmad-code-org/BMAD-METHOD | team-simulation framework (v7 on Agent Skills)
+

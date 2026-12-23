@@ -1,0 +1,21 @@
+# Expansion rules
+
+An expansion is a named pack of catalog ids, stored as one file per pack in
+expansion database/<name>.txt.
+
+Format:
+
+```
+# expansion: <name>
+# description: <optional>
+<id>
+<id>
+...
+```
+
+Rules:
+
+1. Every id must exist in plugins.txt (vault validate checks this).
+2. An id may appear in any number of expansions.
+3. Expansions never copy files - installing an expansion installs its members.
+4. Names are kebab-case file stems: ai-design-studio.txt -> "ai-design-studio".

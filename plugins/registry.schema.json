@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unix Vault registry entry",
+  "description": "One file per installed plugin: plugins/database/<id>.json",
+  "type": "object",
+  "required": ["id", "type", "name", "source", "installedAt", "enabled", "health"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "type": { "enum": ["skill", "mcp", "plugin", "agent"] },
+    "name": { "type": "string" },
+    "source": { "type": "string" },
+    "version": { "type": "string" },
+    "installedAt": { "type": "string", "format": "date-time" },
+    "enabled": { "type": "boolean" },
+    "requiresKey": { "type": "boolean" },
+    "keyEnv": { "type": ["string", "null"] },
+    "health": { "enum": ["ok", "waiting", "external", "failed"] },
+    "command": { "type": ["string", "null"] },
+    "url": { "type": ["string", "null"] }
+  }
+}

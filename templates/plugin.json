@@ -1,0 +1,8 @@
+{
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "0.1.0",
+  "description": "{{description}}",
+  "source": "{{source}}",
+  "entry": "main.py"
+}

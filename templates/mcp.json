@@ -1,0 +1,8 @@
+{
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "description": "{{description}}",
+  "command": "{{source}}",
+  "env": {},
+  "enabled": true
+}

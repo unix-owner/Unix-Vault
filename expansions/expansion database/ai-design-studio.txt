@@ -1,0 +1,7 @@
+# expansion: ai-design-studio
+# description: the 5-tool frontend design stack
+awesome-design-md
+impeccable
+taste-skill
+web-design-guidelines
+playwright-mcp

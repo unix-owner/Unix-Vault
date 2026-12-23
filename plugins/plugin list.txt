@@ -1,0 +1,31 @@
+# generated from plugins.txt - type = plugin
+# id | name | source | what it does
+anthropic-plugins | Claude Plugins Official | github.com/anthropics/claude-plugins-official | Anthropic-managed plugin directory
+knowledge-work-plugins | Knowledge Work Plugins | github.com/anthropics/knowledge-work-plugins | plugins for knowledge workers (incl. google-workspace)
+vercel-skills | Vercel Skills CLI | github.com/vercel-labs/skills | npx installer for any skill repo
+agentskills-spec | Agent Skills Spec | github.com/agentskills/agentskills | open SKILL.md format spec
+agents-md | AGENTS.md | github.com/agentsmd/agents.md | open AGENTS.md format
+awesome-claude-code | Awesome Claude Code | github.com/hesreallyhim/awesome-claude-code | curated index of Claude Code resources
+claude-mem | claude-mem | github.com/thedotmack/claude-mem | persistent memory for Claude Code
+headroom | Headroom | github.com/headroomlabs-ai/headroom | compresses what an agent reads
+hindsight | Hindsight | github.com/hindsightai/hindsight | agents that learn over time
+mem0 | mem0 | github.com/mem0ai/mem0 | drop-in user/session/agent memory
+mempalace | MemPalace | github.com/MemPalace/mempalace | verbatim local archive of sessions/files
+openviking | OpenViking | github.com/volcengine/OpenViking | context DB: memory, docs, skills as folders (AGPL-3.0)
+cognee | Cognee | github.com/topoteretes/cognee | knowledge graphs from docs/code/chat
+graphiti | Graphiti | github.com/getzep/graphiti | temporal knowledge graph
+supermemory | Supermemory | github.com/supermemoryai/supermemory | memory + RAG + connectors
+tencent-agent-memory | TencentDB Agent Memory | github.com/TencentCloud/TencentDB-Agent-Memory | shared team memory hub
+agentmemory | AgentMemory | github.com/rohitg00/agentmemory | agent memory
+obsidian-second-brain | Obsidian Second Brain | github.com/eugeniughelbur/obsidian-second-brain | agent memory stored as Obsidian notes
+basic-memory | Basic Memory | github.com/basicmachines-co/basic-memory | Markdown memory over MCP (Obsidian-compatible, AGPL-3.0)
+ob1 | OB1 | github.com/NateBJones-Projects/OB1 | one shared memory DB for all AI tools
+tigerless-agent-memory | Agent Memory | github.com/tigerless-labs/agent-memory | Markdown memory + local search
+repomix | Repomix | github.com/yamadashy/repomix | repo to one AI file with secret scanning
+gitingest | Gitingest | github.com/coderamp-labs/gitingest | GitHub URL to prompt-friendly digest
+claude-context | Claude Context | github.com/zilliztech/claude-context | vector semantic code search
+code2prompt | code2prompt | github.com/mufeedvh/code2prompt | templated prompt packs from repos
+files-to-prompt | files-to-prompt | github.com/simonw/files-to-prompt | directory to prompt
+spec-kit | Spec Kit | github.com/github/spec-kit | spec-driven development with gated specs
+openspec | OpenSpec | github.com/Fission-AI/OpenSpec | delta specs for adding features
+bmad-method | BMAD Method | github.com/bmad-code-org/BMAD-METHOD | team-simulation framework (v7 on Agent Skills)

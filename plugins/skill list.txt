@@ -1,0 +1,20 @@
+# generated from plugins.txt - type = skill
+# id | name | source | what it does
+taste-skill | TasteSkill | github.com/Leonxlnx/taste-skill | art direction + real imagery + browser check at 1440/768/390
+impeccable | Impeccable | github.com/pbakaus/impeccable | 24 design commands + 62-rule AI-slop detector
+awesome-design-md | Awesome DESIGN.md | github.com/VoltAgent/awesome-design-md | brand design systems distilled into DESIGN.md
+web-design-guidelines | Web Design Guidelines | github.com/vercel-labs/agent-skills | 100+ interface rules: a11y, focus, forms, motion
+ui-ux-pro-max | ui-ux-pro-max | github.com/nextlevelbuilder/ui-ux-pro-max-skill | design intelligence across platforms
+canvas-design | Canvas Design | github.com/anthropics/skills | design philosophy to rendered PDF/PNG artifacts
+superpowers | Superpowers | github.com/obra/superpowers | TDD + brainstorming + subagent-driven development
+mattpocock-skills | mattpocock/skills | github.com/mattpocock/skills | 27 small composable engineering skills
+ecc | ECC | github.com/affaan-m/ECC | agent harness: 328 skills, 72 agents, hooks, memory
+rea | Rea | github.com/morluto/rea | reverse engineer anything via MCP (dual-use)
+karpathy-rules | Karpathy rules | github.com/multica-ai/andrej-karpathy-skills | 4 LLM coding principles in one CLAUDE.md
+ponytail | Ponytail | github.com/DietrichGebert/ponytail | laziest senior dev: write less, stay safe (YAGNI)
+anthropic-skills | Anthropic Skills | github.com/anthropics/skills | official Agent Skills + skill-creator
+graphify | Graphify | github.com/Graphify-Labs/graphify | codebase to knowledge graph
+gstack | gstack | github.com/garrytan/gstack | role-based agent team
+deep-research | Deep Research | Anthropic built-in plugin | multi-source web research
+meshy-3d | Meshy 3D | github.com/meshy-dev/meshy-3d-agent | text/image to 3D, textures, rigging (paid credits)
+planning-with-files | Planning with files | github.com/OthmanAdi/planning-with-files | persistent plan and progress in Markdown

@@ -1,0 +1,8 @@
+# expansion: game-3d-builder
+# description: game engines and 3D asset creation
+blender-mcp
+roblox-studio
+unreal-mcp
+unity-mcp
+godot-mcp
+meshy-3d
