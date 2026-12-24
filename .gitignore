@@ -16,3 +16,4 @@ __pycache__/
 
 # Vercel CLI local link state
 .vercel
+.env*

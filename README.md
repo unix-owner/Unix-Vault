@@ -302,6 +302,8 @@ python site_src/build.py
 
 ### Deploy on Vercel
 
+The site is live at **<https://unix-vault.vercel.app/>** (Vercel project `unix-vault`).
+
 `vercel.json` at the repo root configures Vercel to serve the generated `site/` folder as a static site with no build step. Either import the GitHub repository at [vercel.com/new](https://vercel.com/new) (no settings need changing), or deploy from a terminal after signing in:
 
 ```powershell
