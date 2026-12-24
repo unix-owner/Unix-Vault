@@ -13,3 +13,6 @@ keys.json
 
 __pycache__/
 *.pyc
+
+# Vercel CLI local link state
+.vercel

@@ -300,6 +300,17 @@ python site_src/build.py
 - **Course progress:** each lesson has a `Mark done` button. Progress is stored only in your browser's `localStorage` under `unix-vault-course-v1` as `{"version":1,"done":{"1":true}}`; it is not sent anywhere and does not sync between browsers.
 - **Checks:** after a rebuild run `node --check site/assets/js/site.js` and `node --check site/assets/js/catalog-data.js`; the site is plain static HTML, so any static host can serve `site/`.
 
+### Deploy on Vercel
+
+`vercel.json` at the repo root configures Vercel to serve the generated `site/` folder as a static site with no build step. Either import the GitHub repository at [vercel.com/new](https://vercel.com/new) (no settings need changing), or deploy from a terminal after signing in:
+
+```powershell
+vercel login
+vercel --prod
+```
+
+Vercel serves `site/404.html` for unknown paths automatically. After changing content, rebuild `site/` locally, commit and push, then Vercel redeploys (or run `vercel --prod` again).
+
 ## Maintenance and CI
 
 Run the same checks CI runs (`.github/workflows/ci.yml`, Python 3.12 + Node 20 on pushes to `main`/`master` and pull requests):
