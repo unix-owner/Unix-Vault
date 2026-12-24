@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API keys · Unix Vault</title>
+<meta name="description" content="Keys never touch plugins.txt, expansions, registry files, sessions or chat logs. The Vault only tells you which environment variable to set and gives an example command; your shell or OS handles the secret.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="API keys · Unix Vault">
+<meta property="og:description" content="Keys never touch plugins.txt, expansions, registry files, sessions or chat logs. The Vault only tells you which environment variable to set and gives an example command; your shell or OS handles the secret.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">API keys</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link active" href="api-keys.html" aria-current="page"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link active" href="api-keys.html" aria-current="page"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Customize · 03</span>
+            <h1>API keys and environment variables</h1>
+            <p class="lede">Keys never touch plugins.txt, expansions, registry files, sessions or chat logs. The Vault only tells you which environment variable to set and gives an example command; your shell or OS handles the secret.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>6 min</b> read</span>
+              <span class="meta-chip">6 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="which-entries-need-a-key">Which entries need a key<a class="anchor" href="#which-entries-need-a-key" aria-label="Link to this section">#</a></h2><p>An entry requires a key only when its type is <code>mcp</code> and its id contains one of these twelve hints:</p><pre><code>supabase notion figma firecrawl exa tavily apify github meshy context7 openai anthropic</code></pre><p>Examples: <code>github-mcp</code>, <code>figma-context</code>, <code>context7</code>, <code>exa-mcp</code>, <code>notion-mcp</code>, <code>supabase-mcp</code>. Skills, plugins and agents never require a Vault-managed key, and an MCP with none of the hints is treated as keyless.</p><h2 id="environment-variable-naming">Environment variable naming<a class="anchor" href="#environment-variable-naming" aria-label="Link to this section">#</a></h2><pre><code>UNIX_VAULT_&lt;ID&gt;_KEY      where &lt;ID&gt; = id uppercased with non-alphanumerics replaced by _</code></pre><div class="table-scroll"><table><thead><tr><th>Entry id</th><th>Environment variable</th></tr></thead><tbody><tr><td><code>github-mcp</code></td><td><code>UNIX_VAULT_GITHUB_MCP_KEY</code></td></tr><tr><td><code>context7</code></td><td><code>UNIX_VAULT_CONTEXT7_KEY</code></td></tr><tr><td><code>figma-context</code></td><td><code>UNIX_VAULT_FIGMA_CONTEXT_KEY</code></td></tr><tr><td><code>exa-mcp</code></td><td><code>UNIX_VAULT_EXA_MCP_KEY</code></td></tr></tbody></table></div><h2 id="setting-a-key">Setting a key<a class="anchor" href="#setting-a-key" aria-label="Link to this section">#</a></h2><pre><code><span class="c"># Windows (persists for new terminals)</span>
+setx UNIX_VAULT_GITHUB_MCP_KEY &quot;your-key-here&quot;
+<span class="c">
+# PowerShell, current window only</span>
+$env:UNIX_VAULT_GITHUB_MCP_KEY = &quot;your-key-here&quot;
+<span class="c">
+# macOS / Linux (add to ~/.bashrc or ~/.zshrc to persist)</span>
+export UNIX_VAULT_GITHUB_MCP_KEY=&quot;your-key-here&quot;</code></pre><div class="callout callout--warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Restart your tool.</b> Environment changes only apply to processes started after <code>setx</code> or after you edit your shell profile. Reopen your AI client or terminal, then run Settings → <code>8.) Health check</code>.</div></div><h2 id="how-the-vault-surfaces-keys">How the Vault surfaces keys<a class="anchor" href="#how-the-vault-surfaces-keys" aria-label="Link to this section">#</a></h2><pre><code>⚙️  Settings  →  7.) API keys &amp; tokens
+
+GitHub MCP · setx UNIX_VAULT_GITHUB_MCP_KEY &quot;your-key-here&quot;
+Context7 · setx UNIX_VAULT_CONTEXT7_KEY &quot;your-key-here&quot;</code></pre><p>During install a keyed MCP is reported as <code>⏸ Name · mcp · needs a key -&gt; env var ENV</code> and the chat report counts needs-key entries as pending in its health line. That is a reminder, not a crash. The separate health check (Settings → 8) tests reachability: an MCP with a URL gets a 5-second HTTP GET and is <code>ok</code> only if that request succeeds with a 2xx/3xx response (a 4xx/5xx status counts as <code>waiting</code>); an MCP with a command checks whether its first word is on <code>PATH</code>. Setting the key in your shell lets the server authenticate when your AI client launches it; run the health check after setting it to see the current state.</p><h2 id="what-is-stored-on-disk">What is stored on disk<a class="anchor" href="#what-is-stored-on-disk" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>File</th><th>Contains key values?</th><th>Key-related fields</th></tr></thead><tbody><tr><td><code>plugins.txt</code></td><td>Never</td><td>None</td></tr><tr><td><code>expansions/...</code></td><td>Never</td><td>None</td></tr><tr><td><code>plugins/database/&lt;id&gt;.json</code></td><td>Never</td><td><code>requiresKey</code>, <code>keyEnv</code></td></tr><tr><td><code>sessions/*.md</code></td><td>Never</td><td>Plugin ids only</td></tr><tr><td><code>backups/*.zip</code></td><td>Never</td><td>Copies registry files with only <code>keyEnv</code> names</td></tr></tbody></table></div><h2 id="safety-rules-in-chat">Safety rules in chat<a class="anchor" href="#safety-rules-in-chat" aria-label="Link to this section">#</a></h2><ul><li>Never print, ask for, echo or store a real key, token or password.</li><li>Show only the environment variable name and a placeholder such as <code>"your-key-here"</code>.</li><li>If a user pastes a secret, do not repeat it, do not save it, and suggest rotating it.</li><li>The web app API never stores keys either; it only derives <code>requiresKey</code> and <code>keyEnv</code> from the same hints.</li></ul><div class="callout callout--tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><div><b>Rotating a key</b> Overwrite the environment variable with the new value, restart the tool, and run the health check. No Vault file needs editing.</div></div></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="settings.html"><span class="dir">← Previous</span><span class="pt">Settings reference</span></a><a class="pager-link next" href="import-export.html"><span class="dir">Next →</span><span class="pt">Import &amp; export</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#which-entries-need-a-key">Which entries need a key</a><a href="#environment-variable-naming">Environment variable naming</a><a href="#setting-a-key">Setting a key</a><a href="#how-the-vault-surfaces-keys">How the Vault surfaces keys</a><a href="#what-is-stored-on-disk">What is stored on disk</a><a href="#safety-rules-in-chat">Safety rules in chat</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

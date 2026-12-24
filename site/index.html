@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unix Vault — AI tooling, sealed.</title>
+<meta name="description" content="Unix Vault is an open-source, local-first catalog and installer for AI tooling — 91 MCP servers, skills, plugins and agents, driven by a strict chat protocol, a stdlib Python CLI and plain text files.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Unix Vault — AI tooling, sealed.">
+<meta property="og:description" content="Unix Vault is an open-source, local-first catalog and installer for AI tooling — 91 MCP servers, skills, plugins and agents, driven by a strict chat protocol, a stdlib Python CLI and plain text files.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a class="active" aria-current="page" href="index.html">Home</a><a href="index.html#features">Features</a><a href="index.html#simulator">Simulator</a><a href="index.html#catalog">Catalog</a><a href="learn/index.html">Learn</a><a href="docs/index.html">Docs</a><a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal"><span class="dot"></span> Open-source AI tooling vault · 91 tools inside</span>
+      <h1 class="hero-title reveal" style="--delay:70ms">
+        <span class="line">Every AI tool.</span>
+        <span class="line">One sealed</span>
+        <span class="line grad-text">vault.</span>
+      </h1>
+      <p class="hero-sub reveal" style="--delay:120ms">Unix Vault is a local-first catalog and installer for <strong>MCP servers, skills, plugins and agents</strong>. Say <strong>AUV</strong> in chat, describe what you are building, and it suggests, installs, health-checks and remembers your stack — in plain files you own.</p>
+      <div class="hero-actions reveal" style="--delay:170ms">
+        <a class="btn btn--primary btn--lg" href="#simulator">Open the live vault <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--lg" href="#catalog">Explore 91 tools</a>
+      </div>
+      <div class="hero-hint reveal" style="--delay:210ms">
+        <span>Try it in chat:</span> <kbd>AUV</kbd> <span>→</span> <kbd>1</kbd> <span>→</span> <kbd>1</kbd> <span>→ describe your project</span>
+      </div>
+      <div class="hero-stats reveal" style="--delay:250ms">
+        <div class="stat"><span class="stat-value" data-count="91">91</span><span class="stat-label">Curated tools</span></div>
+        <div class="stat"><span class="stat-value" data-count="40">40</span><span class="stat-label">Chat screens</span></div>
+        <div class="stat"><span class="stat-value" data-count="300">300</span><span class="stat-label">Listing capacity</span></div>
+        <div class="stat"><span class="stat-value" data-count="0">0</span><span class="stat-label">Telemetry</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="vault-card reveal" id="vault-card" style="--delay:160ms">
+  <span class="vault-tag"><span class="pulse-teal"></span> VAULT CORE · ONLINE</span>
+  <svg class="vault-art" viewBox="0 0 560 596" role="img" aria-label="A glowing hexagonal vault core surrounded by orbital rings and a grid">
+    <defs>
+      <pattern id="vault-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+        <path d="M36 0H0V36" fill="none" stroke="rgba(196,226,231,.065)" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f0803f" stop-opacity=".62"/>
+        <stop offset=".5" stop-color="#f0803f" stop-opacity=".14"/>
+        <stop offset="1" stop-color="#f0803f" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="halo-teal" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#7fe3d2" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#7fe3d2" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="hexA" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#42616c"/>
+        <stop offset=".5" stop-color="#1d333c"/>
+        <stop offset="1" stop-color="#0d191e"/>
+      </linearGradient>
+      <linearGradient id="hexB" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#263f49"/>
+        <stop offset="1" stop-color="#0c171c"/>
+      </linearGradient>
+      <linearGradient id="vGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe2c8"/>
+        <stop offset=".35" stop-color="#ffa15f"/>
+        <stop offset="1" stop-color="#e46727"/>
+      </linearGradient>
+      <linearGradient id="tealLine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7fe3d2" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#7fe3d2" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#7fe3d2" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="blur-v" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+      <filter id="blur-s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+
+    <rect width="560" height="596" fill="url(#vault-grid)" opacity=".85"/>
+    <circle cx="280" cy="286" r="250" fill="url(#halo)"/>
+    <circle cx="280" cy="286" r="196" fill="url(#halo-teal)" opacity=".45"/>
+
+    <!-- orbital rings -->
+    <g class="orbit-spin">
+      <circle cx="280" cy="286" r="218" fill="none" stroke="rgba(196,226,231,.13)" stroke-width="1"/>
+      <circle cx="280" cy="286" r="218" fill="none" stroke="rgba(240,128,63,.65)" stroke-width="2.4" stroke-dasharray="60 200 18 200" stroke-linecap="round"/>
+      <circle cx="498" cy="286" r="4.5" fill="#f0803f"/>
+      <circle cx="498" cy="286" r="11" fill="none" stroke="rgba(240,128,63,.4)" stroke-width="1"/>
+      <circle cx="70" cy="220" r="3" fill="#7fe3d2"/>
+    </g>
+    <g class="orbit-spin-rev">
+      <circle cx="280" cy="286" r="172" fill="none" stroke="rgba(127,227,210,.2)" stroke-width="1" class="orbit-dash"/>
+      <circle cx="280" cy="114" r="5" fill="#7fe3d2"/>
+      <circle cx="280" cy="114" r="12" fill="none" stroke="rgba(127,227,210,.35)" stroke-width="1"/>
+    </g>
+
+    <!-- outer tick ring -->
+    <g stroke="rgba(196,226,231,.28)" stroke-width="1.4" stroke-linecap="round">
+      <path d="M280 56v12"/><path d="M389 85l-6 10"/><path d="M479 161l-10 6"/><path d="M510 286h-12"/>
+      <path d="M479 411l-10-6"/><path d="M389 487l-6-10"/><path d="M171 487l6-10"/><path d="M81 411l10-6"/>
+      <path d="M50 286h12"/><path d="M81 161l10 6"/><path d="M171 85l6 10"/>
+    </g>
+
+    <!-- circuit traces -->
+    <g fill="none" stroke="rgba(127,227,210,.34)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160 211H104l-18 18" class="link-line"/>
+      <path d="M400 211h54l20-20" class="link-line"/>
+      <path d="M400 349h48l16 16" class="link-line"/>
+      <path d="M160 349H118l-14 14" class="link-line"/>
+      <path d="M280 142V98" class="link-line"/>
+    </g>
+    <g fill="#7fe3d2">
+      <circle cx="86" cy="229" r="3.2"/><circle cx="474" cy="191" r="3.2"/>
+      <circle cx="464" cy="365" r="3.2"/><circle cx="104" cy="363" r="3.2"/><circle cx="280" cy="96" r="3"/>
+    </g>
+
+    <!-- vault hex body -->
+    <g>
+      <ellipse cx="280" cy="430" rx="136" ry="22" fill="#000" opacity=".45" filter="url(#blur-s)"/>
+      <path d="M280 140 402 210v140L280 420 158 350V210Z" fill="#060c0f" opacity=".8" transform="translate(0 10)"/>
+      <path d="M280 140 402 210v140L280 420 158 350V210Z" fill="url(#hexA)" stroke="rgba(214,238,242,.55)" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M280 166 379 223.5v113L280 393 181 336.5v-113Z" fill="url(#hexB)" stroke="rgba(255,255,255,.14)" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- inner glow + V -->
+      <g class="core-glow">
+        <ellipse cx="280" cy="280" rx="74" ry="86" fill="rgba(240,128,63,.55)" filter="url(#blur-v)"/>
+      </g>
+      <path d="M232 226 280 336 328 226" fill="none" stroke="rgba(255,170,110,.65)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" filter="url(#blur-v)"/>
+      <path d="M232 226 280 336 328 226" fill="none" stroke="url(#vGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M238 226 280 325" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-linecap="round"/>
+      <!-- vertex nodes -->
+      <circle cx="402" cy="210" r="8" fill="#7fe3d2" stroke="#0b171b" stroke-width="2.4"/>
+      <circle cx="402" cy="210" r="15" fill="none" stroke="rgba(127,227,210,.35)" stroke-width="1.2"/>
+      <circle cx="158" cy="350" r="5" fill="#f0803f" stroke="#0b171b" stroke-width="2"/>
+      <circle cx="280" cy="140" r="4" fill="#e9c46a" stroke="#0b171b" stroke-width="2"/>
+      <circle cx="158" cy="210" r="3" fill="rgba(214,238,242,.6)"/>
+      <circle cx="280" cy="420" r="3" fill="rgba(214,238,242,.6)"/>
+    </g>
+
+    <!-- floating readings -->
+    <g font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="rgba(196,226,231,.55)" letter-spacing="1.4">
+      <text x="420" y="268">S01 · MAIN</text>
+      <text x="86" y="278">AUV</text>
+      <text x="426" y="392">LOCAL</text>
+    </g>
+    <g fill="none" stroke="rgba(196,226,231,.25)" stroke-width="1">
+      <path d="M412 276h34"/><path d="M414 386h24"/>
+    </g>
+
+    <!-- sparks -->
+    <g fill="#ffb27d">
+      <circle class="spark" cx="122" cy="152" r="2.6"/>
+      <circle class="spark" cx="446" cy="446" r="2.4"/>
+      <circle class="spark" cx="90" cy="424" r="2"/>
+    </g>
+    <g stroke="#7fe3d2" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+      <path d="M448 118v10M443 123h10"/>
+      <path d="M108 300v8M104 304h8"/>
+    </g>
+  </svg>
+  <div class="vbadge vbadge--mcp"><span class="vbadge-type">MCP servers</span><strong class="vbadge-value">28</strong><span class="vbadge-cap">live connectors</span></div>
+  <div class="vbadge vbadge--skills"><span class="vbadge-type">Skills</span><strong class="vbadge-value">18</strong><span class="vbadge-cap">ways of working</span></div>
+  <div class="vbadge vbadge--plugins"><span class="vbadge-type">Plugins</span><strong class="vbadge-value">29</strong><span class="vbadge-cap">+ 16 agents</span></div>
+  <div class="chat-chip">
+    <span class="chat-chip-icon" aria-hidden="true">›</span>
+    <div class="chat-chip-text">
+      <span class="chat-chip-cmd">AUV</span>
+      <span class="chat-chip-sub">Activate Unix Vault · from any chat</span>
+    </div>
+    <span class="chat-chip-status" aria-hidden="true"></span>
+  </div>
+</div>
+    </div>
+  </div>
+</section><div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group"><span class="ticker-item">MCP servers</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Agent skills</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Plugins</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Agents</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">AI Design Studio</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Game &amp; 3D Builder</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">40 chat screens</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">91 curated tools</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Local-first</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">MIT licensed</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Zero telemetry</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Key-safe by design</span><span class="ticker-star" aria-hidden="true">✦</span></div>
+    <div class="ticker-group"><span class="ticker-item">MCP servers</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Agent skills</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Plugins</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Agents</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">AI Design Studio</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Game &amp; 3D Builder</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">40 chat screens</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">91 curated tools</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Local-first</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">MIT licensed</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Zero telemetry</span><span class="ticker-star" aria-hidden="true">✦</span><span class="ticker-item">Key-safe by design</span><span class="ticker-star" aria-hidden="true">✦</span></div>
+  </div>
+</div><section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span> Why Unix Vault</span>
+        <h2 class="section-title">A strict interface for a<br>messy tool shelf.</h2>
+      </div>
+      <p class="section-sub reveal" style="--delay:90ms">Ninety-one tools is a lot to hold in your head. Unix Vault turns the shelf into one calm, deterministic menu — in chat, in your terminal and in the browser — with every action written in plain text on your disk.</p>
+    </div>
+
+    <div class="bento">
+      <article class="b-card b-card--7 b-card--feature reveal">
+        <span class="b-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
+        <h3>Say AUV. The Vault answers.</h3>
+        <p>No terminal incantations. <code>agent.md</code> defines 40 exact screens, so any AI session that loads it becomes the Vault’s interface: same menu, same spacing, same next question every time. Invalid replies reprint the screen — never a guessed install.</p>
+        <div class="mini-chat" aria-hidden="true">
+          <div class="u">AUV</div>
+          <div class="b"><span class="lead">🧰 Unix Vault activated.</span>
+Hello User!
+What are we working with?
+
+ 1.) Start a project        (pick plugins / skills / MCPs)
+ 2.) Resume last session
+ 3.) Browse catalog
+ 4.) Settings<span class="cursor"></span></div>
+        </div>
+        <a class="b-card-tag" href="docs/chat-protocol.html">Read the chat contract <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="b-card b-card--5 reveal" style="--delay:80ms">
+        <span class="b-card-icon b-card-icon--gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+        <h3>91 tools, four kinds.</h3>
+        <p>Every entry has an id, a type, a name, a source and a one-line description. Real projects, one catalog.</p>
+        <div class="bars" aria-hidden="true">
+          <div class="bar-row"><span class="name">Plugins</span><span class="bar-track"><span class="bar-fill" style="--w:100%;--bd:120ms;--bar:linear-gradient(90deg,#9db8ff,#6f91f2)"></span></span><span class="val">29</span></div>
+          <div class="bar-row"><span class="name">MCP</span><span class="bar-track"><span class="bar-fill" style="--w:97%;--bd:220ms;--bar:linear-gradient(90deg,#ffa062,#f0803f)"></span></span><span class="val">28</span></div>
+          <div class="bar-row"><span class="name">Skills</span><span class="bar-track"><span class="bar-fill" style="--w:62%;--bd:320ms;--bar:linear-gradient(90deg,#7fe3d2,#3fb3a8)"></span></span><span class="val">18</span></div>
+          <div class="bar-row"><span class="name">Agents</span><span class="bar-track"><span class="bar-fill" style="--w:55%;--bd:420ms;--bar:linear-gradient(90deg,#e9c46a,#c99a36)"></span></span><span class="val">16</span></div>
+        </div>
+        <a class="b-card-tag" href="#catalog">Search the live catalog <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="b-card b-card--5 reveal">
+        <span class="b-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m12 3-1.9 5.8L4 10.7l6.1 1.9L12 18.5l1.9-5.9 6.1-1.9-6.1-1.9Z"/><path d="M19 3v4"/><path d="M17 5h4"/><path d="M5 16v3"/><path d="M3.5 17.5h3"/></svg></span>
+        <h3>Suggestions you can explain.</h3>
+        <p>“AI will suggest” is a transparent keyword ranker: tokenise, drop 59 stop words, match whole words, rank and show up to six scored picks with the reason on every line; binding expansion rules can then append a few extras.</p>
+        <div class="kw-row" aria-hidden="true">
+          <span class="kw kw--hot">design</span><span class="kw kw--hot">browser</span><span class="kw">memory</span><span class="kw">blender</span><span class="kw">3d</span><span class="kw">research</span>
+        </div>
+        <div class="suggest-lines" aria-hidden="true">
+          <div class="suggest-line"><span class="n">1.</span><span class="nm">TasteSkill</span><span class="why">matches: design</span></div>
+          <div class="suggest-line"><span class="n">2.</span><span class="nm">Playwright MCP</span><span class="why">matches: browser</span></div>
+          <div class="suggest-line"><span class="n">3.</span><span class="nm">Impeccable</span><span class="why">popular default</span></div>
+        </div>
+        <a class="b-card-tag" href="docs/suggestions.html">See how ranking works <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="b-card b-card--7 reveal" style="--delay:80ms">
+        <span class="b-card-icon b-card-icon--teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>Expansion packs with house rules.</h3>
+        <p>Expansions bundle related ids, add listing slots and carry binding rules the assistant must follow — like always offering Playwright MCP alongside a design skill so the result gets checked in a real browser.</p>
+        <div class="cap-meter" aria-hidden="true">
+          <span class="cap-seg cap-seg--base">BASE 100</span>
+          <span class="cap-seg cap-seg--pack">+ DESIGN 100</span>
+          <span class="cap-seg cap-seg--pack2">+ GAME 100</span>
+        </div>
+        <div class="cap-total"><span>Listing capacity with the two shipped packs</span><b>300 slots</b></div>
+        <a class="b-card-tag" href="docs/expansions.html">Browse expansions &amp; rules <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="b-card reveal">
+        <span class="b-card-icon b-card-icon--teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 8.8-8.8"/><path d="m16 7 3 3"/><path d="m19 4 2 2"/></svg></span>
+        <h3>Keys stay in your shell.</h3>
+        <p>The Vault stores env-var <em>names</em>, never secrets. Set the variable your shell owns, restart your tool and re-run the health check.</p>
+        <div class="kw-row" aria-hidden="true">
+          <span class="kw kw--hot">UNIX_VAULT_&lt;ID&gt;_KEY</span><span class="kw">never stored</span>
+        </div>
+        <a class="b-card-tag" href="docs/api-keys.html">API keys guide <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="b-card reveal" style="--delay:70ms">
+        <span class="b-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Every install leaves a plan.</h3>
+        <p>Each run writes a Markdown session with the description, ids and checklists. Option 2 resumes the newest one and re-installs what still exists.</p>
+        <div class="session-snip" aria-hidden="true">
+          <div class="h"># Session 20261224-101500</div>
+          <div><span class="k">project:</span> dark portfolio for a 3D artist</div>
+          <div><span class="k">plugins:</span> playwright-mcp, taste-skill</div>
+          <div><span class="t">## Plan</span></div>
+          <div>- [ ] build the hero at 1440 / 768 / 390</div>
+        </div>
+        <a class="b-card-tag" href="docs/sessions.html">Sessions &amp; resume <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="b-card reveal" style="--delay:140ms">
+        <span class="b-card-icon b-card-icon--blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg></span>
+        <h3>Stdlib Python. Static site.</h3>
+        <p>One <code>vault.py</code> with zero dependencies powers the CLI, installer and tests. This site ships hand-written HTML, CSS and vanilla JS — no frameworks, no trackers.</p>
+        <div class="kw-row" aria-hidden="true">
+          <span class="kw">python vault.py validate</span><span class="kw kw--hot">OK · 91 entries</span>
+        </div>
+        <a class="b-card-tag" href="docs/cli.html">CLI reference <span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+
+    <div class="trust-strip reveal" style="--delay:120ms">
+      <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>No telemetry, no accounts</b><span>Everything is plain text inside one folder you own and can read.</span></div></div>
+      <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Secrets never stored</b><span>Registry, sessions, backups and chat only ever mention env-var names.</span></div></div>
+      <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><div><b>MIT licensed</b><span>Fork the catalog, the protocol and the site. PRs and ideas welcome.</span></div></div>
+      <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg><div><b>Deterministic by design</b><span>Same description, same picks — every screen and suggestion is testable.</span></div></div>
+    </div>
+  </div>
+</section><section class="section section--tight" id="workflow">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--teal"><span class="dot"></span> How it works</span>
+        <h2 class="section-title">From idea to installed<br>stack in four moves.</h2>
+      </div>
+      <p class="section-sub reveal" style="--delay:90ms">The whole flow happens in conversation. No terminal required, no hidden state, no installs until you explicitly confirm the selection.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-ghost" aria-hidden="true">01</span>
+        <span class="step-no">ACTIVATE</span>
+        <h3>Open the Vault</h3>
+        <p>Type <code>AUV</code> in any loaded session. The assistant prints the Main Menu itself and enters state <code>MAIN</code>, even mid-task.</p>
+        <div class="step-code"><span class="tok tok--accent">AUV</span><span>→</span><span class="tok">S01</span></div>
+      </div>
+      <div class="step reveal" style="--delay:80ms">
+        <span class="step-ghost" aria-hidden="true">02</span>
+        <span class="step-no">CHOOSE</span>
+        <h3>Describe or pick</h3>
+        <p>Ask for suggestions in plain words, or search and toggle numbered entries by hand. Picks wear a <code>✅</code> and stay across searches.</p>
+        <div class="step-code"><span class="tok">1</span><span class="tok">1</span><span class="tok">describe project</span></div>
+      </div>
+      <div class="step reveal" style="--delay:160ms">
+        <span class="step-ghost" aria-hidden="true">03</span>
+        <span class="step-no">INSTALL</span>
+        <h3>Refine and seal it</h3>
+        <p>The Selected loop repeats — add more, remove some, send a custom message — until you reply <code>1.) Let’s start working!</code>.</p>
+        <div class="step-code"><span class="tok tok--accent">1.) Let’s start working!</span></div>
+      </div>
+      <div class="step reveal" style="--delay:240ms">
+        <span class="step-ghost" aria-hidden="true">04</span>
+        <span class="step-no">REMEMBER</span>
+        <h3>Keep the plan</h3>
+        <p>Sources land in <code>plugins/downloaded/</code>, registry JSON in <code>plugins/database/</code>, health is checked and a session file is saved for later.</p>
+        <div class="step-code"><span class="tok tok--teal">sessions/…md</span><span class="tok">health ✓</span></div>
+      </div>
+    </div>
+  </div>
+</section><section class="section" id="simulator">
+  <div class="container console-grid">
+    <div class="console-copy reveal">
+      <span class="eyebrow eyebrow--teal"><span class="dot"></span> Live simulator</span>
+      <h2 class="section-title">Drive the real menu.<br>Nothing to install.</h2>
+      <p>This is a faithful, browser-only mirror of the scripted protocol. It boots at <code>AUV</code>, uses a copy of the real 91-entry catalog and runs the actual <code>suggest()</code> rules — tokenising, stop words, fallback picks and expansion bindings.</p>
+      <ul class="console-points">
+        <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M20 6 9 17l-5-5"/></svg></span><span>Start a project, browse, search, open Settings and try a backup or reset.</span></li>
+        <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M20 6 9 17l-5-5"/></svg></span><span>Type replies or tap the suggestion chips; numbers toggle picks, <code>s</code> searches, <code>d</code> is done.</span></li>
+        <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M20 6 9 17l-5-5"/></svg></span><span>Try <code>1 → 1 →</code> “a dark portfolio site for a 3D artist with Blender renders”.</span></li>
+        <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M20 6 9 17l-5-5"/></svg></span><span>Say <code>AUV</code> at any time to jump back to the Main Menu.</span></li>
+      </ul>
+      <p class="console-note">Demo only: the installer is simplified and writes nothing to disk. The real Vault is <code>vault.py</code> + <code>agent.md</code> in the repository.</p>
+    </div>
+    <div class="chat-window reveal" style="--delay:100ms">
+      <div class="chat-head">
+        <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="chat-title">unix-vault — chat</span>
+        <span class="chat-mode"><i></i> Scripted protocol</span>
+      </div>
+      <div class="chat-body" id="sim-chat" data-logo="assets/img/logo-mark.svg" role="log" aria-live="polite" aria-label="Unix Vault chat simulator"></div>
+      <div class="chat-foot">
+        <div class="sim-chips" id="sim-chips"></div>
+        <form class="sim-bar" id="sim-form" autocomplete="off">
+          <span aria-hidden="true">›</span>
+          <label class="sr-only" for="sim-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Reply to Unix Vault</label>
+          <input id="sim-input" name="reply" type="text" placeholder="Pick 1-10 or q…" aria-label="Reply to Unix Vault">
+          <button class="sim-btn" type="submit" aria-label="Send reply"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section><section class="section" id="catalog">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span> The catalog</span>
+        <h2 class="section-title">91 curated tools.<br>One pipe-separated file.</h2>
+      </div>
+      <p class="section-sub reveal" style="--delay:90ms">Every card below is generated from the repository’s real <code>plugins.txt</code>. Search by name, description or id, or filter by type. This is the same catalog the picker and suggestions use.</p>
+    </div>
+    <div class="catalog-panel reveal">
+      <div class="catalog-toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <label for="catalog-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the catalog</label>
+          <input id="catalog-search" type="search" placeholder="Search browser, memory, design, 3d…" autocomplete="off">
+        </div>
+        <div class="filter-tabs" role="group" aria-label="Filter by type">
+          <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">All <b>91</b></button>
+          <button class="filter-tab" type="button" data-filter="mcp" aria-pressed="false">MCP <b>28</b></button>
+          <button class="filter-tab" type="button" data-filter="skill" aria-pressed="false">Skills <b>18</b></button>
+          <button class="filter-tab" type="button" data-filter="plugin" aria-pressed="false">Plugins <b>29</b></button>
+          <button class="filter-tab" type="button" data-filter="agent" aria-pressed="false">Agents <b>16</b></button>
+        </div>
+      </div>
+      <div class="catalog-meta">
+        <span id="catalog-count">Showing 12 of 91 entries</span>
+        <span class="live"><i></i> Live copy of plugins.txt · <span id="catalog-total">91</span> entries</span>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+      <div class="catalog-foot">
+        <p>In the real Vault the same list becomes numbered picker lines (S02), verbatim in catalog order. Found a missing tool? Open a PR against <code>plugins.txt</code>.</p>
+        <button class="btn btn--ghost btn--sm" id="catalog-more" type="button">Show more →</button>
+      </div>
+    </div>
+  </div>
+</section><section class="section" id="learn">
+  <div class="container">
+    <div class="learn-panel reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> The Unix Vault course</span>
+        <h2 class="section-title">100 lessons.<br>From first AUV<br>to capstone.</h2>
+        <p class="lead">A complete, scrollable course in ten modules. Every numbered lesson includes a goal, a plain-language explanation, a hands-on tutorial, a “how it works” box and a checkpoint — with progress saved in your browser.</p>
+        <div class="learn-stats">
+          <div class="learn-stat"><b>100</b><span>Lessons</span></div>
+          <div class="learn-stat"><b>10</b><span>Modules</span></div>
+          <div class="learn-stat"><b>4</b><span>Parts per lesson</span></div>
+          <div class="learn-stat"><b>0</b><span>Sign-ups</span></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="learn/index.html">Open the lesson plan <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="learn/module-01-orientation.html#lesson-1">Start Lesson 1</a>
+        </div>
+      </div>
+      <div class="module-map" aria-label="Course modules">
+        <a href="learn/module-01-orientation.html"><span class="mno">01</span><span class="mname">Orientation & First Contact</span><span class="mrange">1–10</span></a><a href="learn/module-02-reading-screens.html"><span class="mno">02</span><span class="mname">Reading Every Screen</span><span class="mrange">11–20</span></a><a href="learn/module-03-manual-picking.html"><span class="mno">03</span><span class="mname">Manual Picking & the Selected Loop</span><span class="mrange">21–30</span></a><a href="learn/module-04-ai-suggestions.html"><span class="mno">04</span><span class="mname">AI Suggestions</span><span class="mrange">31–40</span></a><a href="learn/module-05-installing-health.html"><span class="mno">05</span><span class="mname">Installing & Health Checks</span><span class="mrange">41–50</span></a><a href="learn/module-06-catalog-packs.html"><span class="mno">06</span><span class="mname">Customizing the Catalog & Packs</span><span class="mrange">51–60</span></a><a href="learn/module-07-sharing-backups.html"><span class="mno">07</span><span class="mname">Sharing, Importing & Backups</span><span class="mrange">61–70</span></a><a href="learn/module-08-templates-api.html"><span class="mno">08</span><span class="mname">Templates, Agents & Web API</span><span class="mrange">71–80</span></a><a href="learn/module-09-workflows-troubleshooting.html"><span class="mno">09</span><span class="mname">Power Workflows & Troubleshooting</span><span class="mrange">81–90</span></a><a href="learn/module-10-capstone.html"><span class="mno">10</span><span class="mname">Capstone & Maintenance</span><span class="mrange">91–100</span></a>
+      </div>
+    </div>
+  </div>
+</section><section class="section" id="faq">
+  <div class="container faq-wrap">
+    <div class="faq-intro reveal">
+      <span class="eyebrow"><span class="dot"></span> FAQ</span>
+      <h2 class="section-title">Twenty questions,<br>straight answers.</h2>
+      <p>Short, honest answers about activation, suggestions, keys, files and the course — with links to the page that goes deeper. Still stuck? Open an issue on GitHub.</p>
+      <div class="faq-count"><b>20</b> answers · chat, CLI, keys, files &amp; course</div>
+    </div>
+    <div class="faq-list reveal" style="--delay:90ms">
+      <div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-1" id="faq-q-1"><span class="qno">01</span><span>What is Unix Vault?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1"><div class="faq-a-inner">Unix Vault is an open-source catalog and installer for AI tooling: MCP servers, skills, plugins and agents. It gives you a strict chat menu, a stdlib Python CLI and a local folder of plain text files to pick, install, health-check and remember the tools a project needs. <a href="docs/overview.html">Read the overview →</a></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2" id="faq-q-2"><span class="qno">02</span><span>Is Unix Vault free and open source?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2"><div class="faq-a-inner">Yes. Everything — the 91-entry catalog, <code>agent.md</code>, <code>vault.py</code>, expansions and this website — is in the public repository under the MIT License. Clone it, fork it, open issues or send pull requests. <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">View it on GitHub ↗</a></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-3" id="faq-q-3"><span class="qno">03</span><span>Do I need to know how to code or use a terminal?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3"><div class="faq-a-inner">No. The recommended route is pure chat: load <code>agent.md</code>, <code>rules.md</code> and <code>skill.md</code> into your AI session and type <code>AUV</code>. The AI prints every menu as chat text. The terminal CLI exists for people who prefer commands or need to validate, back up or extend the catalog.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-4" id="faq-q-4"><span class="qno">04</span><span>What is the difference between plugins, MCPs, skills and agents?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4"><div class="faq-a-inner">A <strong>skill</strong> teaches a workflow or standard (for example TasteSkill for visual direction). An <strong>MCP</strong> connects an external tool over the Model Context Protocol. A <strong>plugin</strong> adds features to an agent, and an <strong>agent</strong> is a complete coding-assistant harness such as OpenCode, Codex or Claude Code. All four live in one catalog.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-5" id="faq-q-5"><span class="qno">05</span><span>How do I activate it in chat?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5"><div class="faq-a-inner">Type any trigger: <code>AUV</code>, <code>Activate Unix Vault</code>, <code>Activate the Unix Vault</code>, <code>Open Unix Vault</code> or <code>/vault</code>. Case and surrounding punctuation do not matter. The Vault prints the Main Menu (S01) and waits for your reply — even from the middle of another task. <a href="docs/quickstart.html">See the quickstart →</a></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-6" id="faq-q-6"><span class="qno">06</span><span>Does it work inside any AI chat?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6"><div class="faq-a-inner">It works with any assistant session that has loaded <code>agent.md</code>, <code>rules.md</code> and <code>skill.md</code>. The protocol is plain Markdown and literal templates, so no plugin or SDK is required. The bundled web app injects the three files automatically when it starts a session.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-7" id="faq-q-7"><span class="qno">07</span><span>What happens when I choose “AI will suggest”?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7"><div class="faq-a-inner">You describe your project in ordinary words. A deterministic keyword ranker tokenises your description, drops 59 filler words, scores all 91 entries on whole-word matches, sorts them and takes up to six initial picks (or six fallback defaults when nothing scores) — each labelled with the words that matched, or “popular default” if it scored nothing. Expansion rules are then applied and can append extra picks. Both suggestion lines and the Selected block show all final picks. <a href="docs/suggestions.html">How suggestions work →</a></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-8" id="faq-q-8"><span class="qno">08</span><span>Does the suggestion engine call an AI model API?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8"><div class="faq-a-inner">No. <code>suggest()</code> is local Python: regex tokenising, a stop-word list, substring-of-words scoring, alphabetical tie-breaking and six fallback defaults. The same project description always gives the same picks, which is what makes the chat output testable.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-9" id="faq-q-9"><span class="qno">09</span><span>How many tools are in the catalog?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9"><div class="faq-a-inner">91 entries: 29 plugins, 28 MCP servers, 18 skills and 16 agents. They come from real open-source projects and services, and every one is listed in <code>plugins.txt</code> with its source and a one-line description. You can search the full catalog on this page.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-10" id="faq-q-10"><span class="qno">10</span><span>What are expansions and listing capacity?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-10" role="region" aria-labelledby="faq-q-10"><div class="faq-a-inner">Expansions are named packs of catalog ids with optional binding rules. The picker lists up to 100 entries plus 100 for every expansion with capacity 100. Two packs ship in the repo — AI Design Studio and Game & 3D Builder — so today’s listing capacity is 300 slots for 91 entries. <a href="docs/expansions.html">Expansions explained →</a></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-11" id="faq-q-11"><span class="qno">11</span><span>Where do downloaded plugins go?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-11" role="region" aria-labelledby="faq-q-11"><div class="faq-a-inner">Under the vault folder: GitHub sources are shallow-cloned into <code>plugins/downloaded/&lt;id&gt;/</code>. URL, command and external sources get a small <code>source.txt</code> or <code>command.txt</code> marker instead. Every installed entry also gets <code>plugins/database/&lt;id&gt;.json</code> in the registry. Nothing is installed until you confirm <code>1.) Let’s start working!</code></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-12" id="faq-q-12"><span class="qno">12</span><span>Are my API keys stored by Unix Vault?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-12" role="region" aria-labelledby="faq-q-12"><div class="faq-a-inner">Never. The Vault only knows which environment variable name an MCP expects, such as <code>UNIX_VAULT_GITHUB_MCP_KEY</code>, and prints an example <code>setx</code> command with a placeholder. Keys do not appear in the catalog, registry, session files, backups or chat logs. <a href="docs/api-keys.html">API keys guide →</a></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-13" id="faq-q-13"><span class="qno">13</span><span>What does “needs a key” mean during install?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-13" role="region" aria-labelledby="faq-q-13"><div class="faq-a-inner">The entry is an MCP server whose id contains one of twelve service hints (for example <code>github</code>, <code>figma</code> or <code>context7</code>). Install records it and the chat report shows <code>⏸ &lt;Name&gt; · &lt;type&gt; · needs a key -&gt; env var &lt;ENV&gt;</code>. Set that environment variable in your shell or OS, restart your tool, then run Settings → 8.) Health check.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-14" id="faq-q-14"><span class="qno">14</span><span>Why does a health check say “waiting”?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-14" role="region" aria-labelledby="faq-q-14"><div class="faq-a-inner">For non-MCP tools the downloaded folder is missing or empty. For an MCP with a URL, the 5-second HTTP GET did not succeed. For an MCP with a command, the first word of the command is not found on your <code>PATH</code>. Fix the cause, then re-run Settings → 8 or <code>python vault.py connect all</code>.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-15" id="faq-q-15"><span class="qno">15</span><span>Can I resume an install later?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-15" role="region" aria-labelledby="faq-q-15"><div class="faq-a-inner">Yes. Every install saves a Markdown session file in <code>sessions/</code> with the project description, plugin ids, a plan and a progress checklist. Choose <code>2.) Resume last session</code> from the Main Menu; reply <code>y</code> and the Vault re-installs the ids that still exist in the catalog.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-16" id="faq-q-16"><span class="qno">16</span><span>How do I back up or move my setup?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-16" role="region" aria-labelledby="faq-q-16"><div class="faq-a-inner">Use <code>6.) Export / share setup</code> for a portable zip of your catalog, instructions, configuration and expansions. Use Settings → 10 → 1.) Backup for a fuller zip that also includes registry files. Restore latest extracts the newest backup from <code>backups/</code>. <a href="docs/import-export.html">Import &amp; export →</a></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-17" id="faq-q-17"><span class="qno">17</span><span>What does reset delete?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-17" role="region" aria-labelledby="faq-q-17"><div class="faq-a-inner">Settings → 10 → 3.) Reset asks you to type <code>RESET</code> in capitals. It empties <code>plugins/downloaded/</code>, <code>plugins/database/</code> and <code>plugins/cache/</code>. Your catalog, expansions, instruction files, sessions, exports and backups stay untouched. Take a backup first if you may want the registry back.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-18" id="faq-q-18"><span class="qno">18</span><span>Can I add my own tools, MCP servers or packs?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-18" role="region" aria-labelledby="faq-q-18"><div class="faq-a-inner">Absolutely. Add entries in chat (Settings → 4), from the CLI with <code>python vault.py add</code>, by importing an <code>mcp.json</code> or catalog lines, or by scaffolding with <code>python vault.py new</code>. Build custom expansions from Settings → 1. Run <code>python vault.py validate</code> afterwards. <a href="docs/catalog.html">Catalog format →</a></div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-19" id="faq-q-19"><span class="qno">19</span><span>Does this website install anything on my computer?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-19" role="region" aria-labelledby="faq-q-19"><div class="faq-a-inner">No. The catalog search and chat simulator on this page are a browser-only demo built from a copy of the real 91-entry catalog. The simulator mirrors the protocol and suggestion algorithm, but simulated installs write nothing to disk. Real installs happen only through <code>vault.py</code> or the web app engine.</div></div>
+</div><div class="faq-item">
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-20" id="faq-q-20"><span class="qno">20</span><span>Where can I learn all of this step by step?</span><span class="qicon" aria-hidden="true"></span></button>
+  <div class="faq-a" id="faq-a-20" role="region" aria-labelledby="faq-q-20"><div class="faq-a-inner">Take the free <a href="learn/index.html">100-lesson course</a>: 10 modules that move from your first <code>AUV</code> through manual picking, suggestions, installs, health checks, expansions, imports, the web API and a capstone project. Every lesson has an explanation, a tutorial, a “how it works” box and a checkpoint you can tick off.</div></div>
+</div>
+    </div>
+  </div>
+</section><section class="section section--tight" id="get-started">
+  <div class="container">
+    <div class="cta-band reveal">
+      <span class="eyebrow"><span class="dot"></span> Ready when you are</span>
+      <h2>Unseal your next<br>AI stack.</h2>
+      <p>Clone the repository, load the three instruction files into your session and type <code>AUV</code>. Or start with the simulator above and learn the rest in the 100-lesson course.</p>
+      <div class="cta-actions">
+        <a class="btn btn--primary btn--lg" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> View on GitHub <span class="arrow arrow--up" aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost btn--lg" href="docs/quickstart.html">Read the quickstart <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="cmd-pill">
+        <span class="dollar" aria-hidden="true">$</span>
+        <code>git clone https://github.com/larppear67-alt/Unix-Vault.git</code>
+        <button type="button" data-copy-repo>Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#simulator">Live simulator</a>
+        <a href="index.html#catalog">Catalog · 91 tools</a>
+        <a href="learn/index.html">100-lesson course</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="docs/quickstart.html">Quickstart</a>
+        <a href="docs/chat-protocol.html">Chat protocol</a>
+        <a href="docs/how-it-works.html">How it works</a>
+        <a href="docs/cli.html">CLI reference</a>
+        <a href="docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+<script src="assets/js/catalog-data.js"></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

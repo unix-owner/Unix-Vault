@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog format · Unix Vault</title>
+<meta name="description" content="The catalog is one pipe-separated text file. This page covers the exact field rules, valid ids and types, source kinds, the generated per-type views, and how catalog edits are validated.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Catalog format · Unix Vault">
+<meta property="og:description" content="The catalog is one pipe-separated text file. This page covers the exact field rules, valid ids and types, source kinds, the generated per-type views, and how catalog edits are validated.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">Catalog format</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link active" href="catalog.html" aria-current="page"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link active" href="catalog.html" aria-current="page"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Core concepts · 04</span>
+            <h1>The catalog: plugins.txt and list views</h1>
+            <p class="lede">The catalog is one pipe-separated text file. This page covers the exact field rules, valid ids and types, source kinds, the generated per-type views, and how catalog edits are validated.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>7 min</b> read</span>
+              <span class="meta-chip">10 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="one-line-per-entry">One line per entry<a class="anchor" href="#one-line-per-entry" aria-label="Link to this section">#</a></h2><p><code>plugins.txt</code> is the master catalog. Lines starting with <code>#</code> are comments; blank lines are ignored. Every other line must split into exactly five fields on <code>|</code>:</p><pre><code><span class="c"># id | type | name | source | what it does</span>
+taste-skill | skill | TasteSkill | github.com/Leonxlnx/taste-skill | art direction + real imagery + browser check at 1440/768/390
+playwright-mcp | mcp | Playwright MCP | npx @playwright/mcp@latest | real browser control via accessibility snapshots
+context7 | mcp | Context7 | https://mcp.context7.com/mcp | up-to-date version-specific library docs</code></pre><h2 id="field-reference">Field reference<a class="anchor" href="#field-reference" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Field</th><th>Rules</th><th>Examples</th></tr></thead><tbody><tr><td><code>id</code></td><td>Unique; regex <code>^[a-z0-9][a-z0-9-]*$</code>. Also the install folder and registry filename.</td><td><code>taste-skill</code>, <code>github-mcp</code>, <code>roblox-studio</code></td></tr><tr><td><code>type</code></td><td>One of <code>skill</code>, <code>mcp</code>, <code>plugin</code>, <code>agent</code>.</td><td><code>mcp</code></td></tr><tr><td><code>name</code></td><td>Display name used in pickers, suggestions and reports.</td><td>Playwright MCP</td></tr><tr><td><code>source</code></td><td>How to obtain or launch the entry — see source kinds below.</td><td><code>github.com/owner/repo</code>, <code>npx @playwright/mcp@latest</code></td></tr><tr><td><code>what it does</code></td><td>One-line description shown verbatim in menus and used in keyword scoring.</td><td>real browser control via accessibility snapshots</td></tr></tbody></table></div><h2 id="source-kinds">Source kinds<a class="anchor" href="#source-kinds" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Detected when</th><th>Install result</th></tr></thead><tbody><tr><td><code>git</code></td><td>Starts with <code>github.com/</code></td><td>Shallow clone into <code>plugins/downloaded/&lt;id&gt;/</code>; failure is not fatal.</td></tr><tr><td><code>command</code></td><td>First word is one of <code>npx</code>, <code>uvx</code>, <code>node</code>, <code>python</code>, <code>python3</code>, <code>docker</code>, <code>deno</code>, <code>bun</code></td><td><code>command.txt</code> holds the command; MCP health checks the executable on PATH.</td></tr><tr><td><code>url</code></td><td>Starts with <code>http://</code> or <code>https://</code></td><td><code>source.txt</code> holds the URL; MCP health does a 5-second GET (ok only on a 2xx/3xx response).</td></tr><tr><td><code>external</code></td><td>Anything else</td><td><code>source.txt</code> holds the source; recorded only.</td></tr></tbody></table></div><h2 id="generated-list-views">Generated list views<a class="anchor" href="#generated-list-views" aria-label="Link to this section">#</a></h2><p>Three files under <code>plugins/</code> are regenerated by <code>sync</code> and after any catalog change:</p><div class="table-scroll"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code>plugins/plugin list.txt</code></td><td>Header plus lines for <code>type = plugin</code></td></tr><tr><td><code>plugins/skill list.txt</code></td><td>Header plus lines for <code>type = skill</code></td></tr><tr><td><code>plugins/mcp list.txt</code></td><td>Header plus lines for <code>type = mcp</code></td></tr></tbody></table></div><p>Each view line is <code>id | name | source | what it does</code> under a two-line header. Note there is no <code>agent list.txt</code> — agents live only in the master catalog.</p><h2 id="current-catalog-composition">Current catalog composition<a class="anchor" href="#current-catalog-composition" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Type</th><th>Entries</th><th>Notable members</th></tr></thead><tbody><tr><td><code>plugin</code></td><td>29</td><td>Repomix, Gitingest, claude-mem, mem0, Spec Kit, OpenSpec, BMAD Method, OpenViking, claude-context</td></tr><tr><td><code>mcp</code></td><td>28</td><td>Playwright MCP, Figma Context, GitHub MCP, Context7, Serena, Blender MCP, Roblox Studio MCP, Unity MCP</td></tr><tr><td><code>skill</code></td><td>18</td><td>TasteSkill, Impeccable, Awesome DESIGN.md, Web Design Guidelines, Superpowers, Planning with files, Deep Research</td></tr><tr><td><code>agent</code></td><td>16</td><td>OpenCode, Codex, Claude Code, Cline, OpenHands, Goose, Aider, Zed</td></tr></tbody></table></div><h2 id="adding-and-removing-entries">Adding and removing entries<a class="anchor" href="#adding-and-removing-entries" aria-label="Link to this section">#</a></h2><h3 id="h-from-chat">From chat</h3><p>Use <code>4.) Settings</code> → <code>4.) Add plugins</code> for guided prompts (id, type, name, source, what it does) or <code>5.) Remove plugins</code> to remove by id, optionally deleting its installed files. See <a href="settings.html">Settings reference</a>.</p><h3 id="h-from-the-cli">From the CLI</h3><pre><code>python vault.py add my-skill skill &quot;My Skill&quot; github.com/me/my-skill &quot;does something useful&quot;
+python vault.py remove my-skill
+python vault.py remove my-skill --installed</code></pre><h3 id="h-by-hand">By hand</h3><p>Append or edit a line in <code>plugins.txt</code>, then regenerate the views and validate:</p><pre><code>python vault.py sync
+python vault.py validate</code></pre><h2 id="what-validation-checks">What validation checks<a class="anchor" href="#what-validation-checks" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Problem</th><th>Message</th></tr></thead><tbody><tr><td>Line does not have five fields</td><td><code>plugins.txt:N: expected 5 fields, got K</code></td></tr><tr><td>Id not kebab-case</td><td><code>plugins.txt:N: bad id 'X'</code></td></tr><tr><td>Unknown type</td><td><code>plugins.txt:N: unknown type 't'</code></td></tr><tr><td>Duplicate id</td><td><code>plugins.txt:N: duplicate id 'x'</code></td></tr><tr><td>Registry entry not in catalog</td><td><code>registry x: not in catalog</code></td></tr><tr><td>Expansion references unknown id</td><td><code>expansion name: unknown id x</code></td></tr></tbody></table></div><div class="callout callout--tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><div><b>Ids are forever.</b> Renaming an id orphans its registry file, downloads folder and session references. Prefer a new id plus removing the old one deliberately.</div></div></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="suggestions.html"><span class="dir">← Previous</span><span class="pt">AI suggestions</span></a><a class="pager-link next" href="sessions.html"><span class="dir">Next →</span><span class="pt">Install &amp; sessions</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#one-line-per-entry">One line per entry</a><a href="#field-reference">Field reference</a><a href="#source-kinds">Source kinds</a><a href="#generated-list-views">Generated list views</a><a href="#current-catalog-composition">Current catalog composition</a><a href="#adding-and-removing-entries">Adding and removing entries</a><a href="#what-validation-checks">What validation checks</a><a href="#h-from-chat" class="toc-sub">From chat</a><a href="#h-from-the-cli" class="toc-sub">From the CLI</a><a href="#h-by-hand" class="toc-sub">By hand</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

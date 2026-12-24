@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 04 — AI Suggestions · Unix Vault</title>
+<meta name="description" content="Pull apart the deterministic keyword ranker behind “AI will suggest” and learn to steer it. Lessons 31–40 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Module 04 — AI Suggestions · Unix Vault">
+<meta property="og:description" content="Pull apart the deterministic keyword ranker behind “AI will suggest” and learn to steer it. Lessons 31–40 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a class="active" aria-current="page" href="../learn/index.html">Learn</a><a href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Learn</a><span class="sep">/</span><span class="here">Module 04</span></nav>
+    <details class="mobile-nav"><summary>Course modules</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html" aria-current="page"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></div></details>
+    <div class="learn-layout">
+      <aside class="learn-sidebar" aria-label="Course modules"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html" aria-current="page"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></aside>
+      <div class="course-main">
+        <header class="module-banner">
+          <div class="mb-kicker"><span>Module 04 of 10</span><span>·</span><span>Lessons 31–40</span><span>·</span><span>10 lessons</span></div>
+          <h1>AI Suggestions</h1>
+          <p>Pull apart the deterministic keyword ranker behind “AI will suggest” and learn to steer it.</p>
+          <div class="mb-meta"><span class="meta-chip"><b>Outcome</b> Explain why any entry was suggested and write project descriptions that retrieve the right picks, including rule extras.</span><span class="meta-chip">~60 min</span><span class="meta-chip">Explanation · Tutorial · How · Checkpoint</span></div>
+          <div class="module-progress">
+            <div class="progress-track"><i data-module-bar="4" style="width:0%"></i></div>
+            <span data-module-progress="4">0 / 10 complete</span>
+          </div>
+        </header>
+
+        <nav class="lesson-jump" aria-label="Lessons in this module"><a href="#lesson-31" title="Why suggestions are deterministic">31</a><a href="#lesson-32" title="Tokenising and the stop-word filter">32</a><a href="#lesson-33" title="Scoring and tie-breaking">33</a><a href="#lesson-34" title="The fallback six defaults">34</a><a href="#lesson-35" title="Reading a full suggestion screen (S05)">35</a><a href="#lesson-36" title="Steering descriptions for web &amp; design">36</a><a href="#lesson-37" title="Steering descriptions for 3D &amp; games">37</a><a href="#lesson-38" title="Steering descriptions for memory, repo &amp; research">38</a><a href="#lesson-39" title="Expansion rules in effect">39</a><a href="#lesson-40" title="Module 4 recap: explain every pick">40</a></nav>
+
+        <article class="lesson-article" id="lesson-31" data-lesson="31">
+  <header class="lesson-head">
+    <div class="lesson-num">31</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 31 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Why suggestions are deterministic</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 31 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain what “AI will suggest” really does and why it has no hidden model call.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The phrase “AI will suggest” is friendly framing for a transparent keyword ranker. There is no second model deciding what to install. The Vault takes your description, lowercases and tokenises it, drops common filler words, scores every catalog entry on whole-word matches, sorts the results and shows the best six. The surrounding AI is only presenting the result using the protocol&#x27;s template.</p><p>That determinism is a feature. You can predict, test and explain every pick. If you disagree with a suggestion, you can point to the exact word that pulled it in and either refine the description with <code>4.) Custom message</code> or switch to manual picking with <code>2.) Add more</code>. Nothing mysterious is happening behind the screen.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From the Main Menu choose <code>1</code> to open the picker, then <code>1</code> again for AI will suggest. Read the prompt <code>Describe your project (a long prompt is fine):</code> (S04).</li><li>Type <code>a small portfolio website for a photographer</code>. Read the <code>Based on your project, I suggest:</code> screen (S05).</li><li>Note the reason at the end of every suggestion line: either <code>matches: word, word</code> or <code>popular default</code>.</li><li>Send <code>AUV</code>, then repeat the exact same description. Confirm the suggestion list is identical.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The function lives in <code>vault.py</code> as <code>suggest(description)</code> and is mirrored in the integration engine and in this site&#x27;s simulator. It tokenises with <code>[a-z0-9]+</code>, filters short words and stop words, builds each entry&#x27;s haystack from name, description, type and source, adds one point per matched query word as a whole word, sorts by score then display name, takes six and finally applies expansion bindings. The same five-stage explanation appears in <code>agent.md</code> so the chat assistant computes the same expected picks.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>State in one sentence what algorithm produces the suggestion lines, and give one reason determinism makes the Vault easier to trust and test.</div>
+    <button class="done-btn" type="button" data-done="31" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-32" data-lesson="32">
+  <header class="lesson-head">
+    <div class="lesson-num">32</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 32 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Tokenising and the stop-word filter</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 32 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Show how a plain-English description becomes a short list of scored words.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The ranker works on tokens, not grammar. First it lowercases the description and extracts every run of letters and digits with a simple regex. Words of two characters or fewer are discarded. Then it removes the 59-word stop list: common verbs, pronouns, prepositions and filler adjectives such as <code>make</code>, <code>just</code>, <code>good</code>, <code>nice</code>, <code>cool</code>, <code>best</code> and <code>really</code>. Duplicate words are irrelevant because scoring checks each unique remaining word once.</p><p>The stop list matters because a long, chatty prompt could otherwise score on noise. “Make me a really nice site” should not outrank a concrete noun like <code>browser</code> or <code>blender</code>. After filtering, the useful nouns and technical terms remain — and those are exactly the words catalog descriptions are written with.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Write this description in your notes: <code>Make me a cool, modern website with really good design for my studio.</code></li><li>Lowercase it and split on non-alphanumeric characters. Cross out single letters like <code>a</code> and two-letter words like <code>me</code>, <code>my</code>.</li><li>Remove filler words such as <code>make</code>, <code>cool</code>, <code>with</code>, <code>really</code>, <code>good</code>, <code>for</code>, <code>the</code>. What remains? Likely <code>modern</code>, <code>website</code>, <code>design</code>, <code>studio</code>.</li><li>Enter the full sentence in the simulator&#x27;s S04 prompt. Then enter just <code>modern website design studio</code> and compare the suggestion lists.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Tokenising and filtering are simple list operations with no stemming and no synonyms. <code>renders</code> stays <code>renders</code>, <code>forms</code> stays <code>forms</code>, and whole-word matching later means <code>form</code> does not match <code>forms</code>. That limitation is worth knowing when you write descriptions: a word only helps if it appears in the catalog&#x27;s own wording or as an exact form. The full stop list is visible in <code>vault.py</code> and reproduced in <code>agent.md</code>; the chat protocol applies it identically so suggestions stay testable.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Take a sentence of your own and list its remaining tokens after tokenising and stop-word filtering. You should have fewer than half the original words and only meaningful nouns or technical terms.</div>
+    <button class="done-btn" type="button" data-done="32" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-33" data-lesson="33">
+  <header class="lesson-head">
+    <div class="lesson-num">33</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 33 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Scoring and tie-breaking</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 33 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain how entries earn points, how ties are sorted and why the initial scored list holds at most six picks.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>For each catalog entry the ranker builds a lowercase haystack: name + description + type + source. It then checks each filtered query word for a whole-word match in that haystack. A matching word adds one point. Entries with zero points are left out. Entries with points are sorted by score descending, then display name A→Z, and at most the top six become the initial picks. A pick&#x27;s reason shows up to three of its matched words.</p><p>This is why the reasons are so useful. Two entries might both score 2, but one might have matched <code>browser</code> and <code>design</code> while the other matched <code>web</code> and <code>design</code>. The reason line tells you which words did the work. If a suggestion looks wrong, look at the words that matched and ask whether your description or the catalog wording is responsible.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Pick a description with two strong words, for example <code>design system</code>. Type it at S04 and read the reasons on the suggestion lines.</li><li>Notice each reason lists only matched words. Figma Console scores 2 by matching both <code>design</code> and <code>system</code>; entries that match only <code>design</code> score 1 and follow it.</li><li>Look for ties on screen: lines with the same number of matched words are ordered alphabetically by display name.</li><li>Count the suggestion lines: up to six scored or fallback picks, followed by any rule-pulled extras (<code>design system</code> shows eight), then the Selected block.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Whole-word matching uses word boundaries, so matching is literal and safe from accidental substrings. The haystack deliberately includes source as well as name and description: a description word like <code>blender</code> can match a source like <code>github.com/…/blender-mcp</code>, and a type word like <code>mcp</code> would match mcp entries — though <code>mcp</code> is only useful if you actually put it in your description. Sorting ties alphabetically makes the result stable across machines and Python versions. The limit of six applies to the initial scored or fallback picks; expansion rules can append extras to both the suggestion lines and the Selected block, so S05 can show more than six picks.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Without rereading, explain: how many points does an entry get per matched word, what breaks ties, what is the maximum number of initial scored picks, what can make the final list longer, and what does the number after <code>matches:</code> represent?</div>
+    <button class="done-btn" type="button" data-done="33" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-34" data-lesson="34">
+  <header class="lesson-head">
+    <div class="lesson-num">34</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 34 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">The fallback six defaults</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 34 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Name the default picks, trigger them deliberately and explain the <code>popular default</code> label.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>When no catalog entry scores at least one point, the ranker starts from six tried-and-tested defaults instead of an empty screen: <code>taste-skill</code>, <code>superpowers</code>, <code>context7</code>, <code>playwright-mcp</code>, <code>repomix</code> and <code>planning-with-files</code> — TasteSkill, Superpowers, Context7, Playwright MCP, Repomix and Planning with files. Because none of them matched a query word, every line is labelled <code>popular default</code>. Then expansion rules run on those defaults: the AI Design Studio rule text contains the substring <code>pi</code> inside “picked”, so the agent Pi is appended as a seventh pick, also labelled <code>popular default</code>.</p><p>The fallback keeps the flow usable for vague descriptions. All six are broadly useful for software and design work: visual direction, an engineering workflow, current library docs, real browser testing, repository packing and persistent planning. They are also a good excuse to try <code>4.) Custom message</code>: add a sentence with concrete nouns and watch the defaults get replaced by scored picks.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Type a description made only of filler words, such as <code>make me a cool nice thing</code> — no concrete nouns.</li><li>Read S05. Every line ends with <code>popular default</code>. The first six entries are TasteSkill, Superpowers, Context7, Playwright MCP, Repomix and Planning with files — and a seventh, Pi, is pulled in by a rule.</li><li>Run it again with <code>zzzz qqqq</code> (words that match nothing in the catalog). Confirm the same seven picks appear.</li><li>Read the Selected block under them: its numbered list matches the same seven picks in the same order.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The fallback is an explicit ordered list of six ids in the engine, used when the scored list is empty. Default picks carry no matched words, so the formatter prints <code>popular default</code>. Expansion binding still runs afterwards: TasteSkill and Playwright MCP are both in the AI Design Studio pack, so that pack is in effect. Its rules are scanned for entry names and ids as substrings, and <code>pi</code> (the id of the agent Pi) appears inside the word “picked”, so Pi is appended. Rule matching is literal string matching, not word matching.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Name all six fallback tools in order, explain when the Vault uses them instead of scored results, and say why a seventh pick (Pi) joins them.</div>
+    <button class="done-btn" type="button" data-done="34" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-35" data-lesson="35">
+  <header class="lesson-head">
+    <div class="lesson-num">35</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 35 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Reading a full suggestion screen (S05)</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 35 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Break S05 into its four regions: suggestions, expansion rules, Selected list and the four options.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>S05 has up to four regions. First, <code>Based on your project, I suggest:</code> with numbered entries and their reasons — up to six scored or fallback picks plus any entries appended by expansion rules. Second, whenever at least one expansion has a rule, a heading <code>Expansion rules in effect (follow them):</code> followed by every rule of every expansion in the form <code> - [Expansion name] rule text</code> (at most eight lines; the block is omitted only if no expansion has rules). Third, <code>Selected:</code> with the final numbered picks, each as <code>Name · type</code>. Fourth, the familiar four options: <code>1.) Let&#x27;s start working!</code>, <code>2.) Add more</code>, <code>3.) Remove some</code>, <code>4.) Custom message</code>.</p><p>Both blocks show all final picks — the scored or fallback picks plus any entries pulled in by expansion rules — in the same order. The suggestion lines add reasons and descriptions; the Selected block is the clean cart you are about to install. Always read the Selected block before installing, because that is what <code>1.) Let&#x27;s start working!</code> will install.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Trigger a rich suggestion: <code>AUV</code> → <code>1</code> → <code>1</code> → <code>a 3D game website with Blender renders and browser checks</code>.</li><li>Read region one: the numbered suggestion lines (<code>n.) Name · type · description · reason</code>). This run has seven picks: four scored entries (Blender MCP, Claude in Chrome, Playwright MCP, TasteSkill) plus three rule-pulled extras (Pi, Rea, Meshy 3D). Note which reasons contain <code>matches:</code> and which say <code>popular default</code>.</li><li>Read the rules block under <code>Expansion rules in effect (follow them):</code> — one line per rule of every expansion, all four shipped rules, whether or not a pack was touched.</li><li>Read the Selected block and the four options under it. Count the entries: both lists contain the same picks in the same order, including rule-pulled extras such as Pi, Rea and Meshy 3D.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The engine first computes the scored or fallback picks, then applies expansion rules: for each expansion whose ids intersect the current picks, it scans each rule for entries whose lowercased name or id appears as a substring and appends them. Both the suggestion lines and the Selected block are rendered from that one final list, numbered from 1 in picks order. The rules block under the suggestion lines is separate: it prints every rule of every expansion (expansion order, then rule order, at most eight lines) and is omitted entirely only when no expansion has a rule. The Selected lines carry no check marks, descriptions or reasons.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Open S05 for the 3D description above and point to each of the four regions. Count the suggestion lines and the Selected entries (they should be equal). Then name which entries were pulled in by rules rather than by keyword score.</div>
+    <button class="done-btn" type="button" data-done="35" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-36" data-lesson="36">
+  <header class="lesson-head">
+    <div class="lesson-num">36</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 36 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Steering descriptions for web &amp; design</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 36 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Craft project descriptions that reliably surface the design and frontend tools you want.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Good descriptions borrow the catalog&#x27;s vocabulary. Design entries talk about <code>design</code>, <code>web</code>, <code>guidelines</code>, <code>interface</code>, <code>browser</code>, <code>check</code>, <code>motion</code> and <code>system</code>. A prompt that says only “make it pretty” keeps the word <code>pretty</code> after filtering, but <code>pretty</code> appears in no catalog entry, so nothing scores and the picker falls back to the six defaults; a prompt that says “a responsive marketing site with a polished visual system. Needs a real browser check and clear web design guidelines.” hits several whole words and pulls TasteSkill, Web Design Guidelines, Figma Console, Playwright MCP, Awesome DESIGN.md and Canvas Design.</p><p>Because the five design tools form the AI Design Studio pack, picking any of them activates its two binding rules. One rule says to also offer Playwright MCP so the result can be checked in a browser; the other prefers skill-type entries over agents for UI work. You do not have to memorise that: the Vault prints the rules on S05 and enforces them in the Selected list.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Read the catalog descriptions of the five design tools in the AI Design Studio pack: awesome-design-md, impeccable, taste-skill, web-design-guidelines and playwright-mcp.</li><li>Collect shared nouns that survive the tokenizer: <code>design</code>, <code>browser</code>, <code>check</code>, <code>guidelines</code>, <code>interface</code>, <code>system</code>, <code>figma</code>, <code>motion</code>. Remember that two-letter words such as <code>ui</code> are dropped before scoring.</li><li>Write a two-sentence description: <code>A responsive marketing site with a polished visual system. Needs a real browser check and clear web design guidelines.</code></li><li>Enter it at S04. Expect TasteSkill, Web Design Guidelines, Figma Console, Playwright MCP, Awesome DESIGN.md, Canvas Design and Pi (pulled in by a rule). Note the rules block printed underneath.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The query words are matched against the full haystack including source. For example <code>playwright</code> appears in Playwright MCP&#x27;s name and source; <code>guidelines</code> appears in Web Design Guidelines&#x27; name and description; <code>figma</code> appears in Figma MCP descriptions. Words that are too generic and in the stop list (such as <code>good</code> or <code>nice</code>) are ignored, and two-letter words like <code>ui</code> are dropped before matching. Words that are absent from every catalog line do nothing. Steering is therefore a matter of matching nouns to the real catalog — the catalog explorer on this site is a convenient cheat sheet.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Run the two-sentence description in the simulator. Confirm TasteSkill, Web Design Guidelines and Playwright MCP appear and that the rules block is shown. Write down the matched words from two suggestion lines.</div>
+    <button class="done-btn" type="button" data-done="36" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-37" data-lesson="37">
+  <header class="lesson-head">
+    <div class="lesson-num">37</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 37 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Steering descriptions for 3D &amp; games</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 37 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Use the Game &amp; 3D Builder vocabulary and explain how its rules change the Selected list.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The Game &amp; 3D Builder pack contains blender-mcp, roblox-studio, unreal-mcp, unity-mcp, godot-mcp and meshy-3d. Its two binding rules are: ask which engine (Roblox, Unity, Unreal, Godot) before installing more than one engine MCP, and include Meshy 3D only when the user needs new assets, not when editing an existing project. Those rules are not suggestions; once your picks intersect the pack, the assistant must follow them.</p><p>Write <code>blender</code> and <code>renders</code>, not <code>3d</code>: the tokenizer keeps only words longer than two characters, so <code>3d</code> never scores and never appears after <code>matches:</code>. Meshy 3D is pulled into the picks automatically because the second rule names “Meshy 3D”, even though you never wrote <code>meshy</code>; it joins Blender MCP and Roblox Studio MCP even though it matched no query word, so its reason is <code>popular default</code>. Rea is pulled in for a stranger reason: the engine rule contains “Unreal”, and the id <code>rea</code> is a substring of “Unreal”, so it is also labelled <code>popular default</code>. If you only want one engine, say which one in your description or trim the cart with <code>3.) Remove some</code>.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Search the catalog for <code>blender</code>, <code>roblox</code>, <code>unity</code>, <code>unreal</code>, <code>godot</code> and <code>meshy</code> and read the descriptions of the six Game &amp; 3D Builder members. (The catalog explorer also matches <code>3d</code> as a substring inside Meshy 3D, but the suggestion tokenizer drops <code>3d</code>.)</li><li>At S04 enter: <code>A 3D prototype in Roblox with new 3D assets and Blender renders.</code></li><li>Read the suggestions. Expect Blender MCP (<code>matches: blender, renders</code>), Roblox Studio MCP (<code>matches: roblox</code>), Rea (<code>popular default</code>) and Meshy 3D (<code>popular default</code>). Only two entries scored: the surviving tokens are <code>prototype</code>, <code>roblox</code>, <code>new</code>, <code>assets</code>, <code>blender</code> and <code>renders</code>, because <code>3d</code> is only two characters and is dropped before scoring.</li><li>Find <code>Expansion rules in effect (follow them):</code> under the suggestions and read all four rules, including the two for Game &amp; 3D Builder. Check the Selected block: Rea and Meshy 3D are rule-pulled extras. Neither matched a query word, so both say <code>popular default</code>. Rea is pulled because the engine rule contains “Unreal” and the id <code>rea</code> is a substring; Meshy 3D is pulled because the other rule names “Meshy 3D”.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Rules are line-oriented text in the expansion file. When picks intersect an expansion, the engine scans each rule line for catalog entries whose lowercased name or id appears anywhere in the rule text (a substring check, not whole-word) and appends them to the picks. The rule about asking which engine before installing more than one engine MCP is also an instruction for the assistant; the chat contract requires it to be respected in the conversation that follows. This blend of deterministic binding and assistant-followed rules is the point of expansions: packs carry both tools and house style.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Trigger the 3D description above and name both Game &amp; 3D Builder rules. State which rule is a catalog-lookup binding and which asks the assistant to clarify with you.</div>
+    <button class="done-btn" type="button" data-done="37" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-38" data-lesson="38">
+  <header class="lesson-head">
+    <div class="lesson-num">38</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 38 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Steering descriptions for memory, repo &amp; research</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 38 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Recognise catalog vocabulary for persistent memory, codebase understanding and web research.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Catalog descriptions are written with concrete nouns: <code>memory</code>, <code>persistent</code>, <code>notes</code>, <code>session</code>, <code>codebase</code>, <code>repo</code>, <code>graph</code>, <code>prompt</code>, <code>research</code>, <code>web</code>, <code>search</code>, <code>scrape</code>, <code>crawl</code>. Using those words directly is the most reliable way to steer. Long explanations with lots of filler words do not hurt — the stop list removes the filler — but they do not help either. The nouns decide the ranking.</p><p>Also pay attention to what does *not* appear. If you describe a concept in synonyms that the catalog never uses, you get defaults or unrelated matches. The ranker has no word embeddings and no semantic synonyms. Your best debugging tool is the catalog explorer: search a keyword there first; if the catalog uses it, the suggestion engine can match it.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>At S04 try: <code>persistent memory for coding agents so notes survive between sessions</code>. Expect ECC, Obsidian Second Brain, claude-mem, codebase-memory-mcp, AGENTS.md and Agent Memory.</li><li>Try: <code>understand a large codebase, build a knowledge graph and pack the repo for prompts</code>. Expect Graphify, codebase-memory-mcp, Graphiti, Cognee, FastMCP and Knowledge Work Plugins.</li><li>Try: <code>deep web research with scraping, crawling and search across sources</code>. Expect Deep Research, Exa MCP, Tavily MCP, Agent Memory, Apify MCP and Claude Context.</li><li>For each run, note the matched words on the suggestion lines. Which of your words actually did the work?</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Because all entries are scored with the same whole-word rule, this module&#x27;s three steering lessons (web/design, 3D/games, memory/repo/research) are really one skill: reading the catalog&#x27;s language. Each matched query word contributes 1 to every entry whose haystack contains it. When two query words cluster around one tool, that tool gets 2 and rises. When a word is rare, fewer entries score and the matches are crisper. A description with three specific nouns usually beats a paragraph of ten vague ones.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Run the three descriptions above and list the matched words and top two suggestions for each. Then write one new description of your own for a research helper and test whether the picks match your expectation.</div>
+    <button class="done-btn" type="button" data-done="38" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-39" data-lesson="39">
+  <header class="lesson-head">
+    <div class="lesson-num">39</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 39 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Expansion rules in effect</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 39 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain how rules are triggered, displayed, and how they can enlarge the Selected list.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Rules are binding instructions attached to a pack. Packs are evaluated in filename order. A pack is in effect when any of its ids is in the current picks; when that happens, every rule in the pack is scanned for catalog entries whose lowercased name or id appears as a substring, and those entries are appended to the picks immediately (so they count for later rules and packs). The assistant must follow the rules in every following reply. Separately, S05 always displays every rule of every expansion under <code>Expansion rules in effect (follow them):</code> so the user can see the house style at a glance.</p><p>That first mechanic is why the screen can show more than six picks. The initial scored or fallback list holds at most six entries; rule-pulled extras are appended to that list, and both the suggestion lines and the Selected block render the full final list. For example, <code>art direction for a polished website</code> scores only TasteSkill, yet the AI Design Studio rule mentioning Playwright MCP pulls in Playwright MCP, and the word “picked” in the other rule contains the id <code>pi</code> and pulls in the agent Pi. The Selected block shows the true install list, numbering each entry once. Rules cap the display at eight lines, which is ample for the shipped packs and typical custom ones.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>At S04 enter a description that lands on exactly one pack, for example <code>art direction for a polished website</code> (AI Design Studio) or <code>Unity 3D game</code> (Game &amp; 3D Builder).</li><li>Read the rules block under the suggestions. Each line is <code> - [Pack name] rule text</code>, at most eight lines. It lists every rule of every expansion, not only the pack you touched.</li><li>Compare the suggestion lines with the Selected block. Both contain the same picks in the same order, including the rule extras Playwright MCP and Pi.</li><li>Now try <code>persistent agent memory</code>. None of those picks belongs to a shipped pack, so no extras are appended; the rules block still prints all four rules.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>When the engine computes suggestions it starts with the initial list (scored or fallback), then walks expansion files in name order. For each expansion that overlaps the current picks it scans every rule for substring matches on lowercased names and ids, appending new entries as it goes. The final picks list is what both the suggestion lines and the Selected block show, in picks order. The rules block is a separate readout: every rule of every expansion, max eight lines, omitted only when the expansion database has no rules at all. The simulator runs the same logic client-side on the real catalog.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Show one suggestion run that touches the AI Design Studio pack and one that touches no pack. Point out that the rules block appears in both, and explain why Pi appears in the first run but not the second.</div>
+    <button class="done-btn" type="button" data-done="39" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-40" data-lesson="40">
+  <header class="lesson-head">
+    <div class="lesson-num">40</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 40 · Module 04 · AI Suggestions</div>
+      <h2 class="lesson-title">Module 4 recap: explain every pick</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 40 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Audit a suggestion screen end to end and justify each line using only the algorithm.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>You can now explain any S05 screen from first principles: tokenise, drop short words and stop words, score whole words in name + description + type + source, sort by score then name, take six, fall back to six defaults if empty, then bind expansion rules by substring match and let rule extras join the picks. Every line on the screen says either <code>matches: …</code> or <code>popular default</code>; rule-pulled extras without matched words show <code>popular default</code> too.</p><p>This is more power than a black-box recommender gives you. When picks are wrong, you know exactly which lever to pull: change the nouns in your description, send a Custom message, remove unwanted entries with Selected → 3, or finish manually in the picker. You also know the limits: no synonyms, no stemming and no intent understanding. The next module follows what happens after you press <code>1.) Let&#x27;s start working!</code>.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Run this description at S04: <code>A responsive portfolio website with browser checks and 3D Blender renders</code>. Write down the seven picks and their reason labels.</li><li>Pick one scored suggestion (not a rule extra) and identify which query words matched it in name, description, type or source. Explain why Pi, Rea and Meshy 3D say <code>popular default</code>.</li><li>Identify the expansion rules displayed (all four) and list the Selected entries that were added by rules rather than by scoring (Pi, Rea, Meshy 3D).</li><li>Check the <code>popular default</code> labels on Pi, Rea and Meshy 3D: they do not mean the scored list was empty. This run had four scored picks (Blender MCP, Claude in Chrome, Playwright MCP, TasteSkill) and three rule-pulled extras; a <code>popular default</code> label only means that pick matched none of your query words. Then refine with <code>4.) Custom message</code> (the simulator appends <code>, </code> plus your reply) — for example <code>also persistent memory</code> — and confirm the re-suggested list replaces Playwright MCP and TasteSkill with memory tools (<code>claude-mem</code>, <code>codebase-memory-mcp</code>, <code>Agent Memory</code>, <code>AgentMemory</code>, <code>Basic Memory</code>) while the score-based picks and the two Game &amp; 3D Builder extras remain.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The simulator on this site uses the real catalog and copies the same stop-word and scoring behaviour, so the explanation you learn here also describes the real <code>vault.py suggest()</code>. The only difference is presentation: the simulator&#x27;s suggestion screen is the same template you see in chat. For the definitive word, read section 4 of <code>agent.md</code> and the <code>suggest()</code> function in <code>vault.py</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Audit your output from step 1 in five sentences: top pick and why, one tie-break, which expansion packs were in effect, which picks came from rules, and one change you made with Custom message.</div>
+    <button class="done-btn" type="button" data-done="40" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article>
+
+        <nav class="module-pager" aria-label="Module pages"><a class="pager-link prev" href="module-03-manual-picking.html"><span class="dir">← Module 03</span><span class="pt">Manual Picking &amp; the Selected Loop</span></a><a class="pager-link next" href="module-05-installing-health.html"><span class="dir">Module 05 →</span><span class="pt">Installing &amp; Health Checks</span></a></nav>
+        <div class="lesson-to-top"><a class="link-btn" href="#top">↑ Back to module top</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

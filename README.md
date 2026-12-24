@@ -1,6 +1,6 @@
 # Unix Vault
 
-Unix Vault is a local catalog and installer for AI tooling - MCP servers, skills, plugins and agents. It works as a strict chat menu inside an AI assistant, as a terminal CLI (`vault.py`), and as a `/vault` page in the web app.
+Unix Vault is a local catalog and installer for AI tooling - MCP servers, skills, plugins and agents. It works as a strict chat menu inside an AI assistant, as a terminal CLI (`vault.py`), and as a `/vault` page in the web app. A complete static website - landing page, interactive chat simulator, 20 documentation pages and a 100-lesson course - lives in `site/` and is generated from `site_src/`.
 
 **Contents**
 
@@ -17,6 +17,7 @@ Unix Vault is a local catalog and installer for AI tooling - MCP servers, skills
 - [Files and folders](#files-and-folders)
 - [CLI reference](#cli-reference)
 - [Web app integration](#web-app-integration)
+- [Website and local preview](#website-and-local-preview)
 - [Maintenance and CI](#maintenance-and-ci)
 - [License](#license)
 
@@ -24,7 +25,7 @@ Unix Vault is a local catalog and installer for AI tooling - MCP servers, skills
 
 **Unix Vault** is a local catalog and installer for AI tooling - MCP servers, skills, plugins and agents. To use it in chat, say `Activate Unix Vault` or its shorthand `AUV` (you can also say `open Unix Vault` or `/vault`): the assistant itself replies with the Vault menu, starting `🧰 Unix Vault activated.`, and waits for your reply. The Main Menu is `1.) Start a project`, `2.) Resume last session`, `3.) Browse catalog`, `4.) Settings`, `5.) Import setup`, `6.) Export / share setup`, `7.) Search plugins`, `8.) Help`, `9.) Update catalog`, `10.) Close vault` (or `q`). Reply with a number to choose; to open the same menu from a terminal or the web app, run `python vault.py` or visit `/vault`.
 
-Choose `1.) Start a project` to open the picker: `1.) ✨ AI will suggest` is always first, followed by catalog entries numbered from `2.)` as `Name · type · what it does`. Reply with a number to toggle a pick (`✅` marks it), `s` to search, `d` when you are done, or `b` to go back. Picking `1.) AI will suggest` asks you to describe your project; reply with a prompt (a long one is fine) and the Vault suggests ranked entries with reasons, plus any entries required by binding expansion rules. The `Selected:` screen then repeats `1.) Let's start working!`, `2.) Add more`, `3.) Remove some` and `4.) Custom message` until you choose `1` - only then does it install the picks into `plugins/downloaded/`, register them in `plugins/database/`, health-check every MCP, save the session under `sessions/`, and ask what you are building first.
+Choose `1.) Start a project` to open the picker: `1.) ✨ AI will suggest` is always first, followed by catalog entries numbered from `2.)` as `Name · type · what it does`. Reply with a number to toggle a pick (`✅` marks it), `s` to search, `d` when you are done, or `b` to go back. Picking `1.) AI will suggest` asks you to describe your project; reply with a prompt (a long one is fine) and the Vault suggests ranked entries with reasons, plus any entries required by binding expansion rules. The `Selected:` screen then repeats `1.) Let's start working!`, `2.) Add more`, `3.) Remove some` and `4.) Custom message` until you choose `1` - only then does it install the picks into `plugins/downloaded/`, register them in `plugins/database/`, health-check every entry (MCPs probe their URL or command; other types check that their folder is non-empty), save the session under `sessions/`, and ask what you are building first.
 
 `4.) Settings` manages the rest: add, edit or remove expansions; add or remove catalog plugins; enable or disable installed plugins; view API key instructions; run a health check; view installed entries; and back up, restore or reset. API keys are never stored in catalog or registry files - set the environment variable shown (for example `setx UNIX_VAULT_GITHUB_MCP_KEY "your-key"` on Windows) and restart the tool. From a terminal, `python vault.py validate` checks the catalog, registry and expansions, `python vault.py sync` regenerates the per-type list files, and `.\sync-integration.ps1` mirrors the web app copy in `integration/`.
 
@@ -49,7 +50,7 @@ Choose `1.) Start a project` to open the picker: `1.) ✨ AI will suggest` is al
 | `3.) Browse catalog` | Prints `Catalog: <N> entries` and one line per entry: ` Name · type · what it does  [id]`. |
 | `4.) Settings` | Opens the Settings menu (see below). |
 | `5.) Import setup` | Asks for a path to `plugins.txt`, `plugin list.txt` or `mcp.json`; imports new entries and reports `Imported <N> entries.` |
-| `6.) Export / share setup` | Writes `exports/unix-vault-<YYYYmmdd-HHMMSS>.zip` with `vault.json`, `plugins.txt`, `agent.md`, `rules.md`, `skill.md` and the expansions. |
+| `6.) Export / share setup` | Writes `exports/unix-vault-<YYYYmmdd-HHMMSS>.zip` with `vault.json`, `plugins.txt`, `agent.md`, `rules.md`, `skill.md` and the expansions stored flat as `expansions/<name>.txt`. |
 | `7.) Search plugins` | Asks for `Search:` and lists entries whose name, type, description or id contains the query (case-insensitive), or `No matches.` |
 | `8.) Help` | Shows how the Vault works and returns to the Main Menu. |
 | `9.) Update catalog` | Regenerates the per-type list views, validates, and prints `Catalog synced: <N> entries.` + `Validation: OK (<N> entries)`. |
@@ -62,13 +63,13 @@ Choose `1.) Start a project` to open the picker: `1.) ✨ AI will suggest` is al
 | `1.) Add expansion` | Asks for name, plugin ids, capacity (default 100) and optional `;`-separated rules; saves `expansions/expansion database/<slug>.txt`. |
 | `2.) Edit expansion` | Pick an expansion, then add ids, remove ids, set capacity, add a rule, or clear its rules. |
 | `3.) Remove expansion` | Pick an expansion, confirm with `y/n`, deletes its file (`Deleted.`). |
-| `4.) Add plugins` | Prompts for kebab-case id, type, name, source and description; validates and adds the entry to `plugins.txt` plus the list views. |
+| `4.) Add plugins` | Prompts for id (labelled kebab-case), type, name, source and description. The chat flow checks required fields, duplicate ids and type (no id regex in chat); the entry is appended to `plugins.txt` and the list views are regenerated. |
 | `5.) Remove plugins` | Removes an entry from `plugins.txt`; optionally also deletes `plugins/downloaded/<id>/` and `plugins/database/<id>.json`. |
 | `6.) Enable / disable plugins` | Lists installed entries as `<Name> [<id>] - on/off` and toggles the chosen one. |
 | `7.) API keys & tokens` | Lists installed entries that need a key and shows the `setx <ENV_VAR> "your-key-here"` command. Never prints or stores key values. |
 | `8.) Health check` | Re-checks every installed entry and saves each as `ok` or `waiting`, showing `✅` / `⏸` marks. |
 | `9.) View installed` | Lists installed entries with mark, name, type, on/off state and `installedAt` timestamp. |
-| `10.) Backup / restore / reset` | `1.` Backup zip, `2.` Restore latest backup, `3.` Reset (requires typing `RESET`; empties `plugins/downloaded`, `plugins/database` and `plugins/cache`). |
+| `10.) Backup / restore / reset` | `1.` Backup zip (catalogs, instructions, expansions and registry), `2.` Restore latest backup (extracts the newest zip into the Vault root; reports `No backups.` when none exist), `3.` Reset (requires typing `RESET`; empties `plugins/downloaded`, `plugins/database` and `plugins/cache`). |
 | `b.) Back` | Returns to the Main Menu. |
 
 ## How AI suggestions work
@@ -175,7 +176,7 @@ Installing an entry creates one JSON file per entry in `plugins/database/<id>.js
 
 - **Files:** `plugins/downloaded/<id>/` holds the clone or a `command.txt` / `source.txt`; `plugins/database/<id>.json` is the registry entry.
 - **Health values:** the health check stores `ok` or `waiting`. The schema also allows `external` and `failed`, and marks are `✅` ok, `⏸` waiting, `ℹ️` external, `❌` failed (used in the chat install report).
-- **Checks:** non-MCP entries are `ok` when their downloaded folder is non-empty; MCP URLs are checked with a 5-second HTTP GET; MCP commands are `ok` when the executable is on `PATH`; any other MCP is `waiting`.
+- **Checks:** non-MCP entries are `ok` when their downloaded folder is non-empty; MCP URLs are checked with a 5-second HTTP GET and are `ok` only when it succeeds with a 2xx/3xx response (a 4xx/5xx status leaves them `waiting`); MCP commands are `ok` when the executable is on `PATH`; any other MCP is `waiting`.
 - **Enable/disable:** toggling flips `enabled` in the registry without deleting files.
 - **Re-check:** `python vault.py connect <id|all>` or Settings -> `8.) Health check`.
 
@@ -240,6 +241,9 @@ Unix Vault/
 ├─ backups/                    unix-vault-<timestamp>.zip backups
 ├─ exports/                    unix-vault-<timestamp>.zip exports (created on export)
 ├─ integration/                web app mirror: page, API, JS, CSS, tests (see integration/README.md)
+├─ site_src/                   website source: layout, landing, docs, 100 lessons, FAQ, build.py
+├─ site/                       generated static website + hand-written CSS/JS/fonts/logo assets
+├─ figcraft/                   FigCraft design source, homepage preview and logo lockup
 ├─ sync-integration.ps1        re-sync integration/ from the web app repo
 ├─ .github/workflows/ci.yml    CI checks
 └─ LICENSE                     MIT
@@ -271,6 +275,30 @@ Re-sync the mirror after a web app change:
 ```powershell
 powershell -File .\sync-integration.ps1 -AppDir "<path-to-app-repo>"
 ```
+
+## Website and local preview
+
+The full website is in `site/`: the landing page with catalog explorer and scripted chat simulator, 20 documentation pages, the 100-lesson course plan plus 10 module pages, and `404.html`. Pages, lesson HTML and `site/assets/js/catalog-data.js` are generated from `site_src/` and `plugins.txt`; the CSS, simulator JS, fonts and logo in `site/assets/` are hand-written. Do not edit generated HTML by hand.
+
+Preview it locally from the repo root:
+
+```powershell
+cd site
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Then open `http://localhost:8080/`. Rebuild after changing content, lessons, the catalog or site source:
+
+```powershell
+python site_src/build.py
+```
+
+- `site_src/` - `build.py`, `layout.py`, `landing.py`, `docs.py`, `learn.py`, `curriculum.py`, `content_docs.py`, `content_docs2.py`, `content_faq.py`, and lesson modules `lessons_a.py`...`lessons_j.py` (10 lessons per module).
+- `site/` - generated HTML plus `assets/` (self-hosted OFL fonts, `site.css`, `site.js`, logo SVGs). See `site/README.md` for a quick guide.
+- `figcraft/` - design artifacts created in FigCraft: `unix-vault-website.figcraft` and `unix-vault-card.figcraft` (editable), `unix-vault-homepage.png` and `unix-vault-logo-lockup.svg`.
+- **Simulator caveats:** the browser simulator is a demo only and writes nothing to disk. It uses the real 91-entry catalog and mirrors suggestion scoring, fallback picks and binding expansion rules, but implements only Settings 7-10 and `b` (not Settings 1-6 or 1a-6a), and ignores empty replies.
+- **Course progress:** each lesson has a `Mark done` button. Progress is stored only in your browser's `localStorage` under `unix-vault-course-v1` as `{"version":1,"done":{"1":true}}`; it is not sent anywhere and does not sync between browsers.
+- **Checks:** after a rebuild run `node --check site/assets/js/site.js` and `node --check site/assets/js/catalog-data.js`; the site is plain static HTML, so any static host can serve `site/`.
 
 ## Maintenance and CI
 

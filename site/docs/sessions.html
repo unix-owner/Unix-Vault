@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install &amp; sessions · Unix Vault</title>
+<meta name="description" content="What actually happens after you type 1 on the Selected screen: the download or marker step, registry JSON, health check marks and the Markdown session plan you can resume later.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Install &amp; sessions · Unix Vault">
+<meta property="og:description" content="What actually happens after you type 1 on the Selected screen: the download or marker step, registry JSON, health check marks and the Markdown session plan you can resume later.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">Install &amp; sessions</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link active" href="sessions.html" aria-current="page"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link active" href="sessions.html" aria-current="page"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Core concepts · 05</span>
+            <h1>Installing, the registry and session files</h1>
+            <p class="lede">What actually happens after you type 1 on the Selected screen: the download or marker step, registry JSON, health check marks and the Markdown session plan you can resume later.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>8 min</b> read</span>
+              <span class="meta-chip">8 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="the-install-report-s07">The install report (S07)<a class="anchor" href="#the-install-report-s07" aria-label="Link to this section">#</a></h2><pre><code>📦 Installing from Unix Vault...
+
+ ✅ Playwright MCP · mcp · installed
+ ✅ TasteSkill · skill · installed
+ ⏸ GitHub MCP · mcp · needs a key -&gt; env var UNIX_VAULT_GITHUB_MCP_KEY
+
+Health check: 2 ok, 1 pending
+Session saved: sessions/20261224-101500-a-dark-themed-portfolio.md
+
+What are we building first?</code></pre><div class="table-scroll"><table><thead><tr><th>Line</th><th>Meaning</th></tr></thead><tbody><tr><td><code> ✅ Name · type · installed</code></td><td>Health is <code>ok</code> or <code>external</code>.</td></tr><tr><td><code> ⏸ Name · type · needs a key -&gt; env var ENV</code></td><td>The entry requires a key; <code>ENV</code> is the variable to set. Counts as pending.</td></tr><tr><td><code> ❌ Name · type · failed</code></td><td>Download or health check failed. Other entries continue.</td></tr><tr><td><code>Health check: O ok, P pending</code></td><td>O = selected entries healthy; P = the rest.</td></tr><tr><td><code>Session saved: sessions/FILE.md</code></td><td>New session plan written for this selection.</td></tr></tbody></table></div><h2 id="what-is-written-per-entry">What is written, per entry<a class="anchor" href="#what-is-written-per-entry" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Artifact</th><th>Path</th><th>Notes</th></tr></thead><tbody><tr><td>Downloaded folder</td><td><code>plugins/downloaded/&lt;id&gt;/</code></td><td>Clone (git) or a small marker file: <code>source.txt</code> or <code>command.txt</code>.</td></tr><tr><td>Registry file</td><td><code>plugins/database/&lt;id&gt;.json</code></td><td>One JSON object per installed entry, matching <code>plugins/registry.schema.json</code>.</td></tr><tr><td>Cache</td><td><code>plugins/cache/</code></td><td>Temporary clone target; cleared by reset.</td></tr></tbody></table></div><h3 id="h-reusing-an-existing-install">Reusing an existing install</h3><p>If both the registry file and downloaded folder already exist for an id, the installer reuses the registry file and does not download again. Remove the entry first (or use the CLI with <code>--force</code>) when you want a fresh copy.</p><h2 id="registry-file-fields">Registry file fields<a class="anchor" href="#registry-file-fields" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Key</th><th>Value</th></tr></thead><tbody><tr><td><code>id</code>, <code>type</code>, <code>name</code>, <code>source</code></td><td>From the catalog entry.</td></tr><tr><td><code>version</code></td><td>Always <code>"1"</code>.</td></tr><tr><td><code>installedAt</code></td><td>ISO UTC timestamp.</td></tr><tr><td><code>enabled</code></td><td><code>true</code> when installed; toggled from Settings 6.</td></tr><tr><td><code>requiresKey</code></td><td><code>true</code> only for MCP entries whose id hints at a key.</td></tr><tr><td><code>keyEnv</code></td><td>Environment variable name when <code>requiresKey</code>, otherwise <code>null</code>.</td></tr><tr><td><code>health</code></td><td><code>ok</code> or <code>waiting</code> from the health rules.</td></tr><tr><td><code>command</code></td><td>Source string when type is <code>mcp</code> and kind is <code>command</code>; else <code>null</code>.</td></tr><tr><td><code>url</code></td><td>Source string when type is <code>mcp</code> and kind is <code>url</code>; else <code>null</code>.</td></tr></tbody></table></div><h2 id="health-rules">Health rules<a class="anchor" href="#health-rules" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Entry kind</th><th>Becomes <code>ok</code> when…</th><th>Otherwise</th></tr></thead><tbody><tr><td>Not MCP</td><td>Downloaded folder exists and is non-empty</td><td><code>waiting</code></td></tr><tr><td>MCP with URL</td><td>HTTP GET succeeds (2xx/3xx) within 5 seconds; a 4xx/5xx status counts as waiting</td><td><code>waiting</code></td></tr><tr><td>MCP with command</td><td>First word of the command is executable on PATH</td><td><code>waiting</code></td></tr><tr><td>Any other MCP</td><td>—</td><td><code>waiting</code></td></tr></tbody></table></div><div class="callout callout--info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><b>Re-check anytime.</b> Settings → <code>8.) Health check</code> (S37) or <code>python vault.py connect &lt;id|all&gt;</code> re-runs the rules and saves the new health value.</div></div><h2 id="session-files">Session files<a class="anchor" href="#session-files" aria-label="Link to this section">#</a></h2><p>Each install (and each successful resume) writes <code>sessions/&lt;YYYYmmdd-HHMMSS&gt;-&lt;slug&gt;.md</code>:</p><pre><code><span class="c"># Session 20261224-101500 - dark-themed-portfolio</span>
+
+project: A dark-themed portfolio site for a 3D artist, with Blender renders and a contact form.
+
+plugins: playwright-mcp, taste-skill, github-mcp
+<span class="c">
+## Plan</span>
+- [ ] work on the project
+<span class="c">
+## Progress</span>
+- [ ]</code></pre><h3 id="h-the-slug-rule">The slug rule</h3><p>Lowercase the description; replace each run of non-alphanumeric characters with <code>-</code>; trim leading and trailing dashes; cut to 40 characters. If the result is empty, use <code>session</code>. A resumed session uses the description <code>resumed session</code>, giving <code>&lt;timestamp&gt;-resumed-session.md</code>.</p><h2 id="resuming-the-last-session">Resuming the last session<a class="anchor" href="#resuming-the-last-session" aria-label="Link to this section">#</a></h2><pre><code>--- 20261224-101500-dark-themed-portfolio.md ---
+<span class="c">
+# Session 20261224-101500 - dark-themed-portfolio</span>
+...
+
+Continue with these plugins? (y/n)</code></pre><ul><li>Main menu → <code>2.) Resume last session</code> picks the newest <code>sessions/*.md</code> by filename (timestamp order).</li><li>If there are no session files, the Vault replies <code>No sessions yet.</code> then the Main Menu.</li><li>Replying <code>y</code> (anything starting with y) installs the ids on the session's <code>plugins:</code> line that still exist in the catalog and shows S07. Any other reply returns to the Main Menu.</li></ul></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="catalog.html"><span class="dir">← Previous</span><span class="pt">Catalog format</span></a><a class="pager-link next" href="expansions.html"><span class="dir">Next →</span><span class="pt">Expansions</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#the-install-report-s07">The install report (S07)</a><a href="#what-is-written-per-entry">What is written, per entry</a><a href="#registry-file-fields">Registry file fields</a><a href="#health-rules">Health rules</a><a href="#session-files">Session files</a><a href="#resuming-the-last-session">Resuming the last session</a><a href="#h-reusing-an-existing-install" class="toc-sub">Reusing an existing install</a><a href="#h-the-slug-rule" class="toc-sub">The slug rule</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

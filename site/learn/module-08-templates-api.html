@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 08 — Templates, Agents &amp; Web API · Unix Vault</title>
+<meta name="description" content="Scaffold new entries, read the integration layout, and exercise the /api/vault endpoints that power the web page. Lessons 71–80 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Module 08 — Templates, Agents &amp; Web API · Unix Vault">
+<meta property="og:description" content="Scaffold new entries, read the integration layout, and exercise the /api/vault endpoints that power the web page. Lessons 71–80 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a class="active" aria-current="page" href="../learn/index.html">Learn</a><a href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Learn</a><span class="sep">/</span><span class="here">Module 08</span></nav>
+    <details class="mobile-nav"><summary>Course modules</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html" aria-current="page"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></div></details>
+    <div class="learn-layout">
+      <aside class="learn-sidebar" aria-label="Course modules"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html" aria-current="page"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></aside>
+      <div class="course-main">
+        <header class="module-banner">
+          <div class="mb-kicker"><span>Module 08 of 10</span><span>·</span><span>Lessons 71–80</span><span>·</span><span>10 lessons</span></div>
+          <h1>Templates, Agents &amp; Web API</h1>
+          <p>Scaffold new entries, read the integration layout, and exercise the /api/vault endpoints that power the web page.</p>
+          <div class="mb-meta"><span class="meta-chip"><b>Outcome</b> Create entries from templates and explain how the web app and JSON API drive the same engine.</span><span class="meta-chip">~60 min</span><span class="meta-chip">Explanation · Tutorial · How · Checkpoint</span></div>
+          <div class="module-progress">
+            <div class="progress-track"><i data-module-bar="8" style="width:0%"></i></div>
+            <span data-module-progress="8">0 / 10 complete</span>
+          </div>
+        </header>
+
+        <nav class="lesson-jump" aria-label="Lessons in this module"><a href="#lesson-71" title="Scaffolding a new entry from templates">71</a><a href="#lesson-72" title="From scaffold to usable tool">72</a><a href="#lesson-73" title="Inside integration/: the Flask companion">73</a><a href="#lesson-74" title="Home resolution and first-run bootstrap">74</a><a href="#lesson-75" title="Admin gate and route map">75</a><a href="#lesson-76" title="State, catalog and error contracts">76</a><a href="#lesson-77" title="Suggest, install and context endpoints">77</a><a href="#lesson-78" title="Expansion, import, backup, restore and reset endpoints">78</a><a href="#lesson-79" title="Security, secrets and sane limits in the API">79</a><a href="#lesson-80" title="Module 8 recap: trace one web request end to end">80</a></nav>
+
+        <article class="lesson-article" id="lesson-71" data-lesson="71">
+  <header class="lesson-head">
+    <div class="lesson-num">71</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 71 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">Scaffolding a new entry from templates</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 71 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Run <code>vault.py new</code>, name the files it creates and explain how a template becomes a catalog entry.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p><code>new</code> is a shortcut for “catalog line plus starter folder”. It refuses an id that already exists and a type outside the four accepted words, then creates <code>plugins/downloaded/&lt;id&gt;/</code>. Depending on the type it writes <code>SKILL.md</code> for skills, <code>mcp.json</code> for MCPs, or <code>plugin.json</code> for plugins and agents (there is no separate agent template; agents use the plugin JSON shape). Finally it appends the entry to <code>plugins.txt</code> with the given name, source and description and regenerates the per-type list views.</p><p>Defaults keep the command short. Missing <code>--name</code> becomes the id, missing <code>--source</code> becomes <code>local</code>, missing <code>--description</code> becomes <code>scaffolded</code>. The starter file is a first draft: for MCPs the JSON <code>command</code> is your source text, and for skills and plugins placeholders are filled and the rest of the template stays as guidance. <code>new</code> does not validate the whole catalog, so finish with <code>validate</code>.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Read the three templates: <code>templates/skill.md</code> is Markdown with <code>{{id}}</code>, <code>{{name}}</code>, <code>{{description}}</code>; <code>templates/mcp.json</code> has <code>id</code>, <code>name</code>, <code>description</code>, <code>command</code>, <code>env</code>, <code>enabled</code>; <code>templates/plugin.json</code> has <code>id</code>, <code>name</code>, <code>version</code>, <code>description</code>, <code>source</code>, <code>entry</code>.</li><li>Run <code>python vault.py new my-review-skill --type skill --name &quot;My Review Skill&quot; --source local --description &quot;review checklists&quot;</code>.</li><li>Expect <code>Scaffolded my-review-skill (skill) in plugins/downloaded/my-review-skill</code> and open the folder: it contains <code>SKILL.md</code> with placeholders replaced.</li><li>Run <code>python vault.py new my-mcp --type mcp --name &quot;My MCP&quot; --source &quot;npx my-mcp&quot; --description &quot;local helper&quot;</code> and inspect <code>mcp.json</code>; then run <code>python vault.py validate</code> and <code>python vault.py sync</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>cmd_new()</code>, <code>find(args.id)</code> prints <code>That id already exists.</code> early. <code>values</code> maps the four <code>{{...}}</code> placeholders from args. <code>mcp</code> parses <code>templates/mcp.json</code>, updates id/name/description and <code>command</code>; <code>skill</code> does literal replacements in <code>templates/skill.md</code>; every other type parses <code>templates/plugin.json</code>, substitutes exact placeholder values, then overwrites id/name/description/source. <code>append_catalog(...)</code> appends the line and calls <code>sync_views()</code>, and the success print is <code>Scaffolded &lt;id&gt; (&lt;type&gt;) in plugins/downloaded/&lt;id&gt;</code>. Running <code>validate</code> afterwards checks the entry against the rest of the catalog.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Which template feeds a skill, an MCP, an agent and a plugin? Give the default values for <code>name</code>, <code>source</code> and <code>description</code>, and the exact success line format.</div>
+    <button class="done-btn" type="button" data-done="71" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-72" data-lesson="72">
+  <header class="lesson-head">
+    <div class="lesson-num">72</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 72 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">From scaffold to usable tool</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 72 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Edit a scaffold safely, register it, install it and read the health a scaffolded folder gets.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>A scaffold is installable immediately because the Vault only checks that the downloaded folder is non-empty for non-MCP entries, and a marker file is enough. That makes <code>new</code> good for wiring a local tool quickly, but it does not mean the tool is finished: <code>SKILL.md</code> or <code>plugin.json</code> still contains starter prose and often placeholder metadata. Treat health <code>ok</code> as “files exist”, not “the agent reads this well”.</p><p>To turn the scaffold into something shareable, decide how it will travel. A GitHub source lets other people install from scratch with <code>git clone --depth 1</code>. If you keep the source as <code>local</code>, the catalog entry works only alongside the folder you created by hand. Either way keep the master catalog line consistent and run <code>validate</code>, then <code>sync</code> if you edit views manually.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Scaffold a skill, then open its <code>SKILL.md</code> and replace the generic instructions with concrete “When to use” triggers and steps. Keep the front matter <code>name</code> and <code>description</code> accurate.</li><li>Inspect <code>plugins/downloaded/&lt;id&gt;/</code>: because it already contains a file, the non-MCP health rule (<code>folder exists and any(folder.iterdir())</code>) reports <code>ok</code> once registered.</li><li>Install or run health check: <code>python vault.py install &lt;id&gt;</code> or <code>python vault.py connect &lt;id&gt;</code> (if it was not already in the registry, run install first).</li><li>Validate, then commit the catalog line and, if you want repeatable setup, the pack or template changes. For a git-distributed skill, publish the repo and change the catalog source to <code>github.com/you/repo</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>new</code> calls <code>append_catalog(Entry(...))</code>, so the entry is visible to <code>find()</code> immediately. After <code>install &lt;id&gt;</code>, <code>install_one()</code> reuses existing metadata if present, otherwise writes the marker/registry and computes <code>health(meta)</code>: for <code>type != &#x27;mcp&#x27;</code> it checks <code>folder.exists() and any(folder.iterdir())</code>. For MCP <code>command</code>, it checks <code>shutil.which(command.split()[0])</code>, so scaffolding an MCP whose <code>npx</code> is not on PATH shows <code>waiting</code> even though the JSON exists. Git-hosted skills are cloned fresh when no registry entry and folder exist.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>What two checks decide a scaffolded skill&#x27;s health, what health does a scaffolded MCP with <code>npx</code> on PATH get, and what must change for others to install your skill from GitHub?</div>
+    <button class="done-btn" type="button" data-done="72" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-73" data-lesson="73">
+  <header class="lesson-head">
+    <div class="lesson-num">73</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 73 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">Inside integration/: the Flask companion</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 73 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Map the files of <code>integration/</code> to their jobs and explain how the snapshot stays in sync.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p><code>integration/</code> is a mirror of the Unix Vault slice of the larger host application. It exists so this repository is self-contained: you can inspect the page template, vanilla JavaScript and Flask routes without cloning the host. The source of truth is still the host app; <code>sync-integration.ps1</code> refreshes the snapshot from an app directory after host changes, so edits made only under <code>integration/</code> can be overwritten by the next sync.</p><p>The host engine is not byte-identical to root <code>vault.py</code>. It returns dictionaries and uses the same core data model, catalog parsing, suggestion keywords, expansion files, source kinds and registry layout, but with web-facing choices: API-key environment names use a dash-to-underscore uppercase transformation, MCP URL health performs a JSON-RPC <code>initialize</code> handshake instead of a GET, and state includes expansions, rules, limits and latest session for the page. Knowing which engine you are reading prevents confusion.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>List <code>integration/app/</code>: <code>modules/unix_vault.py</code> (host engine), <code>routes/vault_api.py</code> (Flask blueprint), <code>templates/vault.html</code>, <code>static/js/vault.js</code>, <code>static/css/vault.css</code>, <code>tests/</code>, and <code>vault_seed/</code>.</li><li>Open <code>integration/README.md</code> and read the route table. Open <code>sync-integration.ps1</code> and note it copies the listed host files, replaces <code>vault_seed/</code>, and extracts the <code>18. vault</code> CSS section from the host&#x27;s <code>ui.css</code>.</li><li>Compare the host engine with root <code>vault.py</code>: both use Python&#x27;s standard library; the host copy is a class <code>Vault</code> with JSON-returning methods, while <code>vault.py</code> is the reference CLI plus interactive chat-equivalent screens.</li><li>Read <code>.github/workflows/ci.yml</code>: it validates the catalog, runs the engine tests, compiles the Python and syntax-checks <code>vault.js</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>vault_api.py</code> registers a Flask blueprint with <code>before_request</code> gating and routes under <code>/vault</code> and <code>/api/vault/*</code>. <code>vault.html</code> loads <code>vault.js</code>, which calls those endpoints on behalf of the page. <code>sync-integration.ps1</code> copies <code>modules/unix_vault.py</code>, <code>routes/vault_api.py</code>, <code>vault.html</code>, <code>vault.js</code>, both test scripts and <code>vault_seed/</code>, then slices CSS from the <code>18. vault</code> marker. <code>.github/workflows/ci.yml</code> deliberately tests the standalone side, not the host&#x27;s Flask stack.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Name the five kinds of file under <code>integration/app/</code>, say which side is source of truth, and give one concrete difference between the host engine and root <code>vault.py</code>.</div>
+    <button class="done-btn" type="button" data-done="73" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-74" data-lesson="74">
+  <header class="lesson-head">
+    <div class="lesson-num">74</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 74 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">Home resolution and first-run bootstrap</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 74 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Determine which folder the host engine uses as its vault home, and what <code>_bootstrap()</code> writes there.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The host app cannot assume where you keep your Vault, so it resolves a home in priority order that supports testing, deployment and desktop default. Explicit <code>UNIX_VAULT_HOME</code> is for overrides and tests. An explicit <code>DATA_DIR</code> comes next so a server install stores vault data inside its own data directory. If neither is set and the familiar <code>Downloads/Unix Vault</code> folder exists, the app uses that; otherwise it falls back to <code>DATA_DIR/vault</code>.</p><p>Bootstrap is additive and safe to call repeatedly. It creates missing directories, fills in a default <code>vault.json</code> with relative paths, and seeds the catalog and instruction files from <code>vault_seed/</code> only if they are absent. It never overwrites your catalog, rules or registry. That is what makes first launch show a populated catalog while existing edits survive restarts. The bundled <code>vault_seed/plugins.txt</code> in this snapshot has 90 entries (everything except <code>figcraft</code>), while the repository-root catalog has 91.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Read the resolution order in <code>resolve_home()</code>: 1) <code>UNIX_VAULT_HOME</code> if set, 2) <code>DATA_DIR/vault</code> if <code>DATA_DIR</code> is set, 3) <code>~/Downloads/Unix Vault</code> if that folder exists, 4) <code>DATA_DIR/vault</code> as the fallback.</li><li>Trace two cases: set only <code>DATA_DIR=/srv/app/data</code> and no downloads folder → <code>/srv/app/data/vault</code>; set <code>UNIX_VAULT_HOME=/tmp/v</code> → <code>/tmp/v</code> wins even over <code>DATA_DIR</code>.</li><li>Read <code>_bootstrap()</code>: creates the home plus <code>plugins/downloaded</code>, <code>plugins/database</code>, <code>plugins/cache</code>, <code>expansions/expansion database</code> and <code>sessions</code>; writes default <code>vault.json</code> if missing; copies <code>vault_seed/plugins.txt</code>, <code>agent.md</code>, <code>rules.md</code>, <code>skill.md</code> and seed expansion files only when targets are missing.</li><li>Check the default config map: catalog master is <code>plugins.txt</code>, views live under <code>plugins/</code>, paths point at <code>plugins/downloaded</code>, <code>plugins/database</code>, <code>plugins/cache</code>, <code>expansions</code>, <code>sessions</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>resolve_home(data_dir)</code> checks <code>os.environ.get(&#x27;UNIX_VAULT_HOME&#x27;)</code>, then <code>os.environ.get(&#x27;DATA_DIR&#x27;)</code>, then <code>Path.home() / &#x27;Downloads&#x27; / &#x27;Unix Vault&#x27;</code> when <code>is_dir()</code>, then <code>Path(data_dir) / &#x27;vault&#x27;</code>. <code>Vault(home)</code> calls <code>_bootstrap()</code>: <code>mkdir(parents=True, exist_ok=True)</code> for the folder list, writes <code>DEFAULT_CONFIG</code> with <code>indent=2</code> only when <code>vault.json</code> is absent, copies seed files individually when missing. The host <code>Vault</code> constructor is per-request/instance; <code>state()</code> reports the resolved <code>home</code> so the page can display it.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Give the four-step home resolution order, say which candidates win and which lose in <code>UNIX_VAULT_HOME=/x DATA_DIR=/y</code>, and name what <code>_bootstrap()</code> does when <code>plugins.txt</code> already exists.</div>
+    <button class="done-btn" type="button" data-done="74" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-75" data-lesson="75">
+  <header class="lesson-head">
+    <div class="lesson-num">75</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 75 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">Admin gate and route map</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 75 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain who can reach <code>/vault</code> and <code>/api/vault/*</code>, and name every route with its method and job.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The Vault web page is an admin tool. One <code>before_request</code> hook protects both the HTML and JSON sides: a signed-in non-admin API caller receives HTTP 403 JSON <code>{&quot;error&quot;: &quot;Admin only&quot;}</code>; a signed-in non-admin browser receives a plain 403 from <code>abort</code>. In the full host app, anonymous requests are stopped earlier: they are redirected to <code>/login</code>, and <code>/api/*</code> gets HTTP 401. Tests call <code>accounts.bootstrap_admin()</code> and set the session user id to obtain an admin client, which shows the gate is authentication-aware rather than IP-based.</p><p><code>_body()</code> centralises request parsing: <code>request.get_json(silent=True)</code> without raising on malformed JSON, then return the dict or an empty dict. Every handler that reads a body uses that helper; bodyless actions such as backup, restore and removing an expansion do not need it. The result is predictable validation: for example, POST <code>/api/vault/reset</code> with no body produces the same 400 <code>Type RESET to confirm</code> error instead of a 500 error. The HTML route simply renders <code>vault.html</code> with the resolved home path.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Read <code>_admin_only()</code> in <code>routes/vault_api.py</code>: it runs before every request in the blueprint. Missing user or non-admin gets <code>jsonify({&#x27;error&#x27;: &#x27;Admin only&#x27;}), 403</code> for <code>/api/*</code>; <code>/vault</code> calls <code>abort(403)</code>.</li><li>List the GET routes: <code>/vault</code> page; <code>/api/vault/state</code>; <code>/api/vault/catalog</code> returning the listing capped by capacity.</li><li>List the write routes: POST <code>/api/vault/catalog</code>, <code>/suggest</code>, <code>/install</code>, <code>/health</code>, <code>/toggle</code>, <code>/expansion</code>, <code>/import</code>, <code>/backup</code>, <code>/restore</code>, <code>/reset</code> and <code>/context</code>; DELETE <code>/api/vault/catalog/&lt;id&gt;</code>; PUT and DELETE <code>/api/vault/expansion/&lt;name&gt;</code>.</li><li>Check non-JSON or missing bodies: <code>_body()</code> returns <code>{}</code> when the request body is not a JSON object, so route defaults and validation errors apply rather than a parse crash.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault_api.py</code>, <code>@bp.before_request</code> calls <code>_admin_only</code>; <code>g.get(&#x27;user&#x27;)</code> is expected to be a dict with <code>is_admin</code>. <code>catalog_remove</code> reads <code>request.args.get(&#x27;installed&#x27;) == &#x27;1&#x27;</code>. No blueprint route is public; the host app additionally redirects anonymous traffic to <code>/login</code> or returns 401. <code>_body()</code> returns <code>data if isinstance(data, dict) else {}</code>. The JSON API has no sessions/login endpoints of its own; the surrounding host app supplies users and <code>g.user</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Who can call <code>/api/vault/state</code>, what status and body does a non-admin receive, and which HTTP methods exist for the two catalog routes and the two expansion routes?</div>
+    <button class="done-btn" type="button" data-done="75" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-76" data-lesson="76">
+  <header class="lesson-head">
+    <div class="lesson-num">76</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 76 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">State, catalog and error contracts</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 76 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Read <code>GET /api/vault/state</code> and <code>/api/vault/catalog</code>, and reproduce the catalog add/remove error responses.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The state endpoint is a dashboard snapshot: counts, registry metadata, expansion details and the newest session in one object. <code>catalog</code> returns a bare JSON array of every entry up to the current listing capacity. Because capacity is 100 plus the sum of expansion capacities, the API hides catalog entries beyond 300 today — the same shelf rule as the picker. Keep that in mind if you grow the catalog without growing packs.</p><p>Catalog writes return clear HTTP semantics. A successful add returns the new entry object; validation problems from <code>add_entry</code> raise <code>ValueError</code> and become HTTP 400 with <code>{&quot;error&quot;: message}</code>. A missing delete target returns 404. Removing with <code>installed=1</code> also cleans up the installed folder and registry so validate stays green; removing without it leaves orphans that validate will report. <code>_body()</code> supplies empty strings for omitted fields, so an empty request fails the kebab-case check first.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>In the host app with an admin session, call <code>GET /api/vault/state</code> and inspect keys: <code>home</code>, <code>catalog</code> (count), <code>types</code> counts, <code>installed</code> registry list, <code>expansions</code>, <code>expansion_details</code>, <code>listing_limit</code>, <code>rules</code>, <code>session</code>.</li><li>Call <code>GET /api/vault/catalog</code>: it returns the parsed entries sliced to <code>listing_limit()</code> (300 with the two shipped packs), not a wrapper object.</li><li>POST <code>/api/vault/catalog</code> with <code>{&quot;id&quot;:&quot;My_Bad&quot;,&quot;type&quot;:&quot;skill&quot;,&quot;name&quot;:&quot;X&quot;,&quot;source&quot;:&quot;local&quot;}</code> → 400 <code>id must be kebab-case</code>. Try an existing id → 400 <code>id already exists</code>; try an unknown type → 400 <code>type must be one of (&#x27;skill&#x27;, &#x27;mcp&#x27;, &#x27;plugin&#x27;, &#x27;agent&#x27;)</code>.</li><li>DELETE <code>/api/vault/catalog/&lt;id&gt;</code> returns <code>{&quot;removed&quot;:&quot;&lt;id&gt;&quot;}</code> or 404 <code>Not in catalog</code>. Add <code>?installed=1</code> to also delete <code>plugins/downloaded/&lt;id&gt;</code> and <code>plugins/database/&lt;id&gt;.json</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>state()</code> builds <code>types</code> by summing catalog entries over <code>TYPES</code>. <code>listing()</code> is <code>self.catalog()[:self.listing_limit()]</code>; <code>listing_limit()</code> is <code>100 + sum(info[&#x27;capacity&#x27;])</code>. <code>add_entry()</code> raises <code>ValueError(&#x27;id must be kebab-case&#x27;)</code> via <code>valid_id(fullmatch(&#x27;[a-z0-9][a-z0-9-]*&#x27;))</code>, checks type membership and duplicates, then appends <code>Entry.line()</code> and calls <code>sync_views()</code>. The route maps any <code>ValueError</code> to <code>(jsonify({&#x27;error&#x27;: str(exc)}), 400)</code>. <code>remove_entry(id, installed)</code> returns False when no line matched, which the route maps to 404.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Sketch the JSON shape of state and the first error for three bad POST catalog bodies, then state what <code>?installed=1</code> changes on DELETE.</div>
+    <button class="done-btn" type="button" data-done="76" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-77" data-lesson="77">
+  <header class="lesson-head">
+    <div class="lesson-num">77</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 77 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">Suggest, install and context endpoints</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 77 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Call <code>/suggest</code>, <code>/install</code> and <code>/context</code> with realistic payloads and explain each response field.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p><code>suggest</code> is the web version of the AI suggestion step. The server lowercases the description, collects lowercase-alphanumeric tokens longer than two characters that are not stop words, and scores each catalog entry by how many tokens match whole words in <code>name + description + type + source</code>. It sorts by score descending and name ascending, keeps six, falls back to the six defaults, and labels each with a <code>why</code> string (<code>matches: ...</code>, <code>popular default</code>, or <code>rule: &lt;pack&gt;</code> for entries pulled in by expansion rules).</p><p><code>install</code> is a batch operation with guards. It installs at most 50 ids, never lets one exception stop the loop, writes a session only when ids is non-empty, and returns three things: individual results, the session filename, and the assembled context. The context helper — also exposed directly through <code>/context</code> — concatenates instruction files, binding expansion rules, selected plugin descriptions and the listing capacity. That is what the host app injects into an AI session.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>POST <code>/api/vault/suggest</code> with <code>{&quot;description&quot;:&quot;a responsive web interface with browser checks&quot;}</code>. Read a JSON array of entries with <code>why</code>: scored picks carry <code>matches: w1, w2</code>; rule extras carry <code>rule: &lt;Expansion name&gt;</code>; fallback picks carry <code>popular default</code>.</li><li>POST <code>/api/vault/install</code> with <code>{&quot;ids&quot;:[&quot;taste-skill&quot;,&quot;playwright-mcp&quot;],&quot;description&quot;:&quot;portfolio&quot;}</code>. Response keys: <code>results</code> (per id: id, name, status, detail, health, requiresKey, keyEnv), <code>session</code> (newest session filename) and <code>context</code> (assembled prompt).</li><li>Try installing 51 ids or repeating ids: <code>install_many</code> loops <code>ids[:50]</code>, and each id runs through <code>install()</code>, which reuses an existing meta+folder unless first install. Unknown or failed entries yield a failed/heartbeat result rather than aborting the batch.</li><li>POST <code>/api/vault/context</code> with <code>{&quot;ids&quot;:[&quot;taste-skill&quot;]}</code> and read <code>context</code>: <code># Unix Vault session</code>, sections with <code>agent.md</code>, <code>rules.md</code>, <code>skill.md</code>, all expansion rules, selected plugin lines, then <code>listing capacity: 300</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>Vault.suggest()</code> builds <code>words = {w for w in re.findall(r&#x27;[a-z0-9]+&#x27;, description.lower()) if len(w) &gt; 2 and w not in STOP_WORDS}</code>; for each entry it tests <code>re.search(rf&#x27;\b{re.escape(w)}\b&#x27;, text)</code> on lowercased name/description/type/source. <code>hits[:3]</code> become <code>matches: ...</code>; extras get <code>why=f&#x27;rule: {name}&#x27;</code>. The route caps description at 4000 chars. <code>/install</code> caps nothing itself but <code>install_many</code> slices <code>ids[:50]</code>, wraps each install in try/except and returns failed dicts on exceptions; <code>session_save(ids, description)</code> runs only <code>if ids</code>; <code>session_context(ids)</code> produces the prompt text.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Name the three possible <code>why</code> labels from <code>/suggest</code>, the three top-level keys from <code>/install</code>, and the cap on how many ids a single install request processes.</div>
+    <button class="done-btn" type="button" data-done="77" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-78" data-lesson="78">
+  <header class="lesson-head">
+    <div class="lesson-num">78</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 78 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">Expansion, import, backup, restore and reset endpoints</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 78 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Exercise the remaining write routes and cite their validation and error codes.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The expansion routes mirror the text files. <code>add_expansion()</code> filters ids to known catalog entries, lowercases/decorates the name into a slug, strips rule text and defaults bad capacities to 100 while clamping negatives to 0. Update is partial: only keys present in the body are changed, except <code>rules</code> is always read from <code>data.get(&#x27;rules&#x27;)</code> — omitted rules stay untouched, but a non-list/non-string rules value becomes an empty list. Delete removes exactly <code>&lt;name&gt;.txt</code>.</p><p>Import uses the host engine&#x27;s <code>import_text()</code>, which is stricter than the local CLI text importer: text lines need five fields, a valid type and a kebab-case new id. A filename ending <code>.json</code> or text starting with <code>{</code> triggers JSON parsing. Backup writes a zip path; restore extracts the newest zip after rejecting members with <code>..</code> or absolute paths, then reloads config; reset requires the exact string <code>RESET</code> and empties the three installed-state folders.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>POST <code>/api/vault/expansion</code> with <code>{&quot;name&quot;:&quot;Notes Lab&quot;,&quot;ids&quot;:[&quot;taste-skill&quot;,&quot;not-real&quot;],&quot;capacity&quot;:&quot;50&quot;,&quot;rules&quot;:&quot;keep it brief; cite sources&quot;}</code>. Read the response: map of file slug to stored ids; unknown id dropped; rules split into two; capacity clamped with <code>max(0, int(...))</code> or defaulted to 100.</li><li>PUT <code>/api/vault/expansion/notes-lab</code> with only <code>{&quot;capacity&quot;: 0}</code>; omitted ids/rules stay unchanged. DELETE removes it, returning <code>{&quot;removed&quot;:&quot;notes-lab&quot;}</code> or 404 <code>Not found</code>.</li><li>POST <code>/api/vault/import</code> with <code>{&quot;text&quot;:&quot;new-extra | mcp | Extra | npx extra | demo&quot;,&quot;filename&quot;:&quot;extra.txt&quot;}</code>. Read <code>{&quot;added&quot;:1}</code>; a non-kebab id such as <code>New-Extra</code> is skipped, giving <code>{&quot;added&quot;:0}</code>. Text beginning with <code>{</code> (or a <code>.json</code> filename) is parsed as MCP config, and bad JSON gives 400 <code>not valid JSON</code>.</li><li>POST <code>/api/vault/backup</code> → <code>{&quot;backup&quot;:&quot;&lt;full path&gt;&quot;}</code>; <code>/restore</code> → <code>{&quot;restored&quot;:&quot;&lt;file&gt;.zip&quot;}</code> or 404 <code>No backups yet</code>; <code>/reset</code> requires <code>{&quot;confirm&quot;:&quot;RESET&quot;}</code> else 400 <code>Type RESET to confirm</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault_api.py</code>: <code>expansion_add</code> normalises <code>rules</code> from a semicolon/newline string or list, computes <code>capacity = max(0, int(data.get(&#x27;capacity&#x27;, 100)))</code> with ValueError fallback 100, and catches <code>ValueError(&#x27;name required&#x27;)</code> as 400. <code>expansion_update</code> passes <code>rules</code> only when present, then <code>update_expansion(name, ids=..., capacity=..., rules=..., description=...)</code> returns None → 404. <code>import_text</code> raises <code>ValueError(&#x27;not valid JSON&#x27;)</code> on bad JSON. <code>restore_latest</code> returns None when no zips, and validates zip members before <code>extractall</code>; the route maps None to 404. <code>reset</code> checks <code>confirm == &#x27;RESET&#x27;</code> exactly.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>List the four expansion outcomes for invalid name, negative capacity, unknown ids and missing update target, and say what a reset body needs to avoid HTTP 400.</div>
+    <button class="done-btn" type="button" data-done="78" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-79" data-lesson="79">
+  <header class="lesson-head">
+    <div class="lesson-num">79</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 79 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">Security, secrets and sane limits in the API</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 79 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Locate every guard on the web API and explain what kinds of mistakes it prevents.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The API is designed for a trusted admin inside a host app, not for the open internet. Its controls are layered anyway: session-based admin authorisation first, then strict input shapes and allow-listed ids/types, then size caps and timeouts, then path-safety checks on archive extraction. Every write either validates before touching disk or records a failed result without stopping a batch.</p><p>Secrets never enter the data model. Environment-variable names tell you what to configure in the shell; the Vault never stores or echoes values. That protects exports, backups, session files and API JSON from leaking credentials. Note one difference between engines: the host&#x27;s <code>_key_info</code> uppercases and replaces only <code>-</code> with <code>_</code>, while <code>vault.py</code> replaces every non-alphanumeric character; both end in <code>_KEY</code>. Keep ids ASCII kebab-case so the two agree.</p><p>Finally, <code>restore_latest()</code> extracts archives to the vault home. It checks member paths first; keep backups inside the vault <code>backups/</code> folder and do not restore zips from untrusted sources, since even safe paths overwrite config, catalog and registry files.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Admin gate: every route requires an admin user. A signed-in non-admin gets 403 JSON on <code>/api/*</code> and 403 on the page; in the full host app anonymous requests are redirected to login or get 401 before the blueprint runs. There is no bypass query parameter.</li><li>Input validation: ids are checked with <code>^[a-z0-9][a-z0-9-]*$</code>; catalog add rejects unknown types; <code>reset</code> demands <code>confirm: &#x27;RESET&#x27;</code>; restore rejects zip-slip paths (<code>..</code>, leading slash/backslash).</li><li>Bounds: <code>/suggest</code> slices description to 4000 characters; <code>/install</code> caps ids at 50; listing is capped to <code>listing_limit()</code>; descriptions/file paths are not executed, only recorded. MCP URL health does a 4-second JSON-RPC <code>initialize</code> POST, not an arbitrary command.</li><li>Secrets: key information is derived only from the id-hint rule. The registry stores <code>requiresKey</code> and <code>keyEnv</code>, never a value. <code>/state</code> and <code>/health</code> return metadata only. If a real key is ever pasted into chat, never write it to files and advise rotating it.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>_admin_only()</code> checks <code>g.user[&#x27;is_admin&#x27;]</code>. <code>valid_id()</code> uses <code>re.fullmatch(r&#x27;[a-z0-9][a-z0-9-]*&#x27;, id)</code>. Routes slice strings (<code>description[:4000]</code>, <code>[:1000]</code> for install description), and <code>install_many</code> slices <code>ids[:50]</code>. <code>restore_latest()</code> raises <code>ValueError(&#x27;unsafe backup member&#x27;)</code> if any name contains <code>..</code> or starts with <code>/</code> or <code>\</code> before <code>extractall</code>. The host <code>_mcp_handshake()</code> posts a JSON-RPC initialize payload with a 4-second timeout and checks for <code>&quot;result&quot;</code> or <code>&quot;error&quot;</code> in the body. Nothing writes secrets.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Name the layer that stops a non-admin, two input rules that stop malformed writes, and explain why backups from untrusted sources are still risky even with zip-slip checks.</div>
+    <button class="done-btn" type="button" data-done="79" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-80" data-lesson="80">
+  <header class="lesson-head">
+    <div class="lesson-num">80</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 80 · Module 08 · Templates, Agents &amp; Web API</div>
+      <h2 class="lesson-title">Module 8 recap: trace one web request end to end</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 80 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Walk one full interactive flow through the JSON API and name each response field and side effect.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>One page flow exercises almost the whole API: state paints counts and installed items; suggest returns ranked entries and labels; installing writes per-entry results, a session file and the context prompt; health refreshes registry health values; toggle flips the enabled boolean; expansion, import, backup, restore and reset manage the supporting data. Every response is JSON except the page itself and Flask&#x27;s plain 403 for non-admin HTML.</p><p>The host engine differs from root <code>vault.py</code> in exactly the places worth remembering: URL health is an MCP handshake, <code>why</code> for rule extras is <code>rule: &lt;Expansion&gt;</code>, key variable names only replace dashes, text import validates type/id more strictly, and restore checks archive members. With this trace in hand you can read <code>vault.js</code>, the docs web-app page, or the host app&#x27;s real routes without surprises.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Start at <code>GET /vault</code> as an admin: <code>vault.html</code> receives <code>vault_home</code>; the JS then loads state with <code>GET /api/vault/state</code>.</li><li>Send <code>POST /api/vault/suggest</code> for a project description. Keep the returned ids plus <code>why</code>. Send <code>POST /api/vault/install</code> with chosen ids and the description; note <code>results</code>, <code>session</code>, <code>context</code>.</li><li>Open a second request: <code>POST /api/vault/health</code> rechecks all registry entries; <code>POST /api/vault/toggle</code> with <code>{&quot;id&quot;:...}</code> flips enabled and returns metadata or 404 <code>Not installed</code>.</li><li>Try a bad admin action (<code>POST /api/vault/reset</code> without confirm) and a non-admin call to <code>GET /api/vault/catalog</code>; record the 400 and 403 JSON. Read <code>integration/README.md</code> and compare your trace with each row.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>vault.js</code> is dependency-free and calls same-origin endpoints. <code>tests/vault_engine.py</code> constructs <code>Vault(temp_home)</code> instances to test parsing, suggestion, installs, toggles, expansions, sessions, edits and state. <code>tests/vault_api.py</code> uses Flask&#x27;s <code>test_client</code>, bootstraps an admin, enters the session and asserts the gate, catalog cap, suggest rules, install/context, toggle, expansion roundtrip, import, backup/restore. CI runs only the engine test, <code>validate</code>, compile checks and <code>node --check</code>; the API test needs the host Flask app (<code>app</code> module), so run it in the host repo.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Deliver a ten-line request/response trace for opening the page, suggesting, installing, checking health, toggling and resetting, marking status codes and side effects.</div>
+    <button class="done-btn" type="button" data-done="80" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article>
+
+        <nav class="module-pager" aria-label="Module pages"><a class="pager-link prev" href="module-07-sharing-backups.html"><span class="dir">← Module 07</span><span class="pt">Sharing, Importing &amp; Backups</span></a><a class="pager-link next" href="module-09-workflows-troubleshooting.html"><span class="dir">Module 09 →</span><span class="pt">Power Workflows &amp; Troubleshooting</span></a></nav>
+        <div class="lesson-to-top"><a class="link-btn" href="#top">↑ Back to module top</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

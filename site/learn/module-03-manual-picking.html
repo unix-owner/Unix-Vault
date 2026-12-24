@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 03 — Manual Picking &amp; the Selected Loop · Unix Vault</title>
+<meta name="description" content="Drive the picker by hand, toggle picks, search the catalog, and refine the Selected list until it is right. Lessons 21–30 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Module 03 — Manual Picking &amp; the Selected Loop · Unix Vault">
+<meta property="og:description" content="Drive the picker by hand, toggle picks, search the catalog, and refine the Selected list until it is right. Lessons 21–30 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a class="active" aria-current="page" href="../learn/index.html">Learn</a><a href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Learn</a><span class="sep">/</span><span class="here">Module 03</span></nav>
+    <details class="mobile-nav"><summary>Course modules</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html" aria-current="page"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></div></details>
+    <div class="learn-layout">
+      <aside class="learn-sidebar" aria-label="Course modules"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html" aria-current="page"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></aside>
+      <div class="course-main">
+        <header class="module-banner">
+          <div class="mb-kicker"><span>Module 03 of 10</span><span>·</span><span>Lessons 21–30</span><span>·</span><span>10 lessons</span></div>
+          <h1>Manual Picking &amp; the Selected Loop</h1>
+          <p>Drive the picker by hand, toggle picks, search the catalog, and refine the Selected list until it is right.</p>
+          <div class="mb-meta"><span class="meta-chip"><b>Outcome</b> Select, refine, remove and install a set of tools without using AI suggestions.</span><span class="meta-chip">~60 min</span><span class="meta-chip">Explanation · Tutorial · How · Checkpoint</span></div>
+          <div class="module-progress">
+            <div class="progress-track"><i data-module-bar="3" style="width:0%"></i></div>
+            <span data-module-progress="3">0 / 10 complete</span>
+          </div>
+        </header>
+
+        <nav class="lesson-jump" aria-label="Lessons in this module"><a href="#lesson-21" title="Entering the picker (S02)">21</a><a href="#lesson-22" title="Toggling picks and the check mark">22</a><a href="#lesson-23" title="Search inside the picker (S03)">23</a><a href="#lesson-24" title="Picker edge cases">24</a><a href="#lesson-25" title="The Selected screen (S06)">25</a><a href="#lesson-26" title="Add more from Selected">26</a><a href="#lesson-27" title="Remove some from Selected">27</a><a href="#lesson-28" title="Install from Selected (1): your first seal">28</a><a href="#lesson-29" title="Custom message: steer the cart with words">29</a><a href="#lesson-30" title="Module 3 recap: hand-pick a three-tool stack">30</a></nav>
+
+        <article class="lesson-article" id="lesson-21" data-lesson="21">
+  <header class="lesson-head">
+    <div class="lesson-num">21</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 21 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Entering the picker (S02)</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 21 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Open the picker, read its three parts and explain why catalog numbering starts at 2.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The picker is the Vault&#x27;s shelf view. Line 1 is always reserved for the AI suggestion path, so catalog entries begin at <code>2.)</code> and run to <code>1 + listing capacity</code> (today 301 at most) or to the number of entries, whichever is smaller. With 91 entries the last line is <code>92.)</code>. Each entry prints its display name, its type and its catalog description verbatim, separated by middle dots.</p><p>Nothing is selected when you arrive. Pressing a number toggles that entry: an unpicked line begins with one space and a picked line begins with the check mark <code>✅ </code> — no leading space before it. The footer reminds you of the three letters: search the view, finish picking, or go back to the Main Menu.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From S01 reply <code>1</code>. Read the header <code>What plugins / MCPs would you like to work with?</code> and the special first line <code>1.) ✨ AI will suggest</code>.</li><li>Look at the next five numbered lines. Each one has the pattern <code> &lt;n&gt;.) &lt;Name&gt; · &lt;type&gt; · &lt;what it does&gt;</code> with one leading space.</li><li>Scroll or read down to the footer: <code>s.) Search   d.) Done   b.) Back</code> with its parenthetical help text and three-space separators.</li><li>Count how many entries are listed below line 1 and compare with the 91 entries in the catalog.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In code, the picker holds two things: the current <code>view</code> (a list of entries, initially all of them in catalog order, capped to capacity) and the set of picked catalog ids. Each rebuild maps entries in the current view to line numbers starting at 2. Because the view can be filtered or search-limited, line numbers are always relative to the current view, never permanent catalog positions. That is the single most important fact for avoiding selection mistakes.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Open the picker in the simulator and name: the exact header line, the first catalog entry line number, the check mark shown on a picked item and the three footer letters.</div>
+    <button class="done-btn" type="button" data-done="21" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-22" data-lesson="22">
+  <header class="lesson-head">
+    <div class="lesson-num">22</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 22 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Toggling picks and the check mark</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 22 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Toggle entries on and off by number and read the rebuilt picker accurately.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Toggling is positional. At S02, replying with a number from 2 to the last shown line flips that entry&#x27;s membership in the picked set and reprints the whole picker. Replying <code>1</code> is not a toggle: it always opens the AI suggestion prompt, even if you have already picked things. If you want a specific entry, read its current number first, especially after a search.</p><p>After each toggle the picker is rebuilt in full. Picked lines carry <code>✅ </code> at the start with no leading space; unpicked lines keep their leading space. The order of lines never changes just because something is picked — only the marker changes. That predictability lets you toggle several entries in a row without re-reading the whole list each time.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From S01 reply <code>1</code> to open the picker S02, then type a catalog number such as <code>2</code>.</li><li>Read the rebuilt S02. The chosen line now starts <code>✅ 2.)</code> and the entry&#x27;s name appears there. Note the number&#x27;s meaning has not shifted.</li><li>Toggle <code>3</code> on, then toggle <code>2</code> off. Only <code>✅ 3.)</code> should remain picked.</li><li>Press <code>d</code> and read the Selected screen (S06). It lists the remaining pick by Selected position <code>1.)</code>, not by picker number.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The engine keeps picks as a set of catalog ids. On a numeric toggle it maps the shown line number to the entry in the current view and adds or removes its id. Rebuilding S02 walks the view again, printing the header, line 1 and one line per shown entry, prefixing <code>✅ </code> when the id is in the picked set. The Selected screen later walks the picked ids in catalog order rather than picker order.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Toggle three different entries on, turn one off, and predict the exact Selected list before you open it. Then press <code>d</code> and compare.</div>
+    <button class="done-btn" type="button" data-done="22" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-23" data-lesson="23">
+  <header class="lesson-head">
+    <div class="lesson-num">23</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 23 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Search inside the picker (S03)</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 23 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Filter the picker by query, toggle filtered entries and keep previously picked items.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Search inside the picker is a view operation, not a reset. After <code>s</code> and a query, the view becomes the matching entries in catalog order, capped at listing capacity, with numbers again starting at 2. Picks you made earlier stay marked when they are visible and stay remembered when they are filtered out. Pressing <code>d</code> sends the combined picked set to Selected.</p><p>To leave a filtered view without finishing, press <code>b</code>: the Vault clears the search filter and returns to S01, so nothing from the search carries over into the Main Menu. To keep the filter and choose from it, just keep toggling numbers or press <code>d</code> when done. If nothing matches, the Vault prints the picker with no entry lines plus one blank line and <code>No matches.</code>, with state <code>PICKER</code>.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>At S02 type <code>s</code>. The Vault asks <code>Search:</code>. Reply <code>browser</code>.</li><li>Read the filtered picker: only matching entries are shown, renumbered from <code>2.)</code>. Toggle the first match by replying <code>2</code>.</li><li>Type <code>s</code> again, search <code>design</code>, toggle one design entry, then press <code>d</code>.</li><li>Check the Selected screen: both the browser entry and the design entry appear, even though neither appeared in the same filtered view.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Two separate arrays make this work: the full catalog, the current <code>view</code>, and the picked-id set. A search replaces <code>view</code> with matches and switches to <code>PICKER_SEARCH</code> while the prompt is open; after the query is processed the state returns to <code>PICKER</code>. Toggling maps a number to an index in the current <code>view</code>, so numbers are not comparable across searches. Clearing the filter on <code>b</code> restores the view to the full catalog before leaving.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Run the full sequence from the tutorial in the simulator: search browser, pick one, search design, pick one, press <code>d</code>. Confirm the Selected screen contains both picks.</div>
+    <button class="done-btn" type="button" data-done="23" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-24" data-lesson="24">
+  <header class="lesson-head">
+    <div class="lesson-num">24</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 24 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Picker edge cases</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 24 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Handle bad numbers, empty Done, bad replies and empty searches without getting stuck.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Every invalid picker input has a fixed answer and keeps the state at <code>PICKER</code>. A number outside the current view gives <code>No such number.</code>; <code>d</code> with an empty picked set gives <code>Nothing selected yet.</code>; any other non-number, non-letter gives the short guidance line. A search with zero results prints S02 without entry lines followed by <code>No matches.</code></p><p>This is deliberate friction in the best sense: the Vault never guesses that <code>99</code> meant “the last one” and never proceeds to install an empty selection. You always know exactly why nothing happened and you can correct your reply immediately. If you want to leave the picker entirely, <code>b</code> returns to the Main Menu and clears any filter.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>At S02 reply <code>99</code> or a number beyond the list. Read the reply: the picker is reprinted with a blank line and <code>No such number.</code></li><li>With nothing picked, press <code>d</code>. Read <code>Nothing selected yet.</code> and confirm you are still at the picker.</li><li>Type <code>hello</code>. Read <code>I didn&#x27;t get that. Reply with a number, or s / d / b.</code></li><li>Press <code>s</code>, search <code>qqqqzzzz</code>, and read the no-match picker ending in <code>No matches.</code>. Then press <code>b</code> to return to the Main Menu.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The input handler trims the reply, checks whether it is a number in range, then checks the three single-letter commands. A number in range calls the toggle and rebuilds S02. Out-of-range numbers append the error line. Empty Done checks whether the picked set is empty before returning S06. The chat protocol and <code>vault.py</code>&#x27;s interactive picker implement the same branches, which is why the error text matches.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Reproduce all four edge cases in the simulator and name the exact message each one prints. Finish by pressing <code>b</code> to return to S01.</div>
+    <button class="done-btn" type="button" data-done="24" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-25" data-lesson="25">
+  <header class="lesson-head">
+    <div class="lesson-num">25</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 25 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">The Selected screen (S06)</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 25 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Read the Selected block and explain its four options and the loop they create.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Selected is the Vault&#x27;s shopping cart — except it refuses to check out until you say so explicitly. The screen starts with <code>Selected:</code> and lists each chosen entry numbered from 1, with its name and type (no descriptions). Then come four options: <code>1.) Let&#x27;s start working!</code> installs, <code>2.) Add more</code> returns to the picker, <code>3.) Remove some</code> opens a removal prompt and <code>4.) Custom message</code> appends guidance and re-runs the suggestion algorithm.</p><p>The loop can repeat as long as you like. <code>2</code> and <code>d</code> cycle between picker and cart; <code>3</code> trims positions; <code>4</code> lets you steer suggestions in natural language. Only <code>1</code> triggers the installer, which is why the contract repeats that nothing is downloaded or written until the user confirms <code>1</code> on this screen. Any other reply to Selected prints <code>Pick 1-4.</code></p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Pick two entries in the picker, then press <code>d</code>. Read the Selected block: a numbered list <code>1.) Name · type</code>, then the four actions.</li><li>Read option 1 carefully: <code>1.) Let&#x27;s start working!</code> It is the only way out of the loop.</li><li>Without confirming, press <code>2</code> to go back to the picker. Find your picks marked <code>✅</code>.</li><li>Add one more entry, press <code>d</code>, then press <code>4</code> at Selected and type <code>focus on accessibility</code>. Read the re-suggested screen.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The Selected screen is generated from the ordered picked set, reconstructed from catalog order. Options 2, 3 and 4 all leave the state at <code>SELECTED</code> variants and eventually return to a Selected screen. State <code>SELECTED</code> holds the description text (if suggestions were used) and the picks. The loop is the safety boundary: all earlier screens only mutate the in-memory picks, while option 1 calls the installer mirror and writes files, registry JSON and the session plan.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>State the four Selected options in order and explain which single option causes files to be written. Then demonstrate one round trip with <code>2</code> and one with <code>4</code>.</div>
+    <button class="done-btn" type="button" data-done="25" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-26" data-lesson="26">
+  <header class="lesson-head">
+    <div class="lesson-num">26</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 26 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Add more from Selected</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 26 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Return to the picker from Selected, add entries and come back with the combined list.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Option 2 <code>Add more</code> is the simplest refinement path. It restores the full picker — clearing any search filter — shows your current picks with ✅, and lets you toggle more entries or untoggle existing ones. Pressing <code>d</code> returns to Selected with the updated set. If you untoggle everything and press <code>d</code>, you get <code>Nothing selected yet.</code> and stay in the picker.</p><p>This is also the route the suggestion screen uses when you want manual control after AI picks. Choosing <code>2.) Add more</code> from S05 opens the picker with the suggested entries already checked, so you can add a favourite or remove an entry that does not fit. From then on the list is just your manual selection.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From a Selected screen with one pick, reply <code>2</code>. Confirm the full picker reappears with your existing pick marked <code>✅</code>.</li><li>Toggle two more entries on. If the full view is long, search first with <code>s</code> — your existing pick stays remembered.</li><li>Press <code>d</code>. The Selected block now lists all three picks, in catalog order, numbered freshly from 1.</li><li>Reply <code>2</code> once more and check that the check marks follow your picks. Press <code>b</code> only if you want to abandon to the Main Menu.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Adding more is a round trip from <code>SELECTED</code> to <code>PICKER</code> and back. The picked set persists across the round trip; only the view resets to the full catalog. Selected re-numbering is not stable across edits — positions always reflect the current sorted-by-catalog-order list. That is why the remove prompt in the next lesson refers to Selected positions, not picker numbers or catalog ids.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Starting from a Selected screen, use <code>2</code> to add two more entries, then <code>d</code> to return. Show the combined Selected list and confirm the numbering restarts at 1.</div>
+    <button class="done-btn" type="button" data-done="26" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-27" data-lesson="27">
+  <header class="lesson-head">
+    <div class="lesson-num">27</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 27 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Remove some from Selected</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 27 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Remove picks by Selected position, handle comma-separated numbers and predict the empty-list outcome.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The remove prompt works on positions in the Selected list as it was shown just before you typed <code>3</code>. A reply with no digits at all repeats <code>Remove which numbers (comma separated):</code>. Numbers outside the list are ignored; valid numbers remove those positions. Comma separation is a convenience — the parser accepts digits and separators — so <code>1, 3</code> removes the first and third items of the displayed cart.</p><p>If at least one entry remains, the Vault prints Selected again with fresh numbering and the same four options. If nothing remains, it falls back to the picker S02 with an empty picked set, because a Selected screen with zero items would be meaningless. That fallback is the Vault&#x27;s way of saying: start choosing again.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>On a Selected screen with three entries, reply <code>3</code>. Read the prompt <code>Remove which numbers (comma separated):</code>.</li><li>Type <code>2</code> and press Enter. The Selected screen returns without the second entry, numbered freshly from 1.</li><li>Reply <code>3</code> again and type <code>1</code> from the two remaining entries: one entry remains on Selected, renumbered <code>1.)</code>.</li><li>Reply <code>3</code> once more and remove that final item. When nothing is left, confirm the Vault returns you to the picker with nothing selected, not to an empty Selected screen.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Removal maps Selected positions to catalog ids, deletes those ids from the picked set, then rebuilds the Selected list in catalog order. Fresh numbering follows automatically. An empty picked set is handled by routing to the picker instead of rendering an empty cart. Because positions refer to the list printed with the prompt, plan one removal per showing: the list is reprinted and renumbered after every change.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Show the remove prompt, remove one entry by single number, then remove two by a comma list, and finally empty the cart to see the picker fallback.</div>
+    <button class="done-btn" type="button" data-done="27" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-28" data-lesson="28">
+  <header class="lesson-head">
+    <div class="lesson-num">28</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 28 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Install from Selected (1): your first seal</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 28 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Confirm a manual selection, read the install report and identify the three line types.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Replying <code>1</code> on Selected runs the installer. For each selected entry the Vault detects the source kind, writes or clones into <code>plugins/downloaded/&lt;id&gt;/</code>, writes a registry JSON file into <code>plugins/database/&lt;id&gt;.json</code>, and health-checks it. The report lists one line per entry: <code>✅</code> for healthy, <code>⏸</code> when a keyed MCP still needs its environment variable, and <code>❌</code> if download or health failed. A failure on one entry does not stop the others. After the entries, a health summary counts ok versus pending entries, the new session file path is printed, and the assistant asks <code>What are we building first?</code></p><p>The state becomes <code>DONE</code>. The Vault menu is finished for now; normal project conversation resumes until the next trigger. If the Selected list came from manual picking, the installer still works exactly the same way; the session&#x27;s <code>project:</code> line reads <code>(not described)</code> and its filename slug is <code>session</code>.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Pick two non-keyed entries to keep the report simple, for example <code>taste-skill</code> and <code>playwright-mcp</code>. Press <code>d</code>.</li><li>On Selected reply <code>1</code>. Read the reply beginning <code>📦 Installing from Unix Vault...</code>.</li><li>Under the blank line, find one <code>✅ … installed</code> line per entry, then the blank line, the health summary <code>Health check: O ok, P pending</code>, the <code>Session saved: sessions/…md</code> line and finally <code>What are we building first?</code>.</li><li>Repeat once with <code>github-mcp</code> selected to see a <code>⏸ … needs a key -&gt; env var UNIX_VAULT_GITHUB_MCP_KEY</code> line and a pending count.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The chat installer mirrors <code>install_one()</code> in <code>vault.py</code>. If both the registry file and the downloaded folder already exist for an id, the existing registry file is reused and nothing is re-downloaded. Otherwise the source is classified: <code>github.com/…</code> becomes a shallow git clone, a first word in <code>npx uvx node python python3 docker deno bun</code> becomes a <code>command.txt</code> marker, <code>http(s)://</code> becomes a <code>source.txt</code> marker, and anything else becomes an external <code>source.txt</code>. The registry entry records <code>health</code>, <code>requiresKey</code>, <code>keyEnv</code>, <code>command</code>, <code>url</code>, <code>enabled</code> and an ISO timestamp.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Complete a two-entry manual install in the simulator (or explain the expected report for <code>taste-skill</code> and <code>github-mcp</code>). Name what each of ✅, ⏸ and ❌ means.</div>
+    <button class="done-btn" type="button" data-done="28" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-29" data-lesson="29">
+  <header class="lesson-head">
+    <div class="lesson-num">29</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 29 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Custom message: steer the cart with words</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 29 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Use Selected → 4 to append guidance and understand how re-suggestion changes the picks.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Option 4 <code>Custom message</code> is the loop&#x27;s natural-language edit. The reply is appended to the project description from earlier with a comma and space (<code>, </code>), or becomes the description if the selection was manual and had none. Then the suggestion ranker runs on the combined text and prints <code>Re-suggested from your message.</code>, a blank line and the fresh S05 screen. An empty reply in chat repeats the <code>Custom message:</code> prompt rather than re-suggesting nothing; the simulator simply ignores empty submits.</p><p>This is handy when the first description was too vague. “Add a browser tool for checking layouts” introduces the words <code>browser</code>, <code>checking</code> and <code>layouts</code>: <code>browser</code> matches Playwright MCP, Claude in Chrome and TasteSkill, but <code>layouts</code> and <code>checking</code> match no catalog haystack because matching is whole-word (the catalog says <code>checks</code> and <code>layout</code>, not those exact words). If you want to start over completely, send <code>AUV</code> and begin a new project instead of piling on contradictory guidance.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Get to a Selected screen via suggestions: <code>AUV</code> → <code>1</code> → <code>1</code> → describe a simple project such as <code>a small portfolio website</code>.</li><li>Reply <code>4</code>. At <code>Custom message:</code> type <code>add playwright for browser checks</code>. Read the confirmation line <code>Re-suggested from your message.</code> and the new S05.</li><li>Look at the suggestions and the Selected block: the updated picks reflect the combined description.</li><li>At Selected, type <code>9</code> to test invalid input and read the error <code>Pick 1-4.</code> (In real chat an empty <code>Custom message:</code> reply repeats the prompt; the simulator ignores empty submissions.)</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The description is kept as state alongside the picks. Appending means old words remain, so a custom message can only add or reinforce matching terms, not remove them unless the new tokens outrank old picks. The ranker then recomputes up to six initial scored or fallback picks, applies expansion rules (which can append extras), and rebuilds the Selected list. In the simulator, the same appending logic is used, so try adding <code>3d blender</code>: the tokenizer drops the two-character <code>3d</code>, while <code>blender</code> scores for Blender MCP and its Game &amp; 3D Builder rules pull in Rea and Meshy 3D as extras.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>From a suggestion-based Selected screen, use option 4 to add a relevant sentence and confirm the picks change. Then type <code>9</code> at Selected and confirm the error <code>Pick 1-4.</code> appears.</div>
+    <button class="done-btn" type="button" data-done="29" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-30" data-lesson="30">
+  <header class="lesson-head">
+    <div class="lesson-num">30</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 30 · Module 03 · Manual Picking &amp; the Selected Loop</div>
+      <h2 class="lesson-title">Module 3 recap: hand-pick a three-tool stack</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 30 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Complete a full manual selection with search, add, remove and install, narrating every screen.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>You just drove the whole picker loop without AI suggestions: search as a way to navigate 91 entries, toggles that persist across filters, <code>d</code> to reach the cart, <code>2</code> to add, <code>3</code> to trim and <code>1</code> to seal. The Selected loop is intentionally rigid about only installing on <code>1</code>, but flexible about how many times you go around it.</p><p>The most common beginner mistake is forgetting that picker numbers are positions in the current view. After a search, <code>2.)</code> is the first match, not the second catalog entry. The second most common is expecting <code>d</code> with nothing picked to go somewhere. It does not; you get <code>Nothing selected yet.</code> simply and you keep picking. Both behaviours are guardrails, not bugs.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From S01 go <code>1</code> (picker). Press <code>s</code>, search <code>design</code>, and toggle one design skill by its shown number.</li><li>Press <code>s</code> again, search <code>browser</code>, toggle one browser MCP, then press <code>d</code> to reach Selected.</li><li>Use <code>2</code> to add more: search <code>memory</code>, add one memory tool, press <code>d</code>.</li><li>Use <code>3</code> to remove one entry by its Selected position, confirm the remaining two, then reply <code>1</code> to install. Read the report and say which entry needs a key, if any.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Every manual step edits only the picked-id set. The view is a lens over the catalog; the Selected list is a projection of the set; the installer is the only writer. Once you can hold those three ideas at once, the loop stops feeling like many screens and becomes one simple object: picks go in, picks come out, and <code>1</code> seals the result.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Complete the full sequence without checking the tutorial. If you installed two or three tools and can explain why each was picked, you are ready for Module 4.</div>
+    <button class="done-btn" type="button" data-done="30" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article>
+
+        <nav class="module-pager" aria-label="Module pages"><a class="pager-link prev" href="module-02-reading-screens.html"><span class="dir">← Module 02</span><span class="pt">Reading Every Screen</span></a><a class="pager-link next" href="module-04-ai-suggestions.html"><span class="dir">Module 04 →</span><span class="pt">AI Suggestions</span></a></nav>
+        <div class="lesson-to-top"><a class="link-btn" href="#top">↑ Back to module top</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

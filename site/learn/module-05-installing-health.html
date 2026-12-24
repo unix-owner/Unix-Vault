@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 05 — Installing &amp; Health Checks · Unix Vault</title>
+<meta name="description" content="Follow an install from source detection through downloads, registry files, keys, health checks and sessions. Lessons 41–50 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Module 05 — Installing &amp; Health Checks · Unix Vault">
+<meta property="og:description" content="Follow an install from source detection through downloads, registry files, keys, health checks and sessions. Lessons 41–50 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a class="active" aria-current="page" href="../learn/index.html">Learn</a><a href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Learn</a><span class="sep">/</span><span class="here">Module 05</span></nav>
+    <details class="mobile-nav"><summary>Course modules</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html" aria-current="page"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></div></details>
+    <div class="learn-layout">
+      <aside class="learn-sidebar" aria-label="Course modules"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html" aria-current="page"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></aside>
+      <div class="course-main">
+        <header class="module-banner">
+          <div class="mb-kicker"><span>Module 05 of 10</span><span>·</span><span>Lessons 41–50</span><span>·</span><span>10 lessons</span></div>
+          <h1>Installing &amp; Health Checks</h1>
+          <p>Follow an install from source detection through downloads, registry files, keys, health checks and sessions.</p>
+          <div class="mb-meta"><span class="meta-chip"><b>Outcome</b> Read an install report, locate every file it wrote, and diagnose any waiting or failed entry.</span><span class="meta-chip">~60 min</span><span class="meta-chip">Explanation · Tutorial · How · Checkpoint</span></div>
+          <div class="module-progress">
+            <div class="progress-track"><i data-module-bar="5" style="width:0%"></i></div>
+            <span data-module-progress="5">0 / 10 complete</span>
+          </div>
+        </header>
+
+        <nav class="lesson-jump" aria-label="Lessons in this module"><a href="#lesson-41" title="Anatomy of the install report (S07)">41</a><a href="#lesson-42" title="Source kinds: git, command, url, external">42</a><a href="#lesson-43" title="Inside the registry JSON">43</a><a href="#lesson-44" title="Reusing an install and when to force">44</a><a href="#lesson-45" title="Health checks and the health rules">45</a><a href="#lesson-46" title="API keys without storing secrets">46</a><a href="#lesson-47" title="Session files and slugs">47</a><a href="#lesson-48" title="Resume last session (S09)">48</a><a href="#lesson-49" title="When things fail: partial installs">49</a><a href="#lesson-50" title="Module 5 recap: trace one install end to end">50</a></nav>
+
+        <article class="lesson-article" id="lesson-41" data-lesson="41">
+  <header class="lesson-head">
+    <div class="lesson-num">41</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 41 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">Anatomy of the install report (S07)</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 41 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Read every line of an install report and explain what each mark means.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>S07 is the only screen that follows an install. It has four fixed parts: a header line, one report line per selected entry in Selected order, a health summary, and a session line followed by the question <code>What are we building first?</code>. In real chat the state becomes <code>DONE</code> and the Vault menu ends; you return to ordinary conversation about the project until you say <code>AUV</code> again.</p><p>The marks tell you what to do next. <code>✅ installed</code> means healthy or external. <code>⏸ needs a key</code> points at an environment variable you must set for a keyed MCP. <code>❌ failed</code> means that entry failed, but the report keeps going: one failure never stops the rest of the batch. The health line counts selected entries with health ok or external as ok, and everything else as pending.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Run a small install in the simulator: <code>AUV</code> → <code>1</code> → <code>1</code> → <code>a portfolio website with browser checks</code> → <code>1.) Let&#x27;s start working!</code>.</li><li>Read the report from the top: <code>📦 Installing from Unix Vault...</code>, a blank line, then one line per selected entry.</li><li>Identify the three prefixes: <code> ✅ Name · type · installed</code>, <code> ⏸ Name · type · needs a key -&gt; env var ENV</code> and <code> ❌ Name · type · failed</code>. Each starts with one space before the mark.</li><li>Find the final three lines: <code>Health check: O ok, P pending</code>, <code>Session saved: sessions/…md</code>, and <code>What are we building first?</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault.py</code>, <code>install_and_report</code> calls <code>install_one</code> for each selected entry, then counts <code>health in (&#x27;ok&#x27;, &#x27;external&#x27;)</code>. The chat installer mirrors that loop silently behind the screen, writes registry JSON, runs the health rules and saves the session Markdown. The timer in the simulator is cosmetic; in the real product the assistant performs these steps with tools and then prints only the S07 text. The environment variable name is <code>UNIX_VAULT_&lt;ID&gt;_KEY</code>, where <code>&lt;ID&gt;</code> is the entry id uppercased with every non-alphanumeric character replaced by <code>_</code> — for example <code>github-mcp</code> becomes <code>UNIX_VAULT_GITHUB_MCP_KEY</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>List the three report marks and what each means. Then name the three closing lines after the entry report, in order from memory.</div>
+    <button class="done-btn" type="button" data-done="41" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-42" data-lesson="42">
+  <header class="lesson-head">
+    <div class="lesson-num">42</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 42 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">Source kinds: git, command, url, external</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 42 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Classify any catalog source into one of the four kinds and predict what the installer writes.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The installer does not need a custom adapter per tool. It looks only at the <code>source</code> field and applies four simple rules. <code>http://</code> or <code>https://</code> means a <strong>url</strong> source. A first word in the command list means a <strong>command</strong> source. <code>github.com/...</code> at the start means a <strong>git</strong> source that gets shallow-cloned over HTTPS. Everything else is <strong>external</strong> and is recorded, not run.</p><p>Each kind lands in the same place: <code>plugins/downloaded/&lt;id&gt;/</code>. Git sources get real files; command, url and external sources get a one-line marker file holding the original source, plus the registry JSON that records the command or url for MCP health checks. Once installed, the Vault&#x27;s job is mostly to remember and check health; your AI client reads the registry or the marker files to launch or use the tool.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Read these sources from the catalog: <code>github.com/Leonxlnx/taste-skill</code>, <code>npx @playwright/mcp@latest</code>, <code>https://mcp.context7.com/mcp</code>, <code>Anthropic built-in connector</code>.</li><li>Classify each one: git, command, url, external. Check the first-word rule for commands: npx, uvx, node, python, python3, docker, deno, bun.</li><li>For a git source, expect a shallow clone into <code>plugins/downloaded/&lt;id&gt;/</code>; for command, expect <code>command.txt</code>; for url or external, expect <code>source.txt</code>.</li><li>Find one catalog entry of each kind using the catalog explorer search on this site or <code>plugins.txt</code> locally.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>source_kind()</code> checks the string in a fixed order and returns <code>git</code>, <code>command</code>, <code>url</code> or <code>external</code>. In <code>install_one()</code>, non-git kinds create the folder and write <code>source.txt</code> or <code>command.txt</code> with the source plus a newline. Git calls <code>git_download()</code>, which runs a shallow clone; if git or the network fails, the folder is left empty and the install is not fatal. For MCP entries, command sources store <code>command</code> in the registry and url sources store <code>url</code>; those two fields drive live health checks in Lesson 45.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Classify these four sources: <code>uvx mcp-server-fetch</code>, <code>github.com/me/tool</code>, <code>https://example.com/mcp</code>, <code>built-in connector</code>. Name the kind and the file or folder the installer writes for each.</div>
+    <button class="done-btn" type="button" data-done="42" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-43" data-lesson="43">
+  <header class="lesson-head">
+    <div class="lesson-num">43</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 43 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">Inside the registry JSON</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 43 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Name every field of <code>plugins/database/&lt;id&gt;.json</code> and explain what each is used for.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Every installed entry has one JSON object in <code>plugins/database/</code>, named after its id. It is the Vault&#x27;s memory of what is installed. Health checks read it, Settings → 6 toggles its <code>enabled</code> flag, Settings → 9 lists it, backup zips it, and the installer consults it before doing work. Deleting the registry file is how you forget an install.</p><p>Some fields only make sense for MCP entries: <code>command</code> is filled when the MCP source is a command, <code>url</code> when it is a URL, and both are <code>null</code> otherwise. <code>requiresKey</code> and <code>keyEnv</code> come from the id-hint rule. No field ever holds a secret. The schema lives at <code>plugins/registry.schema.json</code> and allows <code>health</code> values <code>ok</code>, <code>waiting</code>, <code>external</code> and <code>failed</code>.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Install a tool in the simulator, then open the running-vault docs page <code>docs/sessions.html</code> or a real <code>plugins/database/*.json</code> file if you have the repo installed.</li><li>Read the fields one by one: id, type, name, source, version, installedAt, enabled, requiresKey, keyEnv, health, command, url.</li><li>Note which values are always the same (<code>version</code> is <code>1</code>), which come from the catalog, which are timestamps and which are nullable.</li><li>Open Settings → <code>8</code> (health check) and <code>9</code> (view installed) in the simulator. Match the output lines to those fields.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>load_meta(id)</code> reads the JSON file; <code>save_meta(meta)</code> writes it; <code>load_metas()</code> returns every registry entry sorted by id. Installs create the file with <code>enabled: true</code>, <code>version: &quot;1&quot;</code>, an ISO-8601 UTC timestamp from <code>now_iso()</code>, and a health value computed once immediately. Other tools only mutate specific fields: toggle flips <code>enabled</code>, the health check replaces <code>health</code>, and install with <code>--force</code> in the CLI rewrites the file from scratch. The chat screens never show raw JSON; they format these fields as short human lines.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Recite the twelve registry fields. State which two are only set for MCP entries and which two store environment-variable metadata rather than a secret.</div>
+    <button class="done-btn" type="button" data-done="43" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-44" data-lesson="44">
+  <header class="lesson-head">
+    <div class="lesson-num">44</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 44 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">Reusing an install and when to force</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 44 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain the reuse rule, why it matters for repeated installs and how to get a fresh copy.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Downloads are expensive and stateful, so the installer is idempotent by default. If both the registry file and the downloaded folder exist for an id, it returns the existing metadata untouched. That makes repeated “install my stack” runs fast and safe: nothing is re-cloned and timestamps stay put. It also means re-installing is not a repair button.</p><p>When you do want a fresh copy, you need to force it or clear the old state. The CLI&#x27;s <code>install &lt;id|all&gt; --force</code> skips the reuse check and re-downloads. In chat there is no force flag, so remove the plugin with its installed files (Settings → 5 → reply <code>y</code>), or back up first and use reset for a full wipe. Knowing this distinction prevents the classic confusion of pressing install again and wondering why an old broken clone is still there.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Install an entry such as <code>playwright-mcp</code> once. Both <code>plugins/database/playwright-mcp.json</code> and <code>plugins/downloaded/playwright-mcp/</code> now exist.</li><li>Install it again — the Vault reuses the existing registry file and does not download again. The entry&#x27;s installed time stays as it was.</li><li>To test a fresh copy in the CLI, run <code>python vault.py install playwright-mcp --force</code>; in chat, remove the entry first (Settings → 5 → y) or reset, then reinstall.</li><li>Check your understanding: what happens if the JSON exists but the downloaded folder was deleted? The installer treats it as not installed and downloads/creates again.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>install_one(entry, force=False)</code> starts with <code>meta = load_meta(entry.id)</code> and <code>folder = P(&#x27;downloaded&#x27;) / entry.id</code>. If both exist and <code>force</code> is false it prints an already-installed line and returns the stored metadata. Otherwise it re-downloads or rewrites the marker, builds a fresh metadata object (new <code>installedAt</code>, <code>enabled: true</code>) and saves it. The chat S07 report has only three line shapes, so an already-installed entry is simply reported as installed using its registry health.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Explain in one sentence why installing the same entry twice does not re-download it, and give both ways (one CLI, one chat) to force a fresh install.</div>
+    <button class="done-btn" type="button" data-done="44" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-45" data-lesson="45">
+  <header class="lesson-head">
+    <div class="lesson-num">45</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 45 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">Health checks and the health rules</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 45 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Apply the three health rules to any registry entry and predict ok or waiting.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Health answers a narrow question: can the Vault see what this entry needs to run? For skills, plugins and agents, “seeing” it means the downloaded folder is non-empty. For a URL MCP, the Vault sends one GET request with a 5-second timeout and a <code>User-Agent: unix-vault/1</code> header. For a command MCP, it checks whether the command&#x27;s first token exists on PATH. If none of those applies, the entry is waiting.</p><p>Health does not test your API key, your account, or whether the tool behaves well in your AI client. It is a quick signal used in install reports and the Settings health check. Because it is stored in registry JSON, Settings → 9 and backup/restore carry the latest result until you re-run the check.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Read the rules: non-MCP is <code>ok</code> when its downloaded folder exists and has at least one file; MCP with a url is <code>ok</code> when an HTTP GET succeeds within 5 seconds; MCP with a command is <code>ok</code> when the first word of the command is on PATH; any other MCP is <code>waiting</code>.</li><li>Test one mentally: a skill cloned from GitHub into <code>plugins/downloaded/taste-skill/</code> → ok. A keyed MCP with source <code>npx @playwright/mcp@latest</code> on a machine without Node → waiting.</li><li>In the simulator, install something, then open Settings → <code>8</code> to see <code> &lt;mark&gt; &lt;Name&gt; · &lt;health&gt;</code> lines. Note the mark: ✅ ok, ⏸ waiting.</li><li>Try the same in the CLI if available: <code>python vault.py connect all</code> prints <code> &lt;mark&gt; &lt;Name&gt;   &lt;health&gt;</code> and saves the new value.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>health(meta)</code> is a small function: non-MCP checks <code>folder.exists() and any(folder.iterdir())</code>; url MCP uses <code>urllib.request.urlopen</code> with <code>timeout=5</code> and catches every exception as waiting; command MCP uses <code>shutil.which</code> on the first token of <code>meta[&#x27;command&#x27;]</code>. The schema also permits <code>external</code> and <code>failed</code>, and the chat contract&#x27;s marks know them (ℹ️ and ❌), though the engine&#x27;s checks return only ok or waiting. <code>python vault.py connect &lt;id|all&gt;</code> and Settings → 8 both call this function and <code>save_meta</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Without notes, state all four health cases and their ok/waiting conditions. Then predict the health of: a cloned skill, a URL MCP with an unreachable host, an npx MCP without Node installed.</div>
+    <button class="done-btn" type="button" data-done="45" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-46" data-lesson="46">
+  <header class="lesson-head">
+    <div class="lesson-num">46</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 46 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">API keys without storing secrets</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 46 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Predict whether an entry requires a key, derive its env-var name and explain the safety rules.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Keys are the one thing Unix Vault deliberately refuses to manage. It knows only that an MCP with a hinted id probably needs a credential, and it tells you the exact environment variable name to set in your own shell. The registry stores <code>requiresKey: true</code> and <code>keyEnv: &quot;UNIX_VAULT_…_KEY&quot;</code>. Catalog lines, expansions, session files, exports, backups and chat transcripts contain no key values.</p><p>The install report shows <code>⏸ … needs a key -&gt; env var …</code> for these entries and counts them as pending. Settings → 7 lists each keyed installed entry with an example <code>setx UNIX_VAULT_GITHUB_MCP_KEY &quot;your-key-here&quot;</code> line preceded by a space, then S16. Nothing is echoed back from the environment; the list is built from the registry flags.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Check the key hints: supabase, notion, figma, firecrawl, exa, tavily, apify, github, meshy, context7, openai, anthropic.</li><li>Decide which entries require a key: type must be <code>mcp</code> and the id must contain one of those hints. So <code>github-mcp</code>, <code>figma-context</code>, <code>context7</code> and <code>exa-mcp</code> require one; <code>claude-in-chrome</code> (no hint) and <code>playwright-mcp</code> (no hint) do not.</li><li>Derive the env var for <code>figma-context</code>: uppercase <code>FIGMA-CONTEXT</code> → <code>FIGMA_CONTEXT</code>, prefix and suffix → <code>UNIX_VAULT_FIGMA_CONTEXT_KEY</code>.</li><li>In the simulator install <code>github-mcp</code> or <code>context7</code>, then open Settings → <code>7</code> to see the <code>setx</code> example. Notice the value is a placeholder, never a real key.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>key_info(entry)</code> returns <code>(False, None)</code> unless <code>entry.type == &#x27;mcp&#x27;</code> and any hint is a substring of <code>entry.id</code> (lowercased). When it matches, it returns <code>(True, &#x27;UNIX_VAULT_&#x27; + re.sub(r&#x27;[^A-Z0-9]+&#x27;, &#x27;_&#x27;, entry.id.upper()) + &#x27;_KEY&#x27;)</code>. Because the check is a substring test, an MCP whose id happens to contain a hint can require a key even if the service does not; that is why the flag is a hint, not proof. In chat, show only variable names and placeholder examples; if a user pastes a secret, never repeat or store it, and suggest rotating it.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Which of these require a key: <code>notion-mcp</code>, <code>notion-export-plugin</code> (plugin), <code>openai-bridge</code> (mcp), <code>claude-in-chrome</code>? Give the env-var name for each keyed MCP among them.</div>
+    <button class="done-btn" type="button" data-done="46" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-47" data-lesson="47">
+  <header class="lesson-head">
+    <div class="lesson-num">47</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 47 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">Session files and slugs</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 47 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Locate a saved session, read its structure and compute a slug from a description.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Sessions are the Vault&#x27;s project memory. Each install writes one Markdown file in <code>sessions/</code> named with a timestamp and a readable slug from your description. It records what you said you were building, the ids you installed, and two checklists — Plan and Progress — that you or your AI can tick off as the project moves. It is plain Markdown on purpose: readable in any editor, diffable, and owned by you.</p><p>The filename timestamp uses local time in <code>YYYYmmdd-HHMMSS</code> form. Because filenames start with the timestamp, sorting <code>sessions/*.md</code> by name gives chronological order, and the newest file is the one resume picks. A resumed session is saved with the description <code>resumed session</code>, producing <code>&lt;timestamp&gt;-resumed-session.md</code>, so resumed runs are recognisable at a glance.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Run an install from a suggestion description in the simulator, e.g. <code>a pixel-art roguelike with Unity and 3D assets</code>. Note the <code>Session saved: sessions/&lt;stamp&gt;-&lt;slug&gt;.md</code> line.</li><li>Read the session shape: <code># Session &lt;stamp&gt; - &lt;slug&gt;</code>, then <code>project:</code>, <code>plugins:</code>, <code>## Plan</code> with a checkbox, and <code>## Progress</code> with a checkbox.</li><li>Compute the slug by hand: lowercase, each run of non-alphanumeric characters becomes <code>-</code>, trim dashes, cut at 40 characters, or <code>session</code> if empty.</li><li>For a manual picker install with no description, the project line is <code>(not described)</code> and the slug is <code>session</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>session_save(picked, description)</code> computes <code>ts = datetime.now().strftime(&#x27;%Y%m%d-%H%M%S&#x27;)</code> and <code>slug = re.sub(r&#x27;[^a-z0-9]+&#x27;, &#x27;-&#x27;, (description or &#x27;session&#x27;).lower()).strip(&#x27;-&#x27;)[:40] or &#x27;session&#x27;</code>. It writes the lines shown in the tutorial to <code>sessions/&lt;ts&gt;-&lt;slug&gt;.md</code> and returns the path. The <code>plugins:</code> line is the ids joined by <code>, </code> in picks order. The chat S07 line shows the path relative to the vault home. Backups do not include sessions, and reset leaves them untouched.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Compute the slug for <code>A dark-themed portfolio site for a 3D artist, with Blender renders and a contact form.</code> (truncate to 40 characters). Then name the file section that holds checkboxes.</div>
+    <button class="done-btn" type="button" data-done="47" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-48" data-lesson="48">
+  <header class="lesson-head">
+    <div class="lesson-num">48</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 48 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">Resume last session (S09)</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 48 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Resume the newest session, handle no-sessions and decline cases, and explain what gets re-installed.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Option 2 is a quick way to pick up yesterday&#x27;s project in a new chat. The Vault reads the newest Markdown file in <code>sessions/</code> and prints its full text between <code>--- &lt;file&gt;.md ---</code> markers so you can see the description and plugin list before deciding. Only a reply starting with <code>y</code> proceeds; anything else returns you to the Main Menu.</p><p>Resuming installs the ids from the session&#x27;s <code>plugins:</code> line that are still in the catalog. It does not install anything for ids that were removed from the catalog, and it does not create missing catalog entries. Because the installer&#x27;s reuse rule applies, entries that are still installed are reused rather than downloaded again. A new session file is saved with the description <code>resumed session</code>.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>In the simulator run a small install first, then after S07 say <code>AUV</code> and choose <code>2</code>. Read the screen: it echoes the newest session file and asks <code>Continue with these plugins? (y/n)</code>.</li><li>Reply <code>y</code>. The Vault re-installs the ids from the file that still exist in the catalog, reports with S07, and saves a new session file for the resume.</li><li>Try replying <code>n</code> (or anything not starting with y) on a fresh run: the Vault simply returns to S01 without installing.</li><li>On a fresh vault with no session files, choosing <code>2</code> prints <code>No sessions yet.</code> followed by S01.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault.py</code>, <code>resume_session()</code> lists <code>sessions/*.md</code>, picks the newest by filename, prints its text and asks for confirmation. On yes it parses ids from the <code>plugins:</code> line, maps them through <code>find()</code> to keep only catalog entries, and calls the install report with the description <code>resumed session</code>. The chat protocol mirrors this with S09: the header is <code>--- &lt;file&gt;.md ---</code>, a blank line, the session text, a blank line, then <code>Continue with these plugins? (y/n)</code>. State is <code>RESUME_PROMPT</code> until the reply.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Describe the exact S09 screen layout, what reply counts as yes, and what happens to ids that are no longer in the catalog.</div>
+    <button class="done-btn" type="button" data-done="48" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-49" data-lesson="49">
+  <header class="lesson-head">
+    <div class="lesson-num">49</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 49 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">When things fail: partial installs</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 49 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain failure isolation, the failed mark, and how to recover without losing the whole batch.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Batches are resilient by design. <code>install_one</code> catches download failures and continues; a failed git clone leaves an empty folder and a registry file whose computed health is <code>waiting</code>. Entries that were going to be installed keep going.</p><p>Recovery is per entry, not all-or-nothing, but it is not automatic: an empty folder plus a registry file is still treated as installed, so the next plain install skips it. Use <code>--force</code> to retry in place, or remove the entry together with its installed files and add it again. If the registry is fine but connectivity changed, a health re-check (<code>connect</code>) updates the stored health without reinstalling anything.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Imagine selecting three entries where one git repo URL no longer exists. In <code>vault.py</code>, <code>git_download</code> returns <code>(False, &#x27;download failed (offline or private repo)&#x27;)</code> and <code>install_one</code> creates an empty <code>plugins/downloaded/&lt;id&gt;/</code> folder for that id, but the other two still install.</li><li>Distinguish the two views of that failure. In the registry, <code>health(meta)</code> for the empty non-MCP folder is <code>waiting</code>, and <code>connect</code> prints <code>⏸</code> for it. In chat, S07 has exactly three line shapes — <code> ✅ … installed</code>, <code> ⏸ … needs a key -&gt; env var …</code>, <code> ❌ … failed</code> — so an entry that failed outright while the others installed renders as <code> ❌ … failed</code>. <code>vault.py</code>&#x27;s <code>install_and_report</code> itself never prints ❌; it prints a summary counting only <code>ok</code> and <code>external</code> as ok, so here <code>Health check: 2 ok, 1 pending</code>.</li><li>Recover just the failed entry: check the source in the catalog, fix it if needed, then reinstall with <code>python vault.py install &lt;id&gt; --force</code>. Plain <code>install</code> would skip it, because the registry file plus the empty folder already count as installed under the reuse check.</li><li>If a failure was caused by a bad environment (no git, offline), fix the environment first, then rerun install with <code>--force</code> and run <code>python vault.py connect all</code> to refresh the stored health.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>git_download</code> catches clone failures and returns <code>(False, detail)</code>; <code>install_one</code> then ensures the folder exists and still writes the registry with health computed by <code>health(meta)</code> — for a non-MCP empty folder that is <code>waiting</code>. In the CLI, <code>install_one</code> prints a padded line with a mark and health, and <code>cmd_connect</code> maps <code>ok</code> → ✅, <code>waiting</code> → ⏸, <code>external</code> → ℹ️. The S07 chat template instead reserves <code> ❌ … failed</code> for a selected entry that is neither keyed nor healthy. The simulator never simulates network failures. Because health is stored per registry file, partial success is visible in <code>python vault.py list --installed</code> and in Settings → 9. <code>--force</code> skips the reuse check, which is the supported way to retry a broken download in place.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>A batch of three has one failed entry. Describe the difference between its registry health and its chat S07 line, what is on disk for the failed id, and the CLI command you would use to retry it.</div>
+    <button class="done-btn" type="button" data-done="49" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-50" data-lesson="50">
+  <header class="lesson-head">
+    <div class="lesson-num">50</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 50 · Module 05 · Installing &amp; Health Checks</div>
+      <h2 class="lesson-title">Module 5 recap: trace one install end to end</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 50 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Follow a single suggestion install from S05 through every file it writes and every report line.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>A single press of <code>1</code> triggers a chain you can now narrate completely: source classification, folder creation or shallow clone, registry JSON, key hint detection, health evaluation, session Markdown, and the S07 report with its three marks. Nothing else is hidden. The chat assistant performs the silent work and prints only the fixed report; the simulator mimics the same shapes in the browser.</p><p>That knowledge turns debugging from guesswork into inspection. If a line says <code>⏸ waiting</code>, you look at the health rules. If it says <code>needs a key</code>, you look at the hint list and set the named variable. If it says <code>failed</code>, you look at the source and the network. And if you want to remember the setup, you look in <code>sessions/</code>, where the timestamp and slug tell you exactly how to find it.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Choose a description in the simulator and reach S05. Pick the suggested selection and reply <code>1</code>. Copy the report.</li><li>For each installed entry, name the source kind and the files written: cloned folder or marker file, plus <code>plugins/database/&lt;id&gt;.json</code>.</li><li>Classify each entry&#x27;s health and key status from the report and explain the <code>Health check</code> numbers.</li><li>Read the session path, compute the slug, and describe what happens if you say <code>AUV</code> and press <code>2</code> next.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The install pipeline is intentionally boring: plain folders, plain JSON, plain Markdown, plain rules. There is no database server, no daemon and no hidden state. Each file has one owner in <code>vault.py</code>, each chat line maps to a rule, and you can inspect everything with a text editor. Keep the docs page <code>docs/sessions.html</code> handy as a field reference.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Draw or write the install chain from source kind to S07 line in six steps. If you can also name the file or folder created at each step, you have mastered Module 5.</div>
+    <button class="done-btn" type="button" data-done="50" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article>
+
+        <nav class="module-pager" aria-label="Module pages"><a class="pager-link prev" href="module-04-ai-suggestions.html"><span class="dir">← Module 04</span><span class="pt">AI Suggestions</span></a><a class="pager-link next" href="module-06-catalog-packs.html"><span class="dir">Module 06 →</span><span class="pt">Customizing the Catalog &amp; Packs</span></a></nav>
+        <div class="lesson-to-top"><a class="link-btn" href="#top">↑ Back to module top</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

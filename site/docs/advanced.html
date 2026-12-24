@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced guide · Unix Vault</title>
+<meta name="description" content="For when the menus are not enough: design a full expansion pack, ship a custom MCP, change the protocol safely, add an API route, or fork the repo and keep CI green.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Advanced guide · Unix Vault">
+<meta property="og:description" content="For when the menus are not enough: design a full expansion pack, ship a custom MCP, change the protocol safely, add an API route, or fork the repo and keep CI green.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">Advanced guide</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link active" href="advanced.html" aria-current="page"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link active" href="advanced.html" aria-current="page"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Share &amp; run · 04</span>
+            <h1>Advanced: extending Unix Vault</h1>
+            <p class="lede">For when the menus are not enough: design a full expansion pack, ship a custom MCP, change the protocol safely, add an API route, or fork the repo and keep CI green.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>11 min</b> read</span>
+              <span class="meta-chip">6 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="recipe-1-design-a-full-expansion-pack">Recipe 1 — Design a full expansion pack<a class="anchor" href="#recipe-1-design-a-full-expansion-pack" aria-label="Link to this section">#</a></h2><p>Great packs share three traits: a narrow job, a few rules written as clear instructions, and ids that already exist.</p><ol><li>List the catalog ids you want. Check each one exists: <code>python vault.py list</code> or look in <code>plugins.txt</code>.</li><li>Write 1–3 rules. Start with an action (“when X is picked, also offer Y”), a preference (“prefer skills over agents for UI work”), or a guardrail (“never install two engine MCPs without asking”).</li><li>Pick a capacity: 100 for a full-size pack, 20–50 for a small add-on, 0 if you only want rules and grouping.</li><li>Create it in chat (Settings → 1) or drop a file in <code>expansions/expansion database/</code>:</li></ol><pre><code><span class="c"># expansion: Frontend QA</span>
+<span class="c"># capacity: 40</span>
+<span class="c"># rule: verify every UI change at 1440, 768 and 390 widths before saying it is done</span>
+<span class="c"># rule: when taste-skill is picked, also offer Playwright MCP</span>
+taste-skill
+web-design-guidelines
+playwright-mcp
+chrome-devtools</code></pre><p>Validate and re-check capacity:</p><pre><code>python vault.py validate
+python -c &quot;import vault; print(&#x27;capacity:&#x27;, vault.listing_limit())&quot;</code></pre><div class="callout callout--tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><div><b>Rule wording matters.</b> The suggestion algorithm pulls in entries named in a rule when that pack is touched. Use the entry's exact display name or id so the binding works predictably.</div></div><h2 id="recipe-2-ship-a-custom-mcp-entry">Recipe 2 — Ship a custom MCP entry<a class="anchor" href="#recipe-2-ship-a-custom-mcp-entry" aria-label="Link to this section">#</a></h2><p>MCP sources come in two flavours the health checker understands: a URL endpoint or a command.</p><pre><code><span class="c"># URL MCP (health = HTTP GET within 5s)</span>
+my-docs-mcp | mcp | My Docs MCP | https://mcp.example.com/mcp | search our internal documentation
+<span class="c">
+# Command MCP (health = first word found on PATH)</span>
+my-db-mcp | mcp | My DB MCP | npx @example/db-mcp@latest | read-only SQL over the staging database</code></pre><p>Add with <code>python vault.py add</code>, validate, then install it from the picker or <code>python vault.py install my-docs-mcp</code>. If the id contains a key hint (for example <code>notion</code>), name the environment variable in the format shown on the <a href="api-keys.html">API keys page</a>.</p><h2 id="recipe-3-scaffold-from-templates">Recipe 3 — Scaffold from templates<a class="anchor" href="#recipe-3-scaffold-from-templates" aria-label="Link to this section">#</a></h2><pre><code>python vault.py new my-skill --type skill --name &quot;My Skill&quot; \
+  --source github.com/me/my-skill --description &quot;small focused workflow&quot;
+tree plugins/downloaded/my-skill     # SKILL.md
+python vault.py list --type skill | Select-String my-skill</code></pre><p><code>new</code> writes the scaffold into <code>plugins/downloaded/&lt;id&gt;/</code> (<code>SKILL.md</code> for skills, <code>mcp.json</code> for MCPs, <code>plugin.json</code> for plugins and agents), appends the catalog entry and prints <code>Scaffolded &lt;id&gt; (&lt;type&gt;) in plugins/downloaded/&lt;id&gt;</code>. Duplicate ids are refused with <code>That id already exists.</code>; an unknown <code>--type</code> is rejected by argparse as an invalid choice before <code>cmd_new</code> runs (its own <code>Type must be one of (…).</code> check is a second guard).</p><h2 id="recipe-4-change-the-chat-protocol-safely">Recipe 4 — Change the chat protocol safely<a class="anchor" href="#recipe-4-change-the-chat-protocol-safely" aria-label="Link to this section">#</a></h2><p>The protocol is a literal spec, so changes must be made in four places at once:</p><ol><li><code>agent.md</code> — the screen template, fill rule, error line and reply table.</li><li><code>rules.md</code> — only if a new binding rule is introduced.</li><li><code>skill.md</code> — only if trigger or first-step behavior changes.</li><li>Host seed copies — <code>app/vault_seed/*.md</code>, then run <code>sync-integration.ps1 -AppDir …</code>.</li></ol><p>Then confirm whitespace-sensitive lines with a diff and test every touched screen in a fresh AI session. The section 1a “whitespace hotspots” table in <code>agent.md</code> is the canonical list of literal multiple-space spots.</p><pre><code><span class="c"># Quick byte comparison of seed and vault copies (PowerShell)</span>
+foreach ($f in &#x27;agent.md&#x27;,&#x27;rules.md&#x27;,&#x27;skill.md&#x27;) {
+  &quot;$f : $((Get-FileHash $f).Hash -eq (Get-FileHash &quot;C:\path\to\app\vault_seed\$f&quot;).Hash)&quot;
+}</code></pre><h2 id="recipe-5-add-an-api-route">Recipe 5 — Add an API route<a class="anchor" href="#recipe-5-add-an-api-route" aria-label="Link to this section">#</a></h2><p>Add the engine function to <code>modules/unix_vault.py</code>, expose it in <code>routes/vault_api.py</code> behind the same admin check as the other routes, call it from <code>static/js/vault.js</code>, then add a check to the API tests and run the full suite.</p><pre><code>python -m py_compile vault.py integration/app/modules/unix_vault.py integration/app/routes/vault_api.py
+node --check integration/app/static/js/vault.js
+python integration/app/tests/vault_engine.py</code></pre><h2 id="recipe-6-fork-and-contribute">Recipe 6 — Fork and contribute<a class="anchor" href="#recipe-6-fork-and-contribute" aria-label="Link to this section">#</a></h2><pre><code>git clone https://github.com/larppear67-alt/Unix-Vault.git
+cd Unix-Vault
+git checkout -b feat/my-improvement
+<span class="c"># make changes, run validate + engine tests + compile checks</span>
+git add -A &amp;&amp; git commit -m &quot;feat: my improvement&quot;
+git push origin feat/my-improvement</code></pre><ul><li>Keep ids kebab-case and unique; keep <code>plugins.txt</code> fields at five.</li><li>Never commit real keys, downloaded third-party code or local backups.</li><li>Update <code>agent.md</code> when an engine behavior change affects what the chat screens say.</li><li>Run <code>python vault.py validate</code> and <code>python integration/app/tests/vault_engine.py</code> before opening a PR.</li></ul><div class="callout callout--info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><b>This website is part of the repo.</b> The static site lives in <code>site/</code> and is generated from <code>site_src/</code>. Rebuild it with <code>python site_src/build.py</code>; the catalog explorer data is generated from <code>plugins.txt</code> so it never drifts.</div></div></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="web-app.html"><span class="dir">← Previous</span><span class="pt">Web app &amp; API</span></a><a class="pager-link next" href="screens.html"><span class="dir">Next →</span><span class="pt">Screen reference</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#recipe-1-design-a-full-expansion-pack">Recipe 1 — Design a full expansion pack</a><a href="#recipe-2-ship-a-custom-mcp-entry">Recipe 2 — Ship a custom MCP entry</a><a href="#recipe-3-scaffold-from-templates">Recipe 3 — Scaffold from templates</a><a href="#recipe-4-change-the-chat-protocol-safely">Recipe 4 — Change the chat protocol safely</a><a href="#recipe-5-add-an-api-route">Recipe 5 — Add an API route</a><a href="#recipe-6-fork-and-contribute">Recipe 6 — Fork and contribute</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

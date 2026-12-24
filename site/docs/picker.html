@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picker &amp; Selected loop · Unix Vault</title>
+<meta name="description" content="S02 is the heart of the Vault. Learn its numbering, the ✅ toggle, search behaviour, the Selected block and the three refinement paths that keep it looping until you are happy.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Picker &amp; Selected loop · Unix Vault">
+<meta property="og:description" content="S02 is the heart of the Vault. Learn its numbering, the ✅ toggle, search behaviour, the Selected block and the three refinement paths that keep it looping until you are happy.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">Picker &amp; Selected loop</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link active" href="picker.html" aria-current="page"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link active" href="picker.html" aria-current="page"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Core concepts · 02</span>
+            <h1>The picker and the Selected loop</h1>
+            <p class="lede">S02 is the heart of the Vault. Learn its numbering, the ✅ toggle, search behaviour, the Selected block and the three refinement paths that keep it looping until you are happy.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>8 min</b> read</span>
+              <span class="meta-chip">11 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="the-picker-screen-s02">The picker screen (S02)<a class="anchor" href="#the-picker-screen-s02" aria-label="Link to this section">#</a></h2><pre><code>What plugins / MCPs would you like to work with?
+
+ 1.) ✨ AI will suggest        (describe your project, I&#x27;ll pick for you)
+ 2.) TasteSkill · skill · art direction + real imagery + browser check at 1440/768/390
+ 3.) Impeccable · skill · 24 design commands + 62-rule AI-slop detector
+ 4.) Awesome DESIGN.md · skill · brand design systems distilled into DESIGN.md
+
+ s.) Search   d.) Done   b.) Back</code></pre><ul><li><strong>Numbering starts at 1 for the AI option</strong>; catalog entries are numbered continuously from <code>2.)</code> in catalog order.</li><li>Each unpicked line is <code>&nbsp;n.) Name · type · what it does</code> with one leading space. A picked line is <code>✅ n.) …</code> — no space before the checkmark.</li><li>The footer groups are separated by three spaces: <code>&nbsp;s.) Search&nbsp;&nbsp;&nbsp;d.) Done&nbsp;&nbsp;&nbsp;b.) Back</code>.</li><li>The view is capped at the listing capacity (currently 300), never showing more lines than entries exist (91).</li></ul><h2 id="every-reply-in-the-picker">Every reply in the picker<a class="anchor" href="#every-reply-in-the-picker" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Reply</th><th>Result</th><th>State after</th></tr></thead><tbody><tr><td><code>1</code></td><td>Go to the suggestion prompt (S04). Current picks are remembered.</td><td><code>SUGGEST_PROMPT</code></td></tr><tr><td><code>2</code> … <code>top</code></td><td>Toggle that entry on or off; S02 is rebuilt with or without <code>✅</code>.</td><td><code>PICKER</code></td></tr><tr><td>any other number</td><td>S02 plus a blank line and <code>No such number.</code></td><td><code>PICKER</code></td></tr><tr><td><code>s</code></td><td>Prompt <code>Search:</code> (S03).</td><td><code>PICKER_SEARCH</code></td></tr><tr><td><code>d</code></td><td>With picks: go to Selected (S06). With none: S02 plus <code>Nothing selected yet.</code></td><td><code>SELECTED</code> / <code>PICKER</code></td></tr><tr><td><code>b</code></td><td>Clear any search filter and return to the Main Menu (S01).</td><td><code>MAIN</code></td></tr><tr><td>anything else</td><td>S02 plus <code>I didn't get that. Reply with a number, or s / d / b.</code></td><td><code>PICKER</code></td></tr></tbody></table></div><h2 id="search-inside-the-picker">Search inside the picker<a class="anchor" href="#search-inside-the-picker" aria-label="Link to this section">#</a></h2><p>Reply <code>s</code> and then type a query. Filtering is case-insensitive and matches if the entry's <strong>name</strong>, <strong>description</strong> or <strong>id</strong> contains the query. The resulting picker view lists only matches, numbered from <code>2.)</code> again, and the picks you already made stay marked <code>✅</code> even when they are filtered out. If nothing matches, the picker has no entry lines followed by <code>No matches.</code></p><div class="callout callout--tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><div><b>Search is a view, not a reset.</b> Try <code>s</code> → <code>browser</code>; the matches are TasteSkill (its description mentions browser), Playwright MCP and Claude in Chrome, in catalog order. Toggle one, search <code>s</code> → <code>design</code>, toggle another — both stay picked (✅) even when filtered out, and the combined picks show under <code>Selected:</code> when you press <code>d</code>.</div></div><h2 id="the-selected-screen-s06">The Selected screen (S06)<a class="anchor" href="#the-selected-screen-s06" aria-label="Link to this section">#</a></h2><pre><code>Selected:
+ 1.) TasteSkill · skill
+ 2.) Playwright MCP · mcp
+
+ 1.) Let&#x27;s start working!
+ 2.) Add more
+ 3.) Remove some
+ 4.) Custom message</code></pre><h2 id="the-loop-step-by-step">The loop, step by step<a class="anchor" href="#the-loop-step-by-step" aria-label="Link to this section">#</a></h2><h3 id="h-1-start-working">1 — Start working</h3><p>The only option that leaves the loop. It runs the install (see <a href="sessions.html">Install &amp; sessions</a>) and prints S07. State becomes <code>DONE</code>.</p><h3 id="h-2-add-more">2 — Add more</h3><p>Returns to the full picker (S02) with every current pick already marked <code>✅</code>. Toggle more entries and press <code>d</code> to come back to Selected with the combined list. Manual picks are listed in catalog order; suggestion-based picks keep suggestion order with rule extras at the end.</p><h3 id="h-3-remove-some">3 — Remove some</h3><p>The prompt reads <code>Remove which numbers (comma separated):</code>. The numbers are positions in the <em>Selected</em> list (not picker numbers). Answer <code>2</code> or <code>1, 3</code>. If the reply contains no digits the prompt is repeated. If nothing remains after removal, the Vault returns to the picker (S02) with nothing picked.</p><h3 id="h-4-custom-message">4 — Custom message</h3><p>The prompt reads <code>Custom message:</code>. A non-empty reply is appended to the previous project description with a comma and space (or becomes it when the description was empty), then the suggestion algorithm runs again. The Vault prints <code>Re-suggested from your message.</code>, a blank line and the fresh S05 screen. An empty reply re-sends the prompt.</p><pre><code>Re-suggested from your message.
+
+Based on your project, I suggest:
+ ...
+Selected:
+ ...
+ 1.) Let&#x27;s start working!
+ 2.) Add more
+ 3.) Remove some
+ 4.) Custom message</code></pre><p>An empty reply repeats the <code>Custom message:</code> prompt. Any other Selected reply prints S06 plus <code>Pick 1-4.</code></p><h2 id="manual-picker-example">Manual picker example<a class="anchor" href="#manual-picker-example" aria-label="Link to this section">#</a></h2><pre><code>You:  1                 → S02 picker
+You:  8                 → toggles the entry currently numbered 8.) and reprints S02
+You:  s                 → S03 &quot;Search:&quot;
+You:  browser           → S02 rebuilt with only matches (numbered from 2.)
+You:  2                 → toggles the first match on
+You:  d                 → S06 Selected with your picks
+You:  2                 → S02 full view with picks marked ✅
+You:  b                 → S01 Main Menu</code></pre><div class="callout callout--warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Careful with numbers after a search.</b> Picker numbers are <em>positions in the current view</em>, not catalog indices. After a search, <code>3.)</code> means the second match in that filtered list, so always read the line you are choosing.</div></div><h2 id="selected-with-suggestions-s05">Selected with suggestions (S05)<a class="anchor" href="#selected-with-suggestions-s05" aria-label="Link to this section">#</a></h2><p>When picks come from AI suggestions, the same four Selected options appear underneath a suggestion list. Choosing <code>2</code> from there still opens the picker with those suggestions marked <code>✅</code>; choosing <code>3</code> removes positions; choosing <code>4</code> re-suggests from the appended message.</p></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="how-it-works.html"><span class="dir">← Previous</span><span class="pt">How it works</span></a><a class="pager-link next" href="suggestions.html"><span class="dir">Next →</span><span class="pt">AI suggestions</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#the-picker-screen-s02">The picker screen (S02)</a><a href="#every-reply-in-the-picker">Every reply in the picker</a><a href="#search-inside-the-picker">Search inside the picker</a><a href="#the-selected-screen-s06">The Selected screen (S06)</a><a href="#the-loop-step-by-step">The loop, step by step</a><a href="#manual-picker-example">Manual picker example</a><a href="#selected-with-suggestions-s05">Selected with suggestions (S05)</a><a href="#h-1-start-working" class="toc-sub">1 — Start working</a><a href="#h-2-add-more" class="toc-sub">2 — Add more</a><a href="#h-3-remove-some" class="toc-sub">3 — Remove some</a><a href="#h-4-custom-message" class="toc-sub">4 — Custom message</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

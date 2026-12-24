@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · Unix Vault</title>
+<meta name="description" content="Unix Vault is a local catalog and installer for AI tooling — MCP servers, skills, plugins and agents. It presents itself as a strict, scripted chat menu, a terminal CLI and a web page. These docs take you from first activation to advanced maintenance.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Documentation · Unix Vault">
+<meta property="og:description" content="Unix Vault is a local catalog and installer for AI tooling — MCP servers, skills, plugins and agents. It presents itself as a strict, scripted chat menu, a terminal CLI and a web page. These docs take you from first activation to advanced maintenance.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><span class="here">Docs</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link active" href="index.html" aria-current="page"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link active" href="index.html" aria-current="page"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Documentation</span>
+            <h1>Unix Vault, explained from zero</h1>
+            <p class="lede">Unix Vault is a local catalog and installer for AI tooling — MCP servers, skills, plugins and agents. It presents itself as a strict, scripted chat menu, a terminal CLI and a web page. These docs take you from first activation to advanced maintenance.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>6 min</b> read</span>
+              <span class="meta-chip">5 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="what-unix-vault-is">What Unix Vault is<a class="anchor" href="#what-unix-vault-is" aria-label="Link to this section">#</a></h2><p>Unix Vault is a folder that holds a curated catalog of AI tools, an installer, and a set of rules that tell an AI assistant how to be the Vault's interface. You talk to it in chat: say <code>AUV</code> (short for <code>Activate Unix Vault</code>), and the assistant prints the Main Menu itself, then waits for your number.</p><p>Nothing is installed until you confirm a selection. When you do, the Vault downloads or records each entry, writes a registry file, checks MCP health, saves a session plan and asks what you are building first.</p><div class="table-scroll"><table><thead><tr><th>Face</th><th>Where it lives</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Chat interface</strong></td><td><code>agent.md</code>, <code>rules.md</code>, <code>skill.md</code></td><td>Activating the Vault inside an AI session with <code>AUV</code> — no terminal</td></tr><tr><td><strong>Terminal CLI</strong></td><td><code>vault.py</code> (stdlib only)</td><td>Direct commands: validate, sync, install, connect, backup</td></tr><tr><td><strong>Web app page</strong></td><td><code>integration/</code>, served at <code>/vault</code></td><td>Clicking through the same menu in a browser</td></tr></tbody></table></div><h2 id="what-is-in-the-catalog">What is in the catalog<a class="anchor" href="#what-is-in-the-catalog" aria-label="Link to this section">#</a></h2><p>The master catalog has <strong>91 entries</strong>, kept in <code>plugins.txt</code>. Every entry has an id, a type, a name, a source and a one-line description.</p><div class="table-scroll"><table><thead><tr><th>Type</th><th>Count</th><th>Examples</th></tr></thead><tbody><tr><td><code>plugin</code></td><td>29</td><td>Repomix, claude-mem, Spec Kit, OpenViking</td></tr><tr><td><code>mcp</code></td><td>28</td><td>Playwright MCP, GitHub MCP, Context7, Figma Context</td></tr><tr><td><code>skill</code></td><td>18</td><td>TasteSkill, Impeccable, Superpowers, Planning with files</td></tr><tr><td><code>agent</code></td><td>16</td><td>OpenCode, Codex, Claude Code, OpenClaw</td></tr></tbody></table></div><div class="callout callout--info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><b>One catalog, four tool types.</b> A <strong>skill</strong> teaches a workflow, an <strong>MCP</strong> connects a tool over the Model Context Protocol, a <strong>plugin</strong> plugs features into an agent, and an <strong>agent</strong> is a full coding assistant harness.</div></div><h2 id="start-with-one-of-these">Start with one of these<a class="anchor" href="#start-with-one-of-these" aria-label="Link to this section">#</a></h2><div class="cards-grid"><a class="nav-card" href="quickstart.html"><span class="nc-kicker">5 minutes</span><span class="nc-title">Quickstart</span><span class="nc-desc">Activate the Vault, get suggestions and complete your first install.</span><span class="nc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a><a class="nav-card" href="chat-protocol.html"><span class="nc-kicker">The contract</span><span class="nc-title">Chat protocol</span><span class="nc-desc">Triggers, exact templates, state machine and whitespace rules.</span><span class="nc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a><a class="nav-card" href="how-it-works.html"><span class="nc-kicker">Under the hood</span><span class="nc-title">How it works</span><span class="nc-desc">Catalog, picker, installer, registry, sessions and expansions.</span><span class="nc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a><a class="nav-card" href="../learn/index.html"><span class="nc-kicker">Slow path</span><span class="nc-title">The 100-lesson course</span><span class="nc-desc">A structured lesson plan with tutorials, explanations and checkpoints.</span><span class="nc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a></div><h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a></h2><ul><li><strong>Chat</strong>: an AI assistant that has read <code>agent.md</code>, <code>rules.md</code> and <code>skill.md</code>. No Python knowledge needed.</li><li><strong>Python routes</strong>: Python 3.10+ (CI runs 3.12); <code>vault.py</code> uses only the standard library. Git is needed to clone GitHub-sourced entries.</li><li><strong>Time</strong>: a first chat install takes a couple of minutes; the full course takes a weekend.</li></ul><h2 id="the-project">The project<a class="anchor" href="#the-project" aria-label="Link to this section">#</a></h2><p>Unix Vault is open source under the MIT license. The canonical repository is <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">github.com/larppear67-alt/Unix-Vault</a>. Issues, ideas and pull requests are welcome.</p></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link next" href="installation.html"><span class="dir">Next →</span><span class="pt">Installation</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#what-unix-vault-is">What Unix Vault is</a><a href="#what-is-in-the-catalog">What is in the catalog</a><a href="#start-with-one-of-these">Start with one of these</a><a href="#what-you-need">What you need</a><a href="#the-project">The project</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

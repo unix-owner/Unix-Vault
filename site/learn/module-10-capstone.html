@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10 — Capstone &amp; Maintenance · Unix Vault</title>
+<meta name="description" content="Plan, install, document, customise, back up and audit a full project — then keep contributing to Unix Vault. Lessons 91–100 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Module 10 — Capstone &amp; Maintenance · Unix Vault">
+<meta property="og:description" content="Plan, install, document, customise, back up and audit a full project — then keep contributing to Unix Vault. Lessons 91–100 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a class="active" aria-current="page" href="../learn/index.html">Learn</a><a href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Learn</a><span class="sep">/</span><span class="here">Module 10</span></nav>
+    <details class="mobile-nav"><summary>Course modules</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html" aria-current="page"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></div></details>
+    <div class="learn-layout">
+      <aside class="learn-sidebar" aria-label="Course modules"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html" aria-current="page"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></aside>
+      <div class="course-main">
+        <header class="module-banner">
+          <div class="mb-kicker"><span>Module 10 of 10</span><span>·</span><span>Lessons 91–100</span><span>·</span><span>10 lessons</span></div>
+          <h1>Capstone &amp; Maintenance</h1>
+          <p>Plan, install, document, customise, back up and audit a full project — then keep contributing to Unix Vault.</p>
+          <div class="mb-meta"><span class="meta-chip"><b>Outcome</b> Complete an end-to-end Vault project from memory and keep the repo healthy afterwards.</span><span class="meta-chip">~60 min</span><span class="meta-chip">Explanation · Tutorial · How · Checkpoint</span></div>
+          <div class="module-progress">
+            <div class="progress-track"><i data-module-bar="10" style="width:0%"></i></div>
+            <span data-module-progress="10">0 / 10 complete</span>
+          </div>
+        </header>
+
+        <nav class="lesson-jump" aria-label="Lessons in this module"><a href="#lesson-91" title="Capstone brief: choose a real project">91</a><a href="#lesson-92" title="Capstone step 1: craft the description and tune S05">92</a><a href="#lesson-93" title="Capstone step 2: plan install, keys and sessions">93</a><a href="#lesson-94" title="Capstone step 3: fill gaps with a custom entry or pack">94</a><a href="#lesson-95" title="Capstone step 4: install, verify health and resume">95</a><a href="#lesson-96" title="Capstone step 5: share, back up and prove restore">96</a><a href="#lesson-97" title="Capstone step 6: maintain the catalog and packs">97</a><a href="#lesson-98" title="Contributing: code paths, tests and snapshot rules">98</a><a href="#lesson-99" title="Contributing: documentation, screens and CI">99</a><a href="#lesson-100" title="Final exam: run the whole Vault from memory">100</a></nav>
+
+        <article class="lesson-article" id="lesson-91" data-lesson="91">
+  <header class="lesson-head">
+    <div class="lesson-num">91</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 91 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Capstone brief: choose a real project</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 91 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Write a one-page brief with deliverable, constraints, success test and Vault needs.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The capstone is not “install as many tools as possible”. It is a small delivery that exercises the protocol end to end: a real description, a deliberate Selected cart, an install report you understand, a session plan and evidence that the result works. Scoping tightly is what makes the deterministic suggestions useful, because your description will contain concrete vocabulary instead of dozens of competing themes.</p><p>Write down what you will deliberately leave out. A design site does not need mesh generators; a CLI repository tool may want no visual skills at all. Also decide your tolerance for pending health: if you cannot configure an API-keyed MCP today, either budget time to set its environment variable or choose an unkeyed alternative before installing. This keeps the capstone about finishing rather than collecting unfinished installs.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Pick a project you can finish in a day with an AI assistant and at least two kinds of tool: for example a researched launch page, a small roguelike prototype with 3D assets, or a repo-reading assistant for a codebase you own.</li><li>Write the brief in four lines: Deliverable, Constraints (runtime, time, platform), Done when (an observable test), and Vault needs (catalog, design, 3D, memory, research, repo).</li><li>Name the risks you can already foresee: keyed MCPs, missing runtimes such as Node or Blender, items you are tempted to install but do not need, and what you must not lose during experiments.</li><li>Keep the brief near your notes. Every later step refers to its Done-when line, so vague project ideas that would install half the catalog are caught early.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The Vault helps once the brief is concrete. Suggestions score words in the brief against entry names, descriptions, types and sources; settings and backups let you experiment safely. The capstone has no hidden tooling: chat (real assistant reading <code>agent.md</code>/<code>rules.md</code>), the terminal CLI, or the host web page can each handle its layer. Keep a folder for your brief and project files outside the Vault&#x27;s own generated folders so a reset cannot touch them.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Paste your four-line brief, name the Done-when test, and list three risks: one about suggestions, one about machine health and one about data safety.</div>
+    <button class="done-btn" type="button" data-done="91" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-92" data-lesson="92">
+  <header class="lesson-head">
+    <div class="lesson-num">92</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 92 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Capstone step 1: craft the description and tune S05</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 92 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Turn the brief into a description that retrieves a focused six-ish stack, then refine it live.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Strictness rewards deliberate wording. A description such as “build a game” yields stop words plus too little signal; “a 2D platformer in Godot with pixel art sprites and a browser-playable build” supplies concrete nouns (<code>platformer</code>, <code>godot</code>, <code>pixel</code>, <code>art</code>, <code>sprites</code>, <code>browser</code>) that match specific entries. The six-pick limit and display-name tie-break are deterministic, so you can compare two candidate descriptions and predict which ranks higher without guessing.</p><p>Remember that expansion rules run after scoring and can enlarge the cart beyond six. Seeing a seventh or eighth pick is not a bug; it means a pack was in effect and a rule pulled an entry. Decide consciously whether that entry belongs. Your capstone notes should include the final description and a one-line reason for each kept pick, because that becomes the session&#x27;s context when you hand work to an AI client.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Write the project description from the brief&#x27;s nouns: what you are building, for whom, platform, required checks, any engine or asset format. Avoid filler; the 59 stop words add nothing.</li><li>Open the simulator (or real chat) and submit it at S04. Copy the suggestion lines with reasons, note which picks are scored, which are rule extras labelled <code>popular default</code>, and whether fallback defaults appeared.</li><li>Use <code>3.) Remove some</code> for an entry you will not use and <code>4.) Custom message</code> to append one narrow sentence such as <code>needs a real browser check at mobile width</code>. Re-read both suggestions and Selected after each round.</li><li>Record the final project description and final cart of ideally 2–6 entries in your capstone notes. If a needed tool never appears, check whether its own catalog entry contains the words you used before blaming the ranker.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The simulator&#x27;s <code>suggestFor()</code> mirrors <code>vault.py suggest()</code>: tokens are unique lowercase alphanumeric runs longer than two characters minus the 59 stop words; each token is scored as a whole word in lowercased <code>name + description + type + source</code>; sorting is score descending then name; six are kept unless none scores, in which case six fallback ids are used; rules append entries by substring match. <code>buildS05</code> labels each final pick with up to three matched tokens from <code>name + description</code> only or <code>popular default</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Show two drafts of your description, the final suggestion reasons, the final Selected ids, and explain one change made with Custom message or removal.</div>
+    <button class="done-btn" type="button" data-done="92" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-93" data-lesson="93">
+  <header class="lesson-head">
+    <div class="lesson-num">93</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 93 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Capstone step 2: plan install, keys and sessions</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 93 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Write an install plan that separates what to install, what needs keys or runtimes, and how to resume.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Planning the install report takes five minutes and saves an hour of confusion. S07 lines reflect registry health at install time, not the quality of your project. A git skill is usually quickly <code>ok</code> once cloned; a URL MCP with a host you cannot reach stays <code>waiting</code>; an <code>npx</code> MCP on a machine without Node stays <code>waiting</code>; a keyed entry prints the exact environment-variable name in its <code>needs a key</code> line regardless of whether you have set it.</p><p>The session file is your durable project handoff. It stores your description as the <code>project:</code> line, the ids as <code>plugins:</code>, and checkboxes under Plan and Progress. Resuming prints the file text, asks <code>Continue with these plugins? (y/n)</code>, and on yes reinstalls ids that still exist in the catalog and writes a new session named with <code>resumed session</code>. It does not restore deleted catalog entries, so if you remove one intentionally edit the session&#x27;s plugin line or accept that it is skipped.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>For each final pick, check its catalog source and type: git-backed skills clone, command MCPs need their first command word on PATH, URL MCPs need reachability, and entries whose id contains a key hint need <code>UNIX_VAULT_&lt;ID&gt;_KEY</code>.</li><li>Mark each entry with an expected S07 outcome: <code>✅ installed</code>, <code>⏸ needs a key</code> (install with note), or <code>❌ failed</code> (plan the retry command). Decide which environment variables you will set, writing only variable names in notes — never values.</li><li>Choose your install route: real chat S05 → <code>1.) Let&#x27;s start working!</code> writes files and a session; the simulator previews the S07 shape without writing; the host web page calls <code>/api/vault/install</code>. If using the CLI, <code>python vault.py install &lt;id&gt;</code> one by one gives per-entry detail.</li><li>Note how you will resume: after install, say <code>AUV</code> then <code>2</code> to see the newest <code>sessions/*.md</code>, or run the resume option in the CLI. Treat the <code>project:</code> line and Plan checkboxes as the first handoff to your assistant.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>S07 structure: header <code>📦 Installing from Unix Vault...</code>, blank, one report line per Selected entry (<code> ✅ &lt;Name&gt; · &lt;type&gt; · installed</code>, <code> ⏸ &lt;Name&gt; · &lt;type&gt; · needs a key -&gt; env var &lt;ENV&gt;</code>, <code> ❌ &lt;Name&gt; · &lt;type&gt; · failed</code>), blank, <code>Health check: &lt;ok&gt; ok, &lt;pending&gt; pending</code>, <code>Session saved: sessions/&lt;stamp&gt;-&lt;slug&gt;.md</code>, then <code>What are we building first?</code>. <code>vault.py install_one()</code> prints detailed CLI lines instead and <code>session_save()</code> uses <code>description</code> for slug and project. <code>resume_session()</code> reads <code>plugins:</code> and keeps only <code>find(id)</code> matches.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Present your capstone install table (pick, type, source kind, expected status, key needed?), name the session filename you expect, and describe what a signed-in resume reply starts with.</div>
+    <button class="done-btn" type="button" data-done="93" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-94" data-lesson="94">
+  <header class="lesson-head">
+    <div class="lesson-num">94</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 94 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Capstone step 3: fill gaps with a custom entry or pack</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 94 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Decide when a custom catalog entry or expansion pack helps and add it without breaking validation.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Most capstones need no new catalog entry at all; the 91-entry catalog is broad. Customise when your project depends on a locally authored skill/plugin that must appear consistently in stacks, or when your team repeats the same bundle and house rules. A new entry is only worth adding if another person or another session will rediscover it through <code>plugins.txt</code>.</p><p>Keep custom pieces boring and honest. A <code>local</code> source is fine for a scaffold you install on the same machine, though others will need the folder and cannot clone it from the catalog. A GitHub source should point at the real repository. Descriptions should describe what the tool does, not just keywords; they are read by humans and by the ranker. Rule text is both instruction and substring map, so mentioning <code>browser</code> or a short id casually can drag an entry into a cart.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>If a needed reusable helper is missing, draft its catalog line: kebab-case id, one of <code>skill/mcp/plugin/agent</code>, display name, a truthful source (a repo you control or <code>local</code>), and a description written with words future descriptions might use.</li><li>Scaffold with <code>python vault.py new &lt;id&gt; --type skill</code> (or <code>mcp</code>, <code>plugin</code>) and edit the generated folder files. Add the line in chat with Settings → 4, or directly in <code>plugins.txt</code> followed by <code>sync</code>.</li><li>Optionally group your custom ids and a few catalog ids into a small pack (Settings → 1 in chat, or the CLI interactive menu, or write <code>expansions/expansion database/&lt;slug&gt;.txt</code> by hand). Keep capacity modest and write rules that name no unwanted entry — check every id and display-name substring.</li><li>Run <code>python vault.py validate</code> and expect <code>Validation: OK (N entries)</code> after your additions. Test a suggestion that should activate your pack and confirm only intended extras join Selected.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Chat Settings 4 validates at the last reply: empty id/name/source → <code>id, name and source are required.</code>; duplicate → <code>That id already exists.</code>; bad lowercased type → <code>Type must be one of (&#x27;skill&#x27;, &#x27;mcp&#x27;, &#x27;plugin&#x27;, &#x27;agent&#x27;).</code>; success appends the canonical line and prints <code>Added &lt;id&gt; to the catalog.</code>. CLI <code>new &lt;id&gt; [--type] [--name] [--source] [--description]</code> scaffolds from <code>templates/</code> (<code>SKILL.md</code> for skill, <code>mcp.json</code> for mcp, <code>plugin.json</code> for plugin/agent), adds the catalog line via <code>append_catalog</code> (which also calls <code>sync_views()</code>), and prints <code>Scaffolded &lt;id&gt; (&lt;type&gt;) in plugins/downloaded/&lt;id&gt;</code>. Pack add S17–S20 saves <code># expansion: &lt;name&gt;</code>, <code># capacity: &lt;n&gt;</code>, <code># rule: &lt;r&gt;</code> lines, then ids; <code>save_expansion(info)</code> writes the slug filename and adds <code># description: &lt;text&gt;</code> only when <code>info</code> has a non-empty description — chat S17–S20 never sets one, and <code>parse_expansion()</code> does not read <code># description</code>, so the CLI editor drops that header from the shipped packs when it resaves them.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>State whether you added a catalog entry, a pack, both or neither, justify it from your brief, and show the validate output and one suggestion that proves your pack behaves as intended.</div>
+    <button class="done-btn" type="button" data-done="94" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-95" data-lesson="95">
+  <header class="lesson-head">
+    <div class="lesson-num">95</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 95 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Capstone step 4: install, verify health and resume</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 95 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Execute the install, interpret every status, fix reachable failures and demonstrate resume.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Verification separates “I clicked install” from “the stack is ready”. Health marks tell you what the Vault can see: an unkeyed command MCP with its launcher on PATH turns <code>ok</code>; a URL MCP turns <code>ok</code> when its handshake or GET succeeds; a skill stays <code>ok</code> while its downloaded folder is non-empty. Key presence is not part of health — the <code>needs a key</code> line is the reminder to configure the environment variable. A pending entry is not a failed project; it is an explicit to-do.</p><p>Resuming is a convenience built on saved Markdown and the installer&#x27;s reuse rule. Entries already installed are recognised by folder plus registry JSON and not downloaded again. Ids missing from the catalog are skipped. The new session file is the record of the resumed state. If you installed only from the simulator, no session exists; do the install in real chat or CLI before claiming resume in your evidence.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Run the install (chat S05 → <code>1</code>, CLI <code>install</code>, or web page). Capture S07 or the CLI lines. For the simulator, accept its S07 preview as rehearsal only and note what would be written on a real run.</li><li>For every <code>⏸ waiting</code> or <code>needs a key</code>: check the first command word on PATH, URL reachability, or set the named environment variable in your shell; then re-run health (<code>python vault.py connect &lt;id&gt;</code>, Settings → 8 or web <code>/health</code>). For a stale failed clone, run <code>python vault.py install &lt;id&gt; --force</code>.</li><li>Re-check installed state with <code>python vault.py list --installed</code> (id, type, health, on/off) or chat Settings → 9 (health mark, name, type, on/off, installedAt), with no unexpected pending entries. Run <code>python vault.py validate</code> again.</li><li>Say <code>AUV</code> then <code>2</code> (resume) and reply <code>y</code> to the newest session (or use the CLI menu&#x27;s resume). Confirm the chosen catalog-backed ids are reinstalled, a new session file with <code>resumed session</code> appears, and S07 follows.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>After install, <code>vault.py install_one</code> writes folder/marker + <code>plugins/database/&lt;id&gt;.json</code> with fields id, type, name, source, version <code>1</code>, installedAt, enabled, requiresKey, keyEnv, health, command, url and prints <code>  &lt;mark&gt; &lt;Name&gt; &lt;health&gt; &lt;detail&gt;</code> plus a <code>needs a key</code> indented line when applicable. <code>health()</code> rules and <code>connect</code> re-check are in Lesson 88. Reuse requires <code>load_meta(id)</code> and an existing <code>plugins/downloaded/&lt;id&gt;/</code> folder; otherwise re-download or rewrite the marker. <code>session_save</code> slug is lowercase non-alphanumerics to <code>-</code>, trimmed, max 40 characters or <code>session</code>. Resume prints newest <code>sessions/*.md</code> between <code>--- &lt;file&gt;.md ---</code> markers and asks <code>Continue with these plugins? (y/n)</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Attach your evidence: the install report, the health re-check, one fixed pending item (or why it remains pending), the installed list, and the resume reply showing the new session.</div>
+    <button class="done-btn" type="button" data-done="95" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-96" data-lesson="96">
+  <header class="lesson-head">
+    <div class="lesson-num">96</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 96 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Capstone step 5: share, back up and prove restore</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 96 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Package your finished setup, protect it with a backup and demonstrate a restore.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Evidence of sharing is a zip whose contents you have opened, not just a success line. Notice the division of labour: the export is the clean portable copy you could hand to a teammate; the backup is your local rollback including registry metadata. Neither includes environment-variable values, which is exactly why your migration note can be shared alongside the archive without leaking credentials.</p><p>Restore is deliberately simple and slightly dangerous to assumptions: newest file, overwrite paths present, leave everything else. Treat the backup timestamp as your restore point and write down any catalog or pack changes made after it. If your capstone included custom packs or entries, checking they reappear in the right folders after restore is part of the test. In this repository&#x27;s <code>vault.py</code>, expansion files inside backup/export zips are written under <code>expansions/&lt;name&gt;.txt</code>; the live loader reads <code>expansions/expansion database/*.txt</code>, so verify the files are where <code>expansion_infos()</code> will find them and adjust only if they are missing from the live list.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Export the setup (chat S12: Main Menu <code>6</code>; CLI menu → <code>6</code>). Open the zip and verify the five core files plus your packs (<code>vault.json</code>, <code>plugins.txt</code>, <code>agent.md</code>, <code>rules.md</code>, <code>skill.md</code>, and <code>expansions/&lt;file&gt;.txt</code> written flat inside the archive). Confirm registry, downloads and sessions are absent.</li><li>Create a backup (chat Settings → 10 → <code>1</code>, CLI interactive menu 10 → 1, or <code>python vault.py backup</code>). Confirm it includes <code>plugins/database/*.json</code> and packs (<code>expansions/&lt;file&gt;.txt</code> inside the zip). Keep it in <code>backups/</code> or note its full path if copying it elsewhere.</li><li>Do a harmless change and restore (Settings → 10 → <code>2</code>; CLI interactive 10 → 2 chooses the newest <code>backups/*.zip</code>). Verify the overwritten files returned. Re-run validate; remove stray files created after the backup if validation complains.</li><li>Write a migration note: what to send (export), what stays secret (environment values), and the destination steps (unzip or import, validate, sync, install, connect, set env vars). Include the expansion-folder caveat if unzipping outside the backup flow.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>export_setup()</code> writes <code>vault.json</code>, <code>plugins.txt</code>, <code>agent.md</code>, <code>rules.md</code>, <code>skill.md</code> and <code>expansions/&lt;name&gt;.txt</code> (stored flat) to <code>exports/unix-vault-&lt;stamp&gt;.zip</code>, printing <code>Exported: &lt;path&gt;</code>; chat S12 replies with the relative <code>Exported: exports/&lt;file&gt;.zip</code> line and defines no failure reply. <code>cmd_backup()</code> and the interactive menu&#x27;s Settings 10 choice 1 (chat Settings → 10 → 1) add <code>plugins/database/&lt;name&gt;.json</code> and write to <code>backups/unix-vault-&lt;stamp&gt;.zip</code>; the CLI prints the path while chat S39 prints <code>Backup: backups/&lt;file&gt;.zip</code>. Restore takes <code>sorted(glob(&#x27;backups/*.zip&#x27;))[-1]</code>, extracts straight into the vault root (so flat <code>expansions/&lt;file&gt;.txt</code> entries are not reloaded until moved into <code>expansions/expansion database/</code>), and prints <code>Restored &lt;filename&gt;</code> in the CLI, followed by Settings (S16) in chat; chat prints <code>No backups.</code> + blank + S16 when none exist. Host restore additionally rejects <code>..</code> or rooted member names, and its API returns 404 when no zips exist. Validate afterwards with <code>python vault.py validate</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Provide the export manifest, backup manifest, the before/after file you changed and restored, validate output, and a five-line handoff note for a teammate.</div>
+    <button class="done-btn" type="button" data-done="96" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-97" data-lesson="97">
+  <header class="lesson-head">
+    <div class="lesson-num">97</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 97 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Capstone step 6: maintain the catalog and packs</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 97 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Leave the repository clean and the catalog consistent after the capstone.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>A capstone is not complete when the demo works; it is complete when the next person can pull the repository and get the same result. That means no accidental secret values, no stray temporary edits in <code>plugins.txt</code>, generated views in sync, no orphan registry or expansion references, and a clean explanation of any files you added. The Vault&#x27;s plain-text design makes this reviewable with normal diffs rather than a database tool.</p><p>Know which local state is disposable. <code>plugins/downloaded/</code> and <code>plugins/database/</code> belong to the machine and are rebuilt by install. <code>backups/</code> and <code>exports/</code> are artifacts, not source. Sessions capture real project history and are often worth keeping locally. Catalog entries, expansions, templates, instruction files and code are source. Mixing those categories is how repositories collect megabytes of zips or leak local paths.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Run <code>python vault.py validate</code> and <code>python vault.py sync</code> one last time. If you added experimental entries or packs you do not want to keep, remove them now (Settings 5 / Settings 3, or edit/delete the files) and validate again.</li><li>Review <code>git status</code> and <code>git diff --stat</code> in the repository. Restore any generated list files or backups you did not intend to keep; keep intended catalog, expansion, docs and template changes.</li><li>Check untracked experiments: temporary scripts, <code>exports/</code>, <code>backups/</code> zips, <code>sessions/</code> files. Decide what belongs in git (catalog, packs, docs) and what is local state; the repo&#x27;s <code>.gitignore</code> is the guide.</li><li>Record maintenance commands in your notes: validate, sync, list --installed, connect all, backup, CI&#x27;s engine test and compile/JS checks. Schedule a quick validate pass after any future manual edit to <code>plugins.txt</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>sync_views()</code> writes the three per-type files under <code>plugins/</code> from the parsed catalog and returns the entry count; <code>validate()</code> exits 1 on any problem. <code>.gitignore</code> in this repo covers local state (<code>plugins/downloaded/</code>, <code>plugins/database/</code>, <code>plugins/cache/</code>, <code>sessions/</code>, <code>backups/</code>, <code>exports/</code>, keys and caches) — check its entries before committing. The generated site lives under <code>site/</code> and is rebuilt from <code>site_src/</code> by <code>python site_src/build.py</code>. Remove temporary backups/exports from tracked folders with care; never delete untracked user work without checking.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Show clean validate/sync output, a short <code>git status</code> summary with only intentional changes, and name the two categories of Vault files you treat as local state rather than source.</div>
+    <button class="done-btn" type="button" data-done="97" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-98" data-lesson="98">
+  <header class="lesson-head">
+    <div class="lesson-num">98</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 98 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Contributing: code paths, tests and snapshot rules</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 98 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Make a safe first contribution by locating the right engine, test and CI step before editing.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Contributions go smoothly when you respect the repository&#x27;s split personality. Root <code>vault.py</code> is the self-contained reference: standard library only, plain text data, command-line and interactive menu. <code>integration/</code> is a snapshot from a larger host app and will be overwritten by sync, so fixing only the copy under <code>integration/</code> may lose your change. The protocol in <code>agent.md</code> is what a chat assistant follows; changing a screen means updating that literal template and the docs/lessons that quote it.</p><p>CI is deliberately small and fast: validate catalog, run engine tests, compile-check Python, syntax-check the host page JavaScript with Node 20. Run those locally before pushing. The host API test is not in this workflow because it imports the host app package; if you touch routes or host templates, coordinate with the host repository. For pull requests, describe user-visible behaviour, the exact commands you ran and their results, and any follow-up needed in the host app or docs.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Clone/fork <code>https://github.com/larppear67-alt/Unix-Vault</code>, create a branch, and run the CI checks locally: <code>python vault.py validate</code>; <code>python integration/app/tests/vault_engine.py</code>; <code>python -m py_compile vault.py integration/app/modules/unix_vault.py integration/app/routes/vault_api.py</code>; <code>node --check integration/app/static/js/vault.js</code>.</li><li>Decide which copy your change belongs in. Standalone logic used by chat/CLI belongs in root <code>vault.py</code>; host web page/API changes belong in the host app, then sync the snapshot here with <code>sync-integration.ps1</code>. Chat wording/contract lives in <code>agent.md</code>; user docs live in <code>README.md</code>; this site&#x27;s sources live in <code>site_src/</code>.</li><li>Add or adjust a test: <code>integration/app/tests/vault_engine.py</code> exercises a temporary <code>Vault(temp_home)</code> for catalog, suggest, install, toggle, expansions, capacity, session, edits, state and bootstrap. API tests in <code>tests/vault_api.py</code> need the fuller host Flask app.</li><li>Run the checks again, read your diff for accidental unrelated edits or secrets, commit with a focused message and open a pull request explaining the behaviour change and evidence.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>vault_engine.py</code> inserts <code>integration/app</code> on <code>sys.path</code> and imports <code>modules.unix_vault.Vault</code>; tests create <code>tempfile.mkdtemp(prefix=&#x27;unix-vault-&#x27;)</code>, write <code>plugins.txt</code>, call engine methods and assert results. It does not touch the developer&#x27;s real Downloads vault. <code>.github/workflows/ci.yml</code> runs on push to <code>main</code>/<code>master</code> and pull requests with Python 3.12 and Node 20. <code>sync-integration.ps1 -AppDir &lt;host app&gt;</code> copies files listed in its arrays, replaces <code>vault_seed</code>, and extracts CSS starting at the <code>18. vault</code> marker. <code>integration/README.md</code> lists the web routes and says the host repo remains the source of truth.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>List the four local CI commands, name which file you would edit for a new CLI validation rule versus a host API response tweak, and state why editing only <code>integration/</code> can be overwritten.</div>
+    <button class="done-btn" type="button" data-done="98" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-99" data-lesson="99">
+  <header class="lesson-head">
+    <div class="lesson-num">99</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 99 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Contributing: documentation, screens and CI</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 99 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Keep contract, README, docs, lessons, tests and site build in agreement when behaviour changes.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Documentation is part of the product in Unix Vault because the contract is literal text. A one-word mismatch between <code>agent.md</code> and the README can make a tester report a bug that is really stale prose. Treat each behaviour change as a small fan-out: the source of truth, the human guide, the online docs, the lessons and the browser demo. The test suite should pin the deterministic outcomes so prose can cite verified strings confidently.</p><p>The site build here is the same kind of deterministic pipeline as the Vault itself. <code>site_src/build.py</code> reads <code>plugins.txt</code> to regenerate the catalog explorer data, renders landing, docs, plan, ten module pages, 100 lessons and 404 into <code>site/</code>. Assets live in <code>site/assets/</code> and are not overwritten by the build. If you add a lesson or docs page in Python, run the build and check counts and internal links; never hand-edit generated HTML, because the next build reverts it.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>When a chat screen or transition changes, update the literal template in <code>agent.md</code>, any affected <code>README.md</code> sections, matching <code>site_src/content_docs*.py</code> pages, lesson steps in <code>site_src/lessons_*.py</code> and the simulator in <code>site/assets/js/site.js</code>.</li><li>Rebuild the site with <code>python site_src/build.py</code> and verify its counts: 91 catalog entries, 20 docs pages across five groups plus an overview alias, 100 lessons across 10 modules, 404 page and regenerated <code>site/assets/js/catalog-data.js</code>.</li><li>Check JavaScript syntax (<code>node --check site/assets/js/site.js</code>) and Python compilation for <code>site_src</code> or rely on the build importing every module. Open key pages on a local server: <code>/</code>, <code>/docs/index.html</code>, <code>/learn/index.html</code>, a module page, and a lesson jump.</li><li>Update <code>integration/README.md</code> route tables or <code>sync-integration.ps1</code> only through the host app sync process. Commit code, tests, docs and generated site together so a reader never sees a documented behaviour the code does not implement.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>python site_src/build.py</code> imports <code>landing</code>, <code>docs</code>, <code>learn</code> and writes into <code>site/</code>; <code>curriculum.py</code> loads lessons 1–100 from <code>lessons_a.py</code> through <code>lessons_j.py</code>, checking numbering has no gaps or duplicates and each lesson has at least three tutorial steps. <code>site.js</code> loads <code>window.UNIX_VAULT_CATALOG</code>, runs the FAQ, catalog explorer, simulator and course progress. Run <code>node --check</code> on both <code>site.js</code> and <code>integration/app/static/js/vault.js</code>. <code>.github/workflows/ci.yml</code> currently checks <code>vault.py</code>, engine tests, Python compile and host JS; include site build/syntax checks manually in PR evidence until CI adds them.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Describe a behaviour change&#x27;s full fan-out: which files you update and which commands you run to prove the site, tests and docs still agree.</div>
+    <button class="done-btn" type="button" data-done="99" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-100" data-lesson="100">
+  <header class="lesson-head">
+    <div class="lesson-num">100</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 100 · Module 10 · Capstone &amp; Maintenance</div>
+      <h2 class="lesson-title">Final exam: run the whole Vault from memory</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 100 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Deliver an end-to-end capstone demonstration without notes, then write a short retrospective.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>You have now crossed the whole surface: what the Vault is, the strict screen contract, manual picking, deterministic suggestions, installs and health, catalog and pack customisation, sharing and recovery, templates and the host API, real workflows and troubleshooting, and a delivered project. The unifying idea is transparency: plain text files, fixed templates, keyword scoring with an inspectable stop list, substring-bound rules, standard ZIP archives and environment-variable keys. Nothing important is hidden, so every result can be explained and reproduced.</p><p>The best next step is to keep using the Vault on real projects and improve it where you feel friction. If a suggestion missed an obvious tool, check whether the catalog entry&#x27;s own wording contains the words you used; if a rule pulled something surprising, check substrings; if health disagrees with experience, check the engine and environment. Contributions are welcome at <code>https://github.com/larppear67-alt/Unix-Vault</code> under the MIT licence — code, docs, tests, catalog entries and pack refinements all follow the same review habit: make it plain, validate it, document the contract and share the evidence.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From a clean Vault, activate with <code>AUV</code>, describe your project at S04, read suggestion reasons, trim and refine with Custom message, and justify the final Selected cart before installing. Do not look at notes until you have explained each pick.</li><li>Install, then interpret S07 line by line: marks, keyed env var, health totals, session path. Re-run health, fix one pending item or explain its cause, and validate/sync the repo.</li><li>Demonstrate resume (<code>AUV</code> → <code>2</code> → <code>y</code>), export or backup + restore, and one safe catalog or expansion edit with validation and rule-binding check. Show where no secret is stored.</li><li>Finish with a five-sentence retrospective: what the deterministic ranker surprised you with, one rule substring you will avoid, one health/key distinction you now trust, one backup/migration lesson, and the next tool or workflow you want to add to the Vault.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>This course&#x27;s site lives in <code>site/</code> and is generated by <code>site_src/build.py</code>. It includes 20 documentation pages, 100 lessons and a browser simulator that mirrors suggestions, picker, Selected, install-report previews and Settings 7–10 without writing to disk. Progress uses <code>localStorage</code> key <code>unix-vault-course-v1</code> on your own browser. The source repository&#x27;s <code>agent.md</code> and <code>vault.py</code> remain the authoritative protocol and CLI; <code>tests/vault_engine.py</code> and <code>tests/vault_api.py</code> are the regression checks; <code>.github/workflows/ci.yml</code> runs the standalone checks.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Present your capstone evidence and retrospective in under 400 words, then name one future change to Unix Vault and which files/tests/docs it would touch.</div>
+    <button class="done-btn" type="button" data-done="100" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article>
+
+        <nav class="module-pager" aria-label="Module pages"><a class="pager-link prev" href="module-09-workflows-troubleshooting.html"><span class="dir">← Module 09</span><span class="pt">Power Workflows &amp; Troubleshooting</span></a><a class="pager-link next" href="index.html"><span class="dir">Course complete →</span><span class="pt">Back to the course plan</span></a></nav>
+        <div class="lesson-to-top"><a class="link-btn" href="#top">↑ Back to module top</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -24,9 +24,15 @@ jobs:
       - name: Python compile check
         run: python -m py_compile vault.py integration/app/modules/unix_vault.py integration/app/routes/vault_api.py
 
+      - name: Site source compile check
+        run: python -m compileall -q site_src
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: JS syntax check
-        run: node --check integration/app/static/js/vault.js
+        run: |
+          node --check integration/app/static/js/vault.js
+          node --check site/assets/js/site.js
+          node --check site/assets/js/catalog-data.js

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 06 — Customizing the Catalog &amp; Packs · Unix Vault</title>
+<meta name="description" content="Edit plugins.txt safely, grow packs with expansions, and use listing capacity and binding rules deliberately. Lessons 51–60 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Module 06 — Customizing the Catalog &amp; Packs · Unix Vault">
+<meta property="og:description" content="Edit plugins.txt safely, grow packs with expansions, and use listing capacity and binding rules deliberately. Lessons 51–60 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a class="active" aria-current="page" href="../learn/index.html">Learn</a><a href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Learn</a><span class="sep">/</span><span class="here">Module 06</span></nav>
+    <details class="mobile-nav"><summary>Course modules</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html" aria-current="page"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></div></details>
+    <div class="learn-layout">
+      <aside class="learn-sidebar" aria-label="Course modules"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html" aria-current="page"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></aside>
+      <div class="course-main">
+        <header class="module-banner">
+          <div class="mb-kicker"><span>Module 06 of 10</span><span>·</span><span>Lessons 51–60</span><span>·</span><span>10 lessons</span></div>
+          <h1>Customizing the Catalog &amp; Packs</h1>
+          <p>Edit plugins.txt safely, grow packs with expansions, and use listing capacity and binding rules deliberately.</p>
+          <div class="mb-meta"><span class="meta-chip"><b>Outcome</b> Add, remove, validate and bundle entries, then design an expansion pack with clear rules.</span><span class="meta-chip">~60 min</span><span class="meta-chip">Explanation · Tutorial · How · Checkpoint</span></div>
+          <div class="module-progress">
+            <div class="progress-track"><i data-module-bar="6" style="width:0%"></i></div>
+            <span data-module-progress="6">0 / 10 complete</span>
+          </div>
+        </header>
+
+        <nav class="lesson-jump" aria-label="Lessons in this module"><a href="#lesson-51" title="Catalog anatomy: reading plugins.txt like a database">51</a><a href="#lesson-52" title="Adding a catalog entry in chat (S28–S32)">52</a><a href="#lesson-53" title="Adding an expansion pack in chat (S17–S20)">53</a><a href="#lesson-54" title="Editing and removing expansions (S21–S27)">54</a><a href="#lesson-55" title="Listing capacity and how packs widen the shelf">55</a><a href="#lesson-56" title="Removing plugins and keeping the catalog clean">56</a><a href="#lesson-57" title="Enable, disable and inspect installed plugins (S35–S38)">57</a><a href="#lesson-58" title="Writing expansion rules that bind">58</a><a href="#lesson-59" title="Pack order, overlap and the default-pick surprise">59</a><a href="#lesson-60" title="Module 6 recap: design a pack from scratch">60</a></nav>
+
+        <article class="lesson-article" id="lesson-51" data-lesson="51">
+  <header class="lesson-head">
+    <div class="lesson-num">51</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 51 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Catalog anatomy: reading plugins.txt like a database</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 51 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Parse any line of <code>plugins.txt</code> into five fields and say what <code>validate</code> checks.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p><code>plugins.txt</code> is the master catalog: a plain UTF-8 text file where each non-blank, non-<code>#</code> line holds exactly five fields separated by pipes. The fields are the entry&#x27;s stable <code>id</code>, its <code>type</code>, its display <code>name</code>, its <code>source</code> string and a short description of what it does. Nothing is stored anywhere else as the source of truth.</p><p>The parser is deliberately strict but helpful. It skips blank lines and comment lines, trims spaces around every field, and records a problem when a line does not have exactly five fields, when the id is not lowercase letters, digits and hyphens, when the type is not one of <code>skill</code>, <code>mcp</code>, <code>plugin</code>, <code>agent</code>, or when an id appears twice. Reads elsewhere in the Vault only use entries that parsed cleanly.</p><p>The three per-type list files under <code>plugins/</code> — <code>plugin list.txt</code>, <code>skill list.txt</code> and <code>mcp list.txt</code> — are generated views for humans and scripts; there is no <code>agent list.txt</code>. They are not read by the installer or suggestion engine.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Open <code>plugins.txt</code> from the repository root and read the comment header at the top.</li><li>Pick three lines and split each on <code>|</code>: <code>id | type | name | source | what it does</code>. Note that fields are trimmed and the id is kebab-case.</li><li>Run <code>python vault.py validate</code> from the repo root and read <code>Validation: OK (91 entries)</code>.</li><li>Run <code>python vault.py sync</code> to regenerate the per-type list files, then open <code>plugins/mcp list.txt</code> and compare it with the main catalog.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>parse_catalog(path)</code> reads the file and returns <code>(entries, errors)</code>. It tracks <code>seen</code> ids. <code>all_entries()</code> calls it and returns only the entries. <code>validate()</code> in the CLI combines catalog errors with two cross-checks: every registry entry must name a catalog id, and every id inside an expansion must exist in the catalog. <code>sync_views()</code> rewrites <code>mcp list.txt</code>, <code>plugin list.txt</code> and <code>skill list.txt</code> from the parsed entries and returns the total catalog count, which <code>sync</code> prints as <code>Synced N entries.</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Write down the five catalog fields in order, name two things <code>validate</code> checks beyond catalog line syntax, and state which file is the master source of truth.</div>
+    <button class="done-btn" type="button" data-done="51" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-52" data-lesson="52">
+  <header class="lesson-head">
+    <div class="lesson-num">52</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 52 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Adding a catalog entry in chat (S28–S32)</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 52 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Walk through the five-prompt add flow, its validation order and its exact result lines.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p><code>Add plugins</code> (Settings 4) collects five values in five separate replies; nothing is validated until the fifth reply arrives. On that last reply the validation runs in a fixed order: first all three required fields (<code>id</code>, <code>name</code>, <code>source</code>) must be non-empty; next the id must not already exist; next the lowercased type must be one of the four accepted words. The first failure prints its single result line and changes nothing.</p><p>If everything passes, the Vault appends one canonical <code>id | type | name | source | what it does</code> line to <code>plugins.txt</code>, regenerates the per-type list files, and answers <code>Added &lt;id&gt; to the catalog.</code> followed by a blank line and S16. The chat flow does not kebab-case your id for you, so type a valid lowercase id yourself.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>In chat say <code>AUV</code> and open Settings with <code>4</code>, then reply <code>4</code> for <code>Add plugins</code>.</li><li>Answer the five prompts in order: <code>id (kebab-case):</code>, <code>type (&#x27;skill&#x27;, &#x27;mcp&#x27;, &#x27;plugin&#x27;, &#x27;agent&#x27;):</code>, <code>name:</code>, <code>source (github.com/... / npx ... / https://...):</code>, <code>what it does:</code>.</li><li>Use real values, for example <code>my-review-skill</code>, <code>skill</code>, <code>My Review Skill</code>, <code>github.com/me/review-skill</code>, <code>review pull requests against a checklist</code>.</li><li>Read <code>Added my-review-skill to the catalog.</code> followed by a blank line and Settings again. In the CLI the equivalent is <code>python vault.py add my-review-skill skill &quot;My Review Skill&quot; github.com/me/review-skill &quot;review pull requests&quot;</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The chat Settings screen mirrors <code>vault.py settings()</code> choice 4. In <code>vault.py</code> the type is checked with <code>TYPES</code> and the catalog line is written by <code>append_catalog()</code>, which also calls <code>sync_views()</code>. The CLI <code>add</code> command instead reports <code>&lt;id&gt; already in the catalog.</code> for duplicates and <code>Type must be one of (&#x27;skill&#x27;, &#x27;mcp&#x27;, &#x27;plugin&#x27;, &#x27;agent&#x27;).</code> for a bad type. The browser simulator intentionally supports only Settings 7–10 and <code>b</code>; use real chat or the CLI to exercise adding.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>State the three validation checks in order, name the five prompts, and give the exact success line after adding an entry.</div>
+    <button class="done-btn" type="button" data-done="52" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-53" data-lesson="53">
+  <header class="lesson-head">
+    <div class="lesson-num">53</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 53 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Adding an expansion pack in chat (S17–S20)</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 53 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Create an expansion file through the four-prompt flow and predict what is saved.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>An expansion is a small text file in <code>expansions/expansion database/</code> that bundles known catalog ids, a display name, an extra listing capacity and any number of rule strings. Adding one through chat takes four replies: name, comma-separated ids, capacity and semicolon-separated rules. The display name is kept exactly as typed; the filename is a lowercase slug made by turning runs of non-alphanumeric characters into hyphens and trimming them.</p><p>Ids are checked against the catalog after the ids step, before capacity is asked. By the S20 reply, unknown ids are skipped and reported on the result; if setup continues with no known ids left, nothing is saved. Capacity defaults to 100 for an empty or non-numeric reply, and negative values clamp to 0. Each rule is stored as its own <code># rule:</code> header above the ids, so the file stays readable and editable by hand.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From Settings choose <code>1</code> (<code>Add expansion</code>). Reply with a name such as <code>My Writer Pack</code>; the slug becomes <code>my-writer-pack</code>.</li><li>At <code>Plugin ids (comma separated):</code> enter two valid catalog ids plus one invented id, for example <code>taste-skill, exa-mcp, not-a-real-tool</code>.</li><li>At <code>Capacity (extra listing slots, default 100):</code> press Enter to accept 100 (or type another whole number). At <code>Rules (semicolon separated, optional):</code> enter a rule such as <code>prefer official docs</code> and finish.</li><li>Open <code>expansions/expansion database/my-writer-pack.txt</code>: expect <code># expansion: My Writer Pack</code>, <code># capacity: 100</code>, the <code># rule:</code> line, then the known ids one per line.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The chat contract&#x27;s S17–S20 sequence is mirrored by <code>vault.py settings()</code> choice 1 and <code>save_expansion()</code>. <code>save_expansion</code> writes <code># expansion: &lt;name&gt;</code>, <code># capacity: &lt;n&gt;</code>, optional <code># description:</code> (not set by chat add), then one <code># rule:</code> per rule, then ids. <code>parse_expansion</code> reads those keys back and defaults capacity to 100 when the header is absent or invalid. <code>listing_limit()</code> adds every expansion&#x27;s capacity to the base 100.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Describe the saved file&#x27;s header lines and body, and say what the capacity becomes for an empty reply, a negative number and <code>250</code>.</div>
+    <button class="done-btn" type="button" data-done="53" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-54" data-lesson="54">
+  <header class="lesson-head">
+    <div class="lesson-num">54</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 54 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Editing and removing expansions (S21–S27)</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 54 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Use the edit actions and the remove flow, and know which number means which expansion.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Editing an expansion never changes its filename or display-name header; it only updates capacity, ids or rules and rewrites the file. Adding ids skips unknown or already-present ids. Removing ids deletes matches, and an id not present is simply ignored. Setting capacity accepts a whole number, clamps negatives to 0, and leaves the old capacity alone for an empty or non-numeric reply. Adding a rule appends it; clearing rules removes all of them at once.</p><p>Removal is by filename stem, sorted alphabetically. The confirmation prompt shows that stem rather than the display name. Only a reply starting with <code>y</code> deletes the file, so pressing Enter or typing <code>n</code> is always safe. Deleting an expansion never touches catalog entries or installed plugins; it only removes the bundle and its rules.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From Settings choose <code>2</code> (<code>Edit expansion</code>). Read the list <code> 1.) &lt;Name&gt; (&lt;n&gt; ids · capacity &lt;c&gt; · &lt;r&gt; rules)</code> and remember entries are sorted by filename (slug), not by display name.</li><li>Pick a pack, then choose an action: <code>1.) Add ids</code>, <code>2.) Remove ids</code>, <code>3.) Set capacity</code>, <code>4.) Add rule</code> or <code>5.) Clear rules:</code>. Follow the next prompt (<code>Ids (comma separated):</code>, <code>Capacity (now &lt;c&gt;):</code> or <code>Rule:</code>).</li><li>Read the saved line <code>Expansion &#x27;&lt;slug&gt;&#x27; saved: &lt;n&gt; ids, capacity &lt;c&gt;, &lt;r&gt; rules.</code> followed by blank and Settings.</li><li>Choose <code>3</code> from Settings to remove a pack: pick its number at <code>Remove which:</code>, then confirm at <code>Delete expansion &#x27;&lt;name&gt;&#x27;? (y/n)</code>. A reply starting <code>y</code> deletes the file and prints <code>Deleted.</code>; anything else returns to Settings unchanged.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault.py settings()</code>, choice 2 builds <code>infos</code> keyed by file stem, lists them, applies one of the five actions, and calls <code>save_expansion(info)</code>. Choice 3 lists stems, asks for confirmation, then unlinks <code>&lt;stem&gt;.txt</code> with <code>missing_ok=True</code>. Because rules are plain <code># rule:</code> headers, external edits are picked up the next time <code>expansion_infos()</code> parses the files. The chat S21–S27 screens follow the same state transitions; the simulator does not implement Settings 1–6.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Name the five edit actions, say how ids are selected for removal, and explain what reply deletes a pack.</div>
+    <button class="done-btn" type="button" data-done="54" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-55" data-lesson="55">
+  <header class="lesson-head">
+    <div class="lesson-num">55</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 55 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Listing capacity and how packs widen the shelf</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 55 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Compute the picker&#x27;s listing limit from the expansion files and explain why capacity is additive.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Capacity is not the number of ids in a pack; it is extra room on the picker shelf. The base shelf holds 100 catalog entries, and every expansion file adds its <code># capacity:</code> value whether or not your project uses that pack. The two shipped packs add 100 each, giving today&#x27;s 300-entry ceiling. With 91 entries every one is visible.</p><p>Why have it at all? Expansions are meant to grow the catalog beyond 100 entries while keeping the picker readable, so each pack declares how much extra listing its additions need. Setting capacity to 0 makes a pack contribute no slots. The limit is a ceiling on how many catalog entries the picker lists, not a count of installed tools and not a cap on selected plugins.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Read <code>listing_limit()</code> mentally: base 100 + each expansion&#x27;s capacity. With the two shipped files (each <code># capacity: 100</code>) the limit is 300.</li><li>Check the parse rules: missing capacity header → 100; negative capacity → 0; non-integer header is ignored (keeps default 100); blank or comment lines are ignored.</li><li>In the CLI, add or edit a pack with capacity <code>0</code>, then capacity <code>250</code>, or inspect the shipped files under <code>expansions/expansion database/</code>.</li><li>On the picker S02, remember numbering: line <code>1.)</code> is reserved for the AI suggestion path, so catalog entries start at <code>2.)</code>. With 91 entries all fit today; a larger catalog is cut off when entries exceed <code>listing_limit()</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault.py</code>, <code>listing_limit()</code> returns <code>100 + sum(info[&#x27;capacity&#x27;] for info in expansion_infos())</code>. The picker slices catalog entries to that limit; Browse catalog (S10) and Main-menu search (S13) list all catalog entries regardless of capacity. <code>parse_expansion</code> parses <code># capacity:</code> with <code>max(0, int(value))</code> and leaves the default 100 on <code>ValueError</code>. In the host web app, the same limit governs how many entries the catalog API returns for the picker.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>With the shipped catalog, what is the picker&#x27;s listing limit and why? What capacity would you give a pack that adds 25 entries, and what does capacity 0 contribute?</div>
+    <button class="done-btn" type="button" data-done="55" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-56" data-lesson="56">
+  <header class="lesson-head">
+    <div class="lesson-num">56</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 56 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Removing plugins and keeping the catalog clean</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 56 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Contrast catalog removal with file deletion and leave the on-disk state consistent.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>There are two separate things you can remove: the catalog line in <code>plugins.txt</code>, and the installed artifacts under <code>plugins/downloaded/&lt;id&gt;/</code> plus <code>plugins/database/&lt;id&gt;.json</code>. Settings 5 removes the catalog line first and then offers to clean up the installed side in the same flow. Answering <code>n</code> leaves the files on disk as orphans; they are not dangerous, but <code>validate</code> will flag the registry entry that no longer has a catalog counterpart.</p><p>Removing an entry from the catalog does not remove its id from any expansion file. A pack that still lists the removed id will also be reported by <code>validate</code> as <code>expansion &lt;file&gt;: unknown id &lt;id&gt;</code>. Repair the pack with Settings → 2 or by editing the text file so every id resolves again.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>In chat open Settings → <code>5</code> (<code>Remove plugins</code>). At <code>Plugin id to remove from catalog:</code> enter a real id.</li><li>Read <code>Removed from catalog.</code> Then answer <code>Also delete installed files + registry? (y/n)</code>. Reply <code>y</code> to remove <code>plugins/downloaded/&lt;id&gt;/</code> and <code>plugins/database/&lt;id&gt;.json</code> as well, or <code>n</code> to keep them.</li><li>In the CLI the equivalent is <code>python vault.py remove &lt;id&gt; --installed</code>, which prints <code>Removed &lt;id&gt; from catalog.</code> and, with <code>--installed</code>, <code>Installed files deleted.</code>.</li><li>Run <code>python vault.py validate</code> afterwards. Any registry entry left behind for an id no longer in the catalog is reported as a problem.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault.py</code>, <code>remove_catalog_line(entry_id)</code> rewrites <code>plugins.txt</code> without the matching line, then calls <code>sync_views()</code>. The <code>--installed</code> flag deletes the downloaded folder with <code>rmtree(..., ignore_errors=True)</code> and unlinks the registry JSON. <code>validate()</code> cross-checks registry ids and expansion ids against the catalog, which is why those orphan cases surface immediately.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>What are the two artifacts Settings 5 can delete, and which two <code>validate</code> problems appear if you leave stale registry or expansion references behind?</div>
+    <button class="done-btn" type="button" data-done="56" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-57" data-lesson="57">
+  <header class="lesson-head">
+    <div class="lesson-num">57</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 57 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Enable, disable and inspect installed plugins (S35–S38)</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 57 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Read the toggle, key, health and installed-list screens and predict their exact line formats.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>These four Settings screens are read-mostly views of the registry JSON files. Toggle (6) flips the <code>enabled</code> boolean and saves that one file; the line shows the plugin&#x27;s current state as <code>on</code> or <code>off</code>. It does not uninstall anything or change health. Keys (7) lists only registry entries with <code>requiresKey: true</code>, with a placeholder <code>setx</code> command naming the derived environment variable; it never reads or prints a real key value.</p><p>Health check (8) re-runs the health rule for every installed entry, updates <code>health</code> in each registry file, and prints the mark and result. View installed (9) prints the stored registry fields without re-checking: mark, display name, type, enabled state and installation timestamp. Both 8 and 9 fall back to <code>Nothing installed yet.</code> when the registry is empty.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>In real chat (or the CLI interactive menu → <code>4</code> → <code>6</code>), install two or three entries, then open Settings → <code>6</code> (<code>Enable / disable plugins</code>). Read lines like <code> 1.) &lt;Name&gt; [&lt;id&gt;] - on</code> and <code> 2.) &lt;Name&gt; [&lt;id&gt;] - off</code>.</li><li>Pick a number, then read <code>&lt;Name&gt; is now off.</code> followed by blank and Settings. Repeat to turn it back on. This site&#x27;s browser simulator does not include Settings 6, so do this one in real chat or the CLI.</li><li>Choose <code>7</code> for <code>API keys &amp; tokens</code> (supported in the simulator, real chat and CLI): each keyed entry prints <code> &lt;Name&gt; · setx &lt;keyEnv&gt; &quot;&lt;your-key-here&gt;&quot;</code>; with none, expect <code>No plugin needs a key right now.</code></li><li>Choose <code>8</code> for <code>Health check</code> (lines <code> &lt;mark&gt; &lt;Name&gt; · &lt;health&gt;</code>) and <code>9</code> for <code>View installed</code> (lines <code> &lt;mark&gt; &lt;Name&gt; · &lt;type&gt; · &lt;on|off&gt; · &lt;installedAt&gt;</code>). Empty registry gives <code>Nothing installed yet.</code></li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault.py settings()</code>, choice 6 flips <code>meta[&#x27;enabled&#x27;]</code>, calls <code>save_meta(meta)</code> and prints the new state. Choice 8 recomputes <code>health(meta)</code> and saves; choice 9 prints <code>meta.get(&#x27;health&#x27;)</code>, <code>meta[&#x27;type&#x27;]</code>, <code>state</code> and <code>meta.get(&#x27;installedAt&#x27;)</code>. The chat protocol mirrors those line shapes as S35–S38, and the simulator&#x27;s Settings menu supports exactly 7, 8, 9, 10 and <code>b</code>. Toggling is not a CLI subcommand; use chat, the web page or edit the JSON directly.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Predict the exact line shapes of Settings 6, 7, 8 and 9, and explain the difference between what Settings 8 and 9 do to the registry.</div>
+    <button class="done-btn" type="button" data-done="57" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-58" data-lesson="58">
+  <header class="lesson-head">
+    <div class="lesson-num">58</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 58 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Writing expansion rules that bind</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 58 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Write a clear pack rule and check which catalog entries its text will pull into Selected.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>A rule has two audiences at once. The engine treats the text as a substring map: during suggestion processing, any catalog entry whose name or id appears anywhere inside a rule of an active pack is appended to the picks, even if the user never mentioned it. The assistant also treats the rule as a standing instruction to follow in the conversation that follows, such as asking which engine to use before installing more than one.</p><p>That makes rule wording a small design decision. Mentioning a product name you want included is useful; mentioning one accidentally drags it into the cart. Short generic words inside ids are the classic trap: <code>rea</code> appears in <code>Unreal</code>, <code>pi</code> appears in <code>picked</code> and <code>planning</code>. Test any new rule with the suggestion simulator or by asking for a fake description and reading Selected.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Recall how rule binding works: while an expansion is in effect, each rule is lowercased and scanned; any catalog entry whose lowercased display name or id is a substring of that rule is appended as a pick.</li><li>Read the two shipped Game &amp; 3D Builder rules and find why <code>meshy-3d</code> is pulled in by rule 2 and why <code>rea</code> is pulled in by rule 1 (<code>rea</code> sits inside <code>Unreal</code>).</li><li>Draft a rule for a pack without accidental names, for example <code>prefer skills for browser checks and test before installing</code>, and scan it for every catalog name/id substring.</li><li>Check an untouched pack: open <code>expansions/expansion database/ai-design-studio.txt</code> and confirm its two rules, plus the five ids.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>apply_expansion_rules(picks)</code> in <code>vault.py</code> iterates expansions in sorted filename order; if an expansion&#x27;s id set intersects the ids already picked, it loops through that expansion&#x27;s rules. For each rule (<code>low = rule.lower()</code>) it walks <code>all_entries()</code> in catalog order and appends any entry not yet picked where <code>entry.name.lower() in low or entry.id in low</code>, adding its id to the picked set immediately. S05 shows every rule of every expansion in an <code>Expansion rules in effect (follow them):</code> block regardless of which packs are in effect.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Explain the substring test in one sentence, name which two entries the Game &amp; 3D Builder rules pull in, and write one rule that pulls no entries at all.</div>
+    <button class="done-btn" type="button" data-done="58" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-59" data-lesson="59">
+  <header class="lesson-head">
+    <div class="lesson-num">59</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 59 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Pack order, overlap and the default-pick surprise</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 59 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Trace rule binding when several packs are in effect and explain why defaults can pull a rule extra.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Expansion binding runs after the initial scored picks or fallback picks are chosen. Packs are visited in filename order: <code>ai-design-studio.txt</code> before <code>game-3d-builder.txt</code>. A pack is in effect when at least one of its ids is already a pick at the moment it is visited. Every matching rule is scanned against the whole catalog, and each newly pulled entry is added immediately so it can affect later rules and later packs.</p><p>The counter-intuitive consequence is that a pack can be active even when the user never mentioned it. The fallback defaults include TasteSkill and Playwright MCP, both members of AI Design Studio, so even nonsense descriptions trigger that pack and its rules. One of its rules contains the word <code>picked</code>, which contains <code>pi</code>, so the agent Pi is appended as a seventh pick. Everything is still deterministic.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>In the simulator enter <code>A 3D game website with Blender renders and browser checks</code>. Expect Blender MCP, Claude in Chrome, Playwright MCP, TasteSkill, Pi, Rea and Meshy 3D.</li><li>Identify both packs in effect: Game &amp; 3D Builder (Blender MCP) and AI Design Studio (TasteSkill, Playwright MCP). Explain why Pi (from <code>picked</code>) and Rea/Meshy 3D (from the Game &amp; 3D Builder rules) appear as extras.</li><li>Now enter only filler, such as <code>make me a cool nice thing</code>. The six defaults include TasteSkill and Playwright MCP, so AI Design Studio is still active and Pi is still pulled in.</li><li>Try a memory-only prompt (<code>persistent agent memory</code>). None of those picks belongs to a shipped pack, so no rule extras are appended — although all four rules are still printed under S05.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>apply_expansion_rules</code> calls <code>expansion_infos()</code>, which sorts <code>*.txt</code> in the expansion directory by filename. For each expansion it checks <code>set(info[&#x27;ids&#x27;]) &amp; picked</code>. New entries are checked in <code>all_entries()</code> order and skipped if already picked, so duplicates never enter. The function returns <code>picks + extra</code>; both the suggestion lines and Selected rebuild from that final list. <code>suggest_flow</code> computes each pick&#x27;s reason words from <code>name + description</code> only, so pulls without matched words are labelled <code>popular default</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Given the shipped packs, which pack usually activates on fallback picks and which extra entry does it add? What happens to a pack whose id list does not intersect the current picks?</div>
+    <button class="done-btn" type="button" data-done="59" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-60" data-lesson="60">
+  <header class="lesson-head">
+    <div class="lesson-num">60</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 60 · Module 06 · Customizing the Catalog &amp; Packs</div>
+      <h2 class="lesson-title">Module 6 recap: design a pack from scratch</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 60 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Create, test and tidy a small expansion pack without breaking validation or dragging in stray entries.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>This module turned the catalog from a read-only list into something you can shape. You can add entries in five replies, remove them with or without their files, bundle entries into packs, change pack capacity and rules, toggle installed plugins, and read the key, health and installed-state screens. Every change lands in a small text or JSON file you can inspect and diff.</p><p>The safest habit is to make one change at a time and run <code>validate</code> after catalog or expansion edits. When a suggestion looks strange, split the cause: was the pick scored by a keyword, pulled in by a rule substring, or simply a fallback default? The next module changes perspective from authoring the catalog to moving setups between machines.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Write <code>expansions/expansion database/notes-lab.txt</code> by hand (or via Settings → 1): <code># expansion: Notes Lab</code>, <code># capacity: 50</code>, one <code># rule:</code> line that names no catalog entry by accident, then two or three valid ids.</li><li>Run <code>python vault.py validate</code> and confirm <code>Validation: OK (91 entries)</code> — remember validation does not count expansion header lines as entries.</li><li>Ask the simulator for a description that scores one of your pack&#x27;s ids, and check Selected for any rule-pulled extras. Trim the id or rule if an unwanted entry appears.</li><li>Remove your test pack through Settings → 3 in real chat or the CLI interactive menu (there is no non-interactive <code>vault.py</code> command for expansions) and confirm the expansion list returns to the two shipped packs.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>For each edit you made: <code>parse_catalog</code> reads five-field lines from <code>plugins.txt</code>; <code>parse_expansion</code> reads headers and ids from the pack file; <code>save_expansion</code> rewrites the file with <code># expansion</code>, <code># capacity</code>, optional description, rules and ids; <code>listing_limit</code> sums capacities plus 100; <code>validate</code> cross-checks registry and expansion ids. Keeping the files plain is what lets all these small functions stay predictable.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Show your pack file, the validation output, one suggestion result using the pack, and the clean two-pack expansion list after removing it.</div>
+    <button class="done-btn" type="button" data-done="60" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article>
+
+        <nav class="module-pager" aria-label="Module pages"><a class="pager-link prev" href="module-05-installing-health.html"><span class="dir">← Module 05</span><span class="pt">Installing &amp; Health Checks</span></a><a class="pager-link next" href="module-07-sharing-backups.html"><span class="dir">Module 07 →</span><span class="pt">Sharing, Importing &amp; Backups</span></a></nav>
+        <div class="lesson-to-top"><a class="link-btn" href="#top">↑ Back to module top</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

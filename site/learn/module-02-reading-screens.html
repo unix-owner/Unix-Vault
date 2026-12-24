@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 02 — Reading Every Screen · Unix Vault</title>
+<meta name="description" content="Learn the strict template contract and tour the S01–S16 starting screens line by line. Lessons 11–20 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Module 02 — Reading Every Screen · Unix Vault">
+<meta property="og:description" content="Learn the strict template contract and tour the S01–S16 starting screens line by line. Lessons 11–20 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a class="active" aria-current="page" href="../learn/index.html">Learn</a><a href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Learn</a><span class="sep">/</span><span class="here">Module 02</span></nav>
+    <details class="mobile-nav"><summary>Course modules</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html" aria-current="page"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></div></details>
+    <div class="learn-layout">
+      <aside class="learn-sidebar" aria-label="Course modules"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html" aria-current="page"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></aside>
+      <div class="course-main">
+        <header class="module-banner">
+          <div class="mb-kicker"><span>Module 02 of 10</span><span>·</span><span>Lessons 11–20</span><span>·</span><span>10 lessons</span></div>
+          <h1>Reading Every Screen</h1>
+          <p>Learn the strict template contract and tour the S01–S16 starting screens line by line.</p>
+          <div class="mb-meta"><span class="meta-chip"><b>Outcome</b> Recognise valid screen text, spot whitespace mistakes, and predict which screen follows each Main menu reply.</span><span class="meta-chip">~60 min</span><span class="meta-chip">Explanation · Tutorial · How · Checkpoint</span></div>
+          <div class="module-progress">
+            <div class="progress-track"><i data-module-bar="2" style="width:0%"></i></div>
+            <span data-module-progress="2">0 / 10 complete</span>
+          </div>
+        </header>
+
+        <nav class="lesson-jump" aria-label="Lessons in this module"><a href="#lesson-11" title="Why the chat protocol is strict">11</a><a href="#lesson-12" title="Whitespace is content">12</a><a href="#lesson-13" title="One screen per message">13</a><a href="#lesson-14" title="Invalid replies and error lines">14</a><a href="#lesson-15" title="The Main Menu route map">15</a><a href="#lesson-16" title="Browse and Help: the read-only screens">16</a><a href="#lesson-17" title="Search from the Main Menu">17</a><a href="#lesson-18" title="Update catalog (S15) and validation">18</a><a href="#lesson-19" title="Triggers beat every state">19</a><a href="#lesson-20" title="Module 2 recap: screen spot check">20</a></nav>
+
+        <article class="lesson-article" id="lesson-11" data-lesson="11">
+  <header class="lesson-head">
+    <div class="lesson-num">11</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 11 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">Why the chat protocol is strict</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 11 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain why Unix Vault uses literal templates instead of free-form menus.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Free-form menus drift. One turn the assistant writes ten options, the next turn it merges options 2 and 3, then it helpfully installs something you only meant to browse. Unix Vault removes that drift by making the menus a literal contract: 40 numbered screens, exact text, exact whitespace and a fixed reply table for every state.</p><p>Strictness also makes the protocol testable and teachable. Anyone can compare an assistant&#x27;s reply with the template in <code>agent.md</code>, and the expected output can be computed by <code>vault.py</code>. The cost is that the assistant must copy text carefully instead of improvising — a good trade for a tool that writes to your disk.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Open <code>agent.md</code> and read the first contract rules at the top. Circle words like exact, whitespace and one screen.</li><li>Compare the S16 template in <code>agent.md</code> with the stylised copy in the docs. Notice the two spaces after the gear emoji.</li><li>Think of a time an AI assistant reworded a numbered menu and you pressed the wrong option. Write one sentence about the risk.</li><li>In the simulator, deliberately type an invalid reply like <code>hello</code> at the Main Menu and read the error line.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The protocol is a finite-state machine driven by the last screen sent. Each screen defines which replies are valid and which screen comes next; invalid replies re-send the same screen with a fixed error line. Because inputs and outputs are text, the chat face can mirror <code>vault.py</code> exactly without sharing code: both parse the same catalog and apply the same rules. Rules in <code>rules.md</code> make the interface non-negotiable: the assistant prints the menus itself, never asks the user to run the CLI for them, and never adds commentary around a screen.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Give two reasons strict templates matter: one about user safety and one about testability. Then show how the Vault reacts to an invalid Main Menu reply.</div>
+    <button class="done-btn" type="button" data-done="11" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-12" data-lesson="12">
+  <header class="lesson-head">
+    <div class="lesson-num">12</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 12 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">Whitespace is content</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 12 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Reproduce the protocol&#x27;s whitespace hotspots exactly and explain how to check them.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>In Markdown and HTML, runs of spaces usually collapse. In a plain-text chat screen they do not: they line up columns, separate controls and match the template byte for byte. That is why <code>agent.md</code> calls whitespace content. A single missing space technically changes the screen, even when a human would hardly notice.</p><p>The hotspots are small and fixed: <code>⚙️</code> followed by two spaces before <code>Settings</code>; picker entry lines starting with either one space or <code>✅ </code>; picker footer lines with three groups separated by three spaces; S39 with two spaces between its three options; and similar double spaces where a template shows two actions on one line. When in doubt, copy from the template, never from memory.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Copy the S16 Settings screen from <code>agent.md</code>. Highlight the two spaces between the gear emoji and the word Settings.</li><li>Check the picker footer: eight spaces before the opening parenthesis on line 1, then three spaces between <code>s.) Search</code>, <code>d.) Done</code> and <code>b.) Back</code>.</li><li>Find the backup/restore/reset line (S39) and count the two spaces between each option: <code>1.) Backup  2.) Restore latest  3.) Reset</code>.</li><li>In the simulator, open Settings and compare the rendered spacing with the template. Then test S39 by choosing Settings → 10.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Chat interfaces transport plain text, so spaces are preserved in fenced templates and in the assistant&#x27;s raw reply. Reviewers and tests compare exact strings. The practical workflow is: open <code>agent.md</code>, copy the fenced block for the screen you need, replace only the placeholders, and never re-indent or trim the result. If a template appears inside a Markdown code fence in your own notes, remember that fences are not part of the screen.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Quote from memory where the double spaces live: Settings, the picker footer, S39. Then verify each against <code>agent.md</code> or the simulator.</div>
+    <button class="done-btn" type="button" data-done="12" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-13" data-lesson="13">
+  <header class="lesson-head">
+    <div class="lesson-num">13</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 13 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">One screen per message</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 13 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Show what a compliant reply looks like and fix a reply that wraps a screen in extra text.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Contract rule 3 says one screen per message. The assistant prints the template and stops. It does not add a preface, a markdown code fence, bold labels, a heading, an explanation or a follow-up question. The user&#x27;s next message is the only thing that advances the state.</p><p>This feels terse at first, especially for assistants trained to be chatty. But the menu already contains the question and the valid replies. Extra prose pushes the options out of view, tempts the assistant to answer on the user&#x27;s behalf and makes automated comparison impossible. Terse here means predictable and respectful of the user&#x27;s attention.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>In the simulator trigger <code>AUV</code>. Notice the reply is only the menu — no greeting before it and no suggestion after it.</li><li>Write a deliberately bad version in your notes: “Sure! Here&#x27;s the menu:” plus the options plus “Let me know what you&#x27;d like!”.</li><li>Turn the bad version into a compliant one by deleting everything outside the template.</li><li>Trigger <code>AUV</code> mid-flow — first type <code>1</code> from the Main Menu, then <code>AUV</code> — and confirm the menu arrives cleanly with no apology for interrupting.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Each assistant message is one state transition output. The state is inferred from the screen sent, so an assistant that wraps a screen in commentary risks losing track of which screen was last and therefore which reply table applies. In the protocol, silent work (installing, writing files, checking health) happens behind the screens and never appears inside the UI. When the flow finishes, S07 ends with the question <code>What are we building first?</code> — that is the designed moment to return to normal conversation.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Take any screen in these lessons, write it out, and remove every word that is not part of the template. Your result should start and end exactly where the template does.</div>
+    <button class="done-btn" type="button" data-done="13" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-14" data-lesson="14">
+  <header class="lesson-head">
+    <div class="lesson-num">14</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 14 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">Invalid replies and error lines</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 14 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Recognise the fixed error line for each core state and predict what follows it.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Errors in Unix Vault never open a new flow. Each state defines its own error line and then re-sends the same screen so the user can try again without losing context. The Main Menu uses the long <code>I didn&#x27;t get that…</code> line, the picker uses <code>No such number.</code> or the shorter <code>I didn&#x27;t get that. Reply with a number, or s / d / b.</code>, the Selected screen uses <code>Pick 1-4.</code>, Settings uses <code>Pick 1-10 or b.</code>, and prompt states such as Search or Expansion name simply repeat their prompt.</p><p>Error lines are appended after a blank line and should not be invented. If the user types a number outside the current view, the correct response is the same screen plus <code>No such number.</code> — not a guess at what they meant and not an install.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>At the Main Menu, type <code>hello</code>. Read the reply: S01 plus <code>I didn&#x27;t get that. Reply with a number 1-10, or &#x27;q&#x27; to quit.</code></li><li>Open the picker with <code>1</code>, then type <code>99</code>. Read <code>No such number.</code> and confirm the picker is reprinted.</li><li>In the picker press <code>d</code> without picking anything: <code>Nothing selected yet.</code></li><li>Get to a Selected screen (pick one entry then <code>d</code>), type <code>9</code>, and read <code>Pick 1-4.</code></li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Every state has a small validator for its replies and a canonical error string. The chat protocol mirrors the CLI&#x27;s loops: invalid input prints the error and repeats the prompt. In the picker, the valid numeric range depends on the current view (<code>2</code> through <code>1 + shown entries</code>, with <code>1</code> reserved for AI suggestions), which is why <code>No such number.</code> is calculated dynamically. This is also why search results renumber from 2: positions belong to the current view.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>For Main Menu, Picker, Selected and Settings, state the exact error line each one uses. Then show one invalid reply in the simulator for each of the first three.</div>
+    <button class="done-btn" type="button" data-done="14" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-15" data-lesson="15">
+  <header class="lesson-head">
+    <div class="lesson-num">15</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 15 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">The Main Menu route map</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 15 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Predict the next screen for every valid S01 reply without opening the simulator.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The Main Menu is a router. Options 3, 6, 8 and 9 produce a complete result and return to <code>MAIN</code>: Browse prints the catalog, Export creates a zip and reports its path, Help shows guidance and Update prints sync and validation results. After each, S01 is appended so the user can continue. Options 1, 2, 4, 5, 7 and 10 move into states that expect a follow-up reply: picker, resume prompt, settings, import path, search prompt and off.</p><p>Knowing which kind of option you are choosing helps you read transcripts. A result-plus-menu reply tells you the state is <code>MAIN</code> again. A prompt-alone reply tells you the assistant is waiting for a specific kind of input, such as a path, a query or a yes/no answer.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Copy the ten options of S01 into your notes and write the target screen beside each: 1→S02, 2→S09, 3→S10, 4→S16, 5→S11, 6→S12, 7→S13, 8→S14, 9→S15, 10/q→S08.</li><li>In the simulator verify three of them quickly: <code>8</code>, <code>9</code>, then <code>AUV</code> to reset.</li><li>Now verify two interactive ones: <code>5</code> shows the import path prompt (S11); press <code>AUV</code> to escape without importing.</li><li>Explain in one sentence why options 3, 6, 8 and 9 end by reprinting the Main Menu while option 1 does not.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The dispatch is a literal mapping from reply token to handler. Result handlers write their output, append the S01 block and set state <code>MAIN</code>. Flow handlers emit their first screen and set the state named by that screen. <code>q</code> and <code>10</code> emit S08 and set state <code>OFF</code>. There is no hidden memory between Main Menu visits other than files on disk.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Cover the answers and write the S-number for each S01 option 1–10. Check your list; you should have ten correct pairs.</div>
+    <button class="done-btn" type="button" data-done="15" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-16" data-lesson="16">
+  <header class="lesson-head">
+    <div class="lesson-num">16</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 16 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">Browse and Help: the read-only screens</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 16 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Use S10 (Browse catalog) and S14 (Help) and explain why both return to the Main Menu.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>S10 Browse catalog lists <code>Catalog: 91 entries</code> above one line per entry: <code> &lt;Name&gt; · &lt;type&gt; · &lt;what it does&gt;  [&lt;id&gt;]</code> with two spaces before the bracketed id. It is the fastest way to find the exact id you need for settings, imports or the CLI. S14 Help is headed <code>How Unix Vault works</code> and gives bullets about <code>plugins.txt</code>, the picker capacity, installing and registering, the injected instruction files and expansions.</p><p>Both are read-only. Neither changes the catalog, registry or selections. They also never wait for a follow-up reply: each ends with the blank line and S01, so the state returns to <code>MAIN</code> and the user can simply choose again. That makes Browse a safe first command for a new user.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From S01 type <code>3</code>. Read <code>Catalog: 91 entries</code> and the first few <code>id · name</code> lines.</li><li>Scroll to the end of the list (in real chat; the simulator shows a compact version) and find the reprinted Main Menu.</li><li>Type <code>8</code> to print the Help screen. Read what it says about activating, picking and installing, and note the S01 below it.</li><li>Try a short search with <code>7</code>, for example <code>memory</code>, and see how results differ from Browse.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>Both handlers format strings from data already in memory and then append the S01 constant. Browse reads the parsed catalog list; Help returns a static block. Because the output ends with the canonical S01 template, an assistant reading the transcript can infer the state is <code>MAIN</code> from the last screen. In the CLI these options print similar lists in the terminal menu, but the chat protocol still requires the assistant to print them itself rather than asking the user to run Python.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Open Browse and Help in the simulator and point out the exact line where the Main Menu begins again. Name the screen numbers: S10 and S14.</div>
+    <button class="done-btn" type="button" data-done="16" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-17" data-lesson="17">
+  <header class="lesson-head">
+    <div class="lesson-num">17</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 17 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">Search from the Main Menu</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 17 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Run S13 Search plugins, interpret result lines and explain what the search matches.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Option 7 Search plugins (S13) asks for a query, then prints each matching catalog entry as <code> &lt;Name&gt; · &lt;type&gt; · &lt;what it does&gt;  [&lt;id&gt;]</code> and returns to the Main Menu. Matching is case-insensitive and succeeds when the query is contained in the lowercased Name + what it does + id + type. Results stay in catalog order rather than being sorted by relevance.</p><p>Search is the quickest way to discover what exists before you build a project. Searching <code>blender</code> finds Blender MCP, <code>design</code> finds the six design entries, <code>memory</code> finds persistent-memory plugins and MCPs, and <code>browser</code> finds TasteSkill, Playwright MCP and Claude in Chrome. Searching <code>3d</code> matches only <code>meshy-3d</code>, because Main Menu search is a raw substring filter — it is not the suggestion tokenizer. Substring search also means a short query like <code>ui</code> hits many unrelated words such as “build”, so prefer specific terms. If nothing matches, the Vault prints <code>No matches.</code>, a blank line and S01 instead of leaving you at a dead end.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From the Main Menu type <code>7</code>. The Vault asks <code>Search:</code> (S13).</li><li>Type <code>memory</code> and read the matching entries. Each hit is <code> &lt;Name&gt; · &lt;type&gt; · &lt;what it does&gt;  [&lt;id&gt;]</code>, listed in catalog order with no count header.</li><li>Run another search for <code>browser</code>, then one for <code>mcp</code>. A query can match the name, the description, the id or the type.</li><li>Return to S01 and search for <code>zzzzzz</code> to see the no-match response.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The engine loads all 91 entries and filters them with a case-insensitive containment check over the searchable fields. Unlike the suggestion ranker, Main Menu search does not tokenise, score or apply expansion rules; it is a simple filter. This distinction matters when you are learning suggestions in Module 4: display search asks “does this entry contain my text?” while suggestions ask “which entries share whole words with my project description?”.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Use Main 7 to find an MCP, a skill and a plugin without opening the picker. Record the three ids you found.</div>
+    <button class="done-btn" type="button" data-done="17" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-18" data-lesson="18">
+  <header class="lesson-head">
+    <div class="lesson-num">18</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 18 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">Update catalog (S15) and validation</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 18 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain what Update catalog does, reproduce its result line, and run the validator safely.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Option 9 Update catalog (S15) is the chat face of maintenance: it reports the synced catalog count and validation status, then S01. Sync regenerates the three generated views — <code>plugins/plugin list.txt</code>, <code>plugins/skill list.txt</code> and <code>plugins/mcp list.txt</code> — from the master <code>plugins.txt</code>. Validation is the health check for the catalog itself: it verifies every line has five fields, ids follow kebab-case, types are known, duplicates do not exist, registry files map to catalog ids and expansion files reference real ids.</p><p>In the CLI the two verbs are separate commands: <code>python vault.py sync</code> writes the list files and <code>python vault.py validate</code> prints <code>Validation: OK (N entries)</code> or a list of problems with exit code 1. In chat, option 9 bundles the report so the user gets one clean screen.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>In the simulator choose <code>9</code> from the Main Menu and read the S15 result lines.</li><li>In a local clone run <code>python vault.py validate</code>. Confirm the output <code>Validation: OK (91 entries)</code> if the catalog is unmodified.</li><li>Run <code>python vault.py sync</code>. Read the sync summary, then open <code>plugins/skill list.txt</code> and compare a line with <code>plugins.txt</code>.</li><li>Edit nothing yet. Explain in your notes why syncing views is different from validating.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>sync_views()</code> groups entries by type and rewrites the three view files with a short header. Agents are intentionally not given a view file. <code>validate()</code> walks <code>plugins.txt</code>, checks fields, regex-validates ids, checks types, detects duplicates, then checks registry JSON filenames against catalog ids and checks every expansion id. It reports each problem on its own line and returns a non-zero exit code if any exist, which is why CI can gate on it.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Run validate and sync locally (or explain both from the simulator) and state the difference in one sentence: validate checks, sync regenerates views.</div>
+    <button class="done-btn" type="button" data-done="18" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-19" data-lesson="19">
+  <header class="lesson-head">
+    <div class="lesson-num">19</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 19 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">Triggers beat every state</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 19 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Prove that <code>AUV</code> returns to S01 from picker, suggestion prompt, Selected and Settings.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Activation is a global override. The protocol says the trigger works from any state — mid-project, after closing, even while another menu is open, including Settings → 1 waiting for an expansion name — and always lands on S01 with state <code>MAIN</code>. That gives the user an unconditional escape hatch: whatever the assistant is waiting for, a short <code>AUV</code> resets the interface without touching files.</p><p>This is especially useful when a conversation has drifted or the assistant looks confused. You do not have to finish an expansion prompt or answer a yes/no question you did not mean to start. Sending <code>AUV</code> abandons the prompt. Nothing is saved from an abandoned prompt because writes happen only when a flow&#x27;s final reply is processed.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From the Main Menu type <code>1</code> to enter the picker. Without replying to the picker, type <code>AUV</code>. Confirm S01 replaces the picker.</li><li>Type <code>1</code> then <code>1</code> to reach the project-description prompt. Type <code>AUV</code> again.</li><li>Type <code>1</code> to open the picker, reply <code>s</code> so the Vault asks <code>Search:</code>, then type <code>AUV</code> instead of a query. Confirm you are back at S01.</li><li>Write a sentence explaining why no half-finished prompt can trap the user.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The trigger check runs before dispatching on the current state. Pending data such as a half-entered expansion name lives only in the conversation, not on disk, so discarding it is free. The one subtlety: in real chat, the assistant must recognise <code>AUV</code> even when it is waiting for something that looks like free text, such as the project description or a custom message. If it treats your trigger as description text, it has failed the override rule — reload <code>agent.md</code> and try again.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Interrupt three different flows with <code>AUV</code> in the simulator and confirm each time that S01 appears and state resets. Then explain what happened to the unfinished input.</div>
+    <button class="done-btn" type="button" data-done="19" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-20" data-lesson="20">
+  <header class="lesson-head">
+    <div class="lesson-num">20</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 20 · Module 02 · Reading Every Screen</div>
+      <h2 class="lesson-title">Module 2 recap: screen spot check</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 20 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Identify screens and states from short excerpts and correct a broken reply.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>You now know how to read the protocol like a technician. Every reply belongs to a numbered screen, every screen implies a state, and the next valid replies come from that state&#x27;s table. You can recognise the core screens by their distinctive lines: S01 opens with the Vault activated line, S02 asks what plugins or MCPs you would like, S16 starts with the gear and two spaces, S39 packs three backup options on one line.</p><p>More importantly, you can spot non-compliance. Extra prose, collapsed spacing, invented options, a missing error line or a silently different numbering are all contract breaks. The fix is always the same: return to <code>agent.md</code>, copy the template and continue from the correct state — or send <code>AUV</code> and start fresh.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Write the screen numbers for these excerpts: <code>Catalog: 91 entries</code>, <code>Search:</code>, <code>Vault closed.</code>, <code>⚙️  Settings</code>, <code>Type RESET to delete…</code>.</li><li>Check your answers: S10, S13, S08, S16, S40.</li><li>Find the mistake in this reply: <code>Sure — here is the menu!</code> followed by the ten options. Rewrite it as a compliant S01.</li><li>Play three moves in the simulator and, after each, name the state you are in: after <code>AUV</code> (MAIN), after <code>1</code> (PICKER), after <code>1</code> (SUGGEST_PROMPT).</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The screens are numbered S01–S40, with states named in <code>agent.md</code> (MAIN, PICKER, PICKER_SEARCH, SUGGEST_PROMPT, SELECTED, SELECTED_REMOVE, SELECTED_CUSTOM, SETTINGS, DONE, OFF and prompt states for the settings flows). In chat, the assistant holds the state in context; in the simulator on this site, a JavaScript object holds it. In both, S01 plus its greeting line are the universal reset point.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Score yourself: 4+ correct screen numbers, a clean rewritten S01 and three correct state names. If anything slipped, re-read the relevant lesson before Module 3.</div>
+    <button class="done-btn" type="button" data-done="20" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article>
+
+        <nav class="module-pager" aria-label="Module pages"><a class="pager-link prev" href="module-01-orientation.html"><span class="dir">← Module 01</span><span class="pt">Orientation &amp; First Contact</span></a><a class="pager-link next" href="module-03-manual-picking.html"><span class="dir">Module 03 →</span><span class="pt">Manual Picking &amp; the Selected Loop</span></a></nav>
+        <div class="lesson-to-top"><a class="link-btn" href="#top">↑ Back to module top</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

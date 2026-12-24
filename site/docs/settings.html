@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings reference · Unix Vault</title>
+<meta name="description" content="The Settings screen (S16) is ten tools in one menu: expansions, catalog entries, installed plugins, keys, health checks, a registry view and backup / restore / reset. Here is each option, what it writes and the exact result lines.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Settings reference · Unix Vault">
+<meta property="og:description" content="The Settings screen (S16) is ten tools in one menu: expansions, catalog entries, installed plugins, keys, health checks, a registry view and backup / restore / reset. Here is each option, what it writes and the exact result lines.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">Settings reference</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link active" href="settings.html" aria-current="page"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link active" href="settings.html" aria-current="page"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Customize · 02</span>
+            <h1>Settings: everything behind option 4</h1>
+            <p class="lede">The Settings screen (S16) is ten tools in one menu: expansions, catalog entries, installed plugins, keys, health checks, a registry view and backup / restore / reset. Here is each option, what it writes and the exact result lines.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>10 min</b> read</span>
+              <span class="meta-chip">10 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="the-settings-screen-s16">The Settings screen (S16)<a class="anchor" href="#the-settings-screen-s16" aria-label="Link to this section">#</a></h2><pre><code>⚙️  Settings
+ 1.) Add expansion
+ 2.) Edit expansion
+ 3.) Remove expansion
+ 4.) Add plugins
+ 5.) Remove plugins
+ 6.) Enable / disable plugins
+ 7.) API keys &amp; tokens
+ 8.) Health check
+ 9.) View installed
+10.) Backup / restore / reset
+ b.) Back</code></pre><p>Note the two spaces after the gear emoji. Invalid replies repeat S16 plus <code>Pick 1-10 or b.</code>; <code>b</code> returns to the Main Menu (S01).</p><div class="table-scroll"><table><thead><tr><th>Option</th><th>Goes to</th><th>Writes</th></tr></thead><tbody><tr><td><code>1.) Add expansion</code></td><td>S17–S20 prompts</td><td>New <code>expansions/expansion database/&lt;slug&gt;.txt</code></td></tr><tr><td><code>2.) Edit expansion</code></td><td>S21 pick list → S22 actions</td><td>The chosen expansion file; capacity changes listing capacity immediately</td></tr><tr><td><code>3.) Remove expansion</code></td><td>S26 pick list → S27 confirm</td><td>Deletes the expansion file</td></tr><tr><td><code>4.) Add plugins</code></td><td>S28–S32 prompts</td><td>One line in <code>plugins.txt</code> plus regenerated list views</td></tr><tr><td><code>5.) Remove plugins</code></td><td>S33 prompt → S34 delete files?</td><td>Removes the catalog line; optional deletion of downloads and registry</td></tr><tr><td><code>6.) Enable / disable plugins</code></td><td>S35 toggle list</td><td><code>enabled</code> flag in the registry</td></tr><tr><td><code>7.) API keys &amp; tokens</code></td><td>S36 result</td><td>Nothing — display only</td></tr><tr><td><code>8.) Health check</code></td><td>S37 result</td><td>Re-computes <code>health</code> for every registry entry</td></tr><tr><td><code>9.) View installed</code></td><td>S38 result</td><td>Nothing — display only</td></tr><tr><td><code>10.) Backup / restore / reset</code></td><td>S39 submenu (→ S40 for reset)</td><td>Backup zip / extraction / cleared folders</td></tr></tbody></table></div><h2 id="4-add-plugins-s28-s32">4 — Add plugins (S28 → S32)<a class="anchor" href="#4-add-plugins-s28-s32" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Prompt (asked in order)</th><th>Accepted answer</th></tr></thead><tbody><tr><td><code>id (kebab-case):</code></td><td>Trimmed text; validation happens after the fifth reply</td></tr><tr><td><code>type ('skill', 'mcp', 'plugin', 'agent'):</code></td><td>Trimmed text; matched lowercased against the four types</td></tr><tr><td><code>name:</code></td><td>Trimmed text; must not be empty</td></tr><tr><td><code>source (github.com/... / npx ... / https://...):</code></td><td>Trimmed text; must not be empty</td></tr><tr><td><code>what it does:</code></td><td>Trimmed text; may be empty</td></tr></tbody></table></div><p>All five prompts are asked in sequence. On the fifth reply the Vault validates in this order and sends exactly one result line, a blank line and S16:</p><div class="table-scroll"><table><thead><tr><th>Check</th><th>Reply</th></tr></thead><tbody><tr><td>id, name or source is empty</td><td><code>id, name and source are required.</code></td></tr><tr><td>id already in the catalog</td><td><code>That id already exists.</code></td></tr><tr><td>lowercased type is not one of the four</td><td><code>Type must be one of ('skill', 'mcp', 'plugin', 'agent').</code></td></tr><tr><td>otherwise</td><td><code>Added &lt;id&gt; to the catalog.</code> — the line <code> &lt;id&gt; | &lt;type&gt; | &lt;name&gt; | &lt;source&gt; | &lt;what it does&gt;</code> is appended to <code>plugins.txt</code> and the per-type list files are regenerated</td></tr></tbody></table></div><div class="callout callout--warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Ids are checked in the catalog, not against the regex in chat</b> The chat protocol checks whether the id already exists; it does not run the CLI's kebab-case regex, so a malformed id can still be written and <code>validate</code> will flag it later. The static-site simulator only handles Settings 7–10 and <code>b</code>; use the CLI or a real chat session to exercise Settings 4.</div></div><h2 id="5-remove-plugins-s33-s34">5 — Remove plugins (S33 → S34)<a class="anchor" href="#5-remove-plugins-s33-s34" aria-label="Link to this section">#</a></h2><pre><code>Plugin id to remove from catalog:
+→ not in catalog:  Not in catalog.  + blank + S16
+→ in catalog:
+Removed from catalog.
+Also delete installed files + registry? (y/n)</code></pre><ul><li>The id is trimmed and lowercased; its catalog line is removed and the per-type list files are regenerated before the S34 question is shown.</li><li>Reply starting <code>y</code>: deletes <code>plugins/downloaded/&lt;id&gt;/</code> and <code>plugins/database/&lt;id&gt;.json</code>, then replies <code>Installed files deleted.</code> + blank + S16.</li><li>Any other reply: keeps the installed files and replies with S16 only.</li></ul><h2 id="6-enable-disable-plugins-s35">6 — Enable / disable plugins (S35)<a class="anchor" href="#6-enable-disable-plugins-s35" aria-label="Link to this section">#</a></h2><pre><code> 1.) Claude in Chrome [claude-in-chrome] - on
+ 2.) Playwright MCP [playwright-mcp] - off
+
+Toggle which:</code></pre><p>One line per registry entry sorted by id. A valid number flips <code>enabled</code> in that registry file, saves it and replies <code>&lt;Name&gt; is now on.</code> or <code>&lt;Name&gt; is now off.</code>, then S16. Invalid numbers repeat S35. If nothing is installed, reply <code>Nothing installed yet.</code> + blank + S16.</p><h2 id="7-api-keys-and-tokens-s36">7 — API keys &amp; tokens (S36)<a class="anchor" href="#7-api-keys-and-tokens-s36" aria-label="Link to this section">#</a></h2><p>Prints one line per installed entry with <code>requiresKey</code>, sorted by id: <code> &lt;Name&gt; · setx &lt;keyEnv&gt; "&lt;your-key-here&gt;"</code>, then a blank line and <code>Keys live in environment variables, never in catalog or registry files.</code>, then S16. With no installed entry needing a key it says <code>No plugin needs a key right now.</code> + blank + S16. Real key values are never requested, printed or stored. Full details on the <a href="api-keys.html">API keys page</a>.</p><h2 id="8-health-check-s37">8 — Health check (S37)<a class="anchor" href="#8-health-check-s37" aria-label="Link to this section">#</a></h2><p>Re-computes health for every registry entry, saves it, and prints one line per entry as <code> &lt;mark&gt; &lt;Name&gt; · &lt;health&gt;</code> — <code>✅</code> for ok, <code>⏸</code> for waiting, <code>ℹ️</code> for external (the schema allows external and failed too; the engine's checks return ok or waiting). Then S16. With no registry entries: <code>Nothing installed yet.</code> + S16.</p><h2 id="9-view-installed-s38">9 — View installed (S38)<a class="anchor" href="#9-view-installed-s38" aria-label="Link to this section">#</a></h2><p>Lists registry entries sorted by id as <code> &lt;mark&gt; &lt;Name&gt; · &lt;type&gt; · &lt;on|off&gt; · &lt;installedAt&gt;</code>, e.g. <code>✅ Playwright MCP · mcp · on · 2026-12-24T09:30:12Z</code>, then S16.</p><h2 id="10-backup-restore-reset-s39-s40">10 — Backup / restore / reset (S39 → S40)<a class="anchor" href="#10-backup-restore-reset-s39-s40" aria-label="Link to this section">#</a></h2><pre><code> 1.) Backup  2.) Restore latest  3.) Reset</code></pre><p>Two spaces separate the three options. Error: <code>Pick 1-3.</code></p><div class="table-scroll"><table><thead><tr><th>Reply</th><th>Action</th><th>Result</th></tr></thead><tbody><tr><td><code>1</code></td><td>Zip the vault files into <code>backups/unix-vault-&lt;YYYYmmdd-HHMMSS&gt;.zip</code></td><td><code>Backup: backups/&lt;file&gt;.zip</code> + blank + S16</td></tr><tr><td><code>2</code></td><td>Extract the newest <code>backups/*.zip</code> into the vault home</td><td><code>Restored &lt;file&gt;.zip</code> + blank + S16; or <code>No backups.</code> + blank + S16</td></tr><tr><td><code>3</code></td><td>Ask for confirmation (S40)</td><td><code>Type RESET to delete downloaded plugins, registry and cache:</code></td></tr></tbody></table></div><h3 id="h-what-the-backup-zip-holds">What the backup zip holds</h3><pre><code>vault.json
+plugins.txt
+agent.md
+rules.md
+skill.md
+expansions/&lt;name&gt;.txt
+plugins/database/*.json</code></pre><div class="callout callout--warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Where restored packs land.</b> Inside both the backup and export zips, expansion files are stored flat under <code>expansions/</code>, while the live loader reads <code>expansions/expansion database/*.txt</code>. Restoring extracts the zip into the vault home as-is, so check the expansion folder after a restore (or manual unzip) and move any pack files into <code>expansion database/</code> if they are missing from the picker's capacity and rules.</div></div><h3 id="h-the-reset-confirmation-s40">The reset confirmation (S40)</h3><ul><li><code>RESET</code> (exact, case-sensitive): empties <code>plugins/downloaded/</code>, <code>plugins/database/</code> and <code>plugins/cache/</code>; replies <code>Reset done.</code> + blank + S16.</li><li>Anything else: <code>Cancelled.</code> + blank + S16.</li><li>Reset keeps the catalog, expansions, instruction files, backups, exports and session files.</li></ul><div class="callout callout--warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Reset is not an uninstall of the catalog.</b> The catalog stays intact; only installed copies and registry entries are removed. Take a backup first if you might want the registry back.</div></div></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="expansions.html"><span class="dir">← Previous</span><span class="pt">Expansions</span></a><a class="pager-link next" href="api-keys.html"><span class="dir">Next →</span><span class="pt">API keys</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#the-settings-screen-s16">The Settings screen (S16)</a><a href="#4-add-plugins-s28-s32">4 — Add plugins (S28 → S32)</a><a href="#5-remove-plugins-s33-s34">5 — Remove plugins (S33 → S34)</a><a href="#6-enable-disable-plugins-s35">6 — Enable / disable plugins (S35)</a><a href="#7-api-keys-and-tokens-s36">7 — API keys &amp;amp; tokens (S36)</a><a href="#8-health-check-s37">8 — Health check (S37)</a><a href="#9-view-installed-s38">9 — View installed (S38)</a><a href="#10-backup-restore-reset-s39-s40">10 — Backup / restore / reset (S39 → S40)</a><a href="#h-what-the-backup-zip-holds" class="toc-sub">What the backup zip holds</a><a href="#h-the-reset-confirmation-s40" class="toc-sub">The reset confirmation (S40)</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

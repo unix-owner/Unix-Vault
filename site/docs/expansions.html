@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expansions · Unix Vault</title>
+<meta name="description" content="An expansion is a named pack of catalog ids plus rules that change how the Vault lists and responds. Learn the file format, the capacity formula, the two shipped packs and every chat flow for adding, editing and removing one.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Expansions · Unix Vault">
+<meta property="og:description" content="An expansion is a named pack of catalog ids plus rules that change how the Vault lists and responds. Learn the file format, the capacity formula, the two shipped packs and every chat flow for adding, editing and removing one.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">Expansions</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link active" href="expansions.html" aria-current="page"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link active" href="expansions.html" aria-current="page"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Customize · 01</span>
+            <h1>Expansions: packs, capacity and binding rules</h1>
+            <p class="lede">An expansion is a named pack of catalog ids plus rules that change how the Vault lists and responds. Learn the file format, the capacity formula, the two shipped packs and every chat flow for adding, editing and removing one.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>8 min</b> read</span>
+              <span class="meta-chip">9 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="why-expansions-exist">Why expansions exist<a class="anchor" href="#why-expansions-exist" aria-label="Link to this section">#</a></h2><p>A catalog can grow past the picker's base limit of 100 entries. Expansions solve that by adding listing capacity, and they bundle related ids with <strong>binding rules</strong> the AI must follow when those ids are picked.</p><h2 id="file-format">File format<a class="anchor" href="#file-format" aria-label="Link to this section">#</a></h2><p>Every expansion is a text file in <code>expansions/expansion database/&lt;slug&gt;.txt</code>:</p><pre><code><span class="c"># expansion: AI Design Studio</span>
+<span class="c"># capacity: 100</span>
+<span class="c"># rule: when a design skill is picked, also offer Playwright MCP so the result can be checked in a browser</span>
+<span class="c"># rule: prefer skill-type entries over agents for UI work</span>
+awesome-design-md
+impeccable
+taste-skill
+web-design-guidelines
+playwright-mcp</code></pre><div class="table-scroll"><table><thead><tr><th>Header / line</th><th>Meaning</th></tr></thead><tbody><tr><td><code># expansion: &lt;Name&gt;</code></td><td>Display name. The file stem is the expansion's identifier.</td></tr><tr><td><code># description: &lt;text&gt;</code></td><td>Optional one-line description (both shipped packs use it; the Settings → 1 form does not write one).</td></tr><tr><td><code># capacity: &lt;n&gt;</code></td><td>Extra listing slots; default 100. Non-negative integer; 0 adds ids without raising the limit. Unparseable values keep the default.</td></tr><tr><td><code># rule: &lt;text&gt;</code></td><td>One binding instruction; repeatable.</td></tr><tr><td>Any other non-blank line</td><td>A catalog id. Must exist in <code>plugins.txt</code>.</td></tr></tbody></table></div><h2 id="capacity-math">Capacity math<a class="anchor" href="#capacity-math" aria-label="Link to this section">#</a></h2><pre><code>listing capacity = 100 + sum(capacity of every expansion file)
+
+0 expansions           → 100
+1 shipped pack (100)   → 200
+2 shipped packs (200)  → 300   ← today</code></pre><p>Picker numbers start at <code>2.)</code> for the first entry, so with capacity 300 the highest possible number is <code>301.)</code>. The picker never shows more lines than entries exist (currently 91).</p><h2 id="the-two-shipped-packs">The two shipped packs<a class="anchor" href="#the-two-shipped-packs" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>File / name</th><th>Ids</th><th>Rules</th></tr></thead><tbody><tr><td><code>ai-design-studio.txt</code><br><strong>AI Design Studio</strong></td><td>awesome-design-md, impeccable, taste-skill, web-design-guidelines, playwright-mcp (5)</td><td>• when a design skill is picked, also offer Playwright MCP so the result can be checked in a browser<br>• prefer skill-type entries over agents for UI work</td></tr><tr><td><code>game-3d-builder.txt</code><br><strong>Game &amp; 3D Builder</strong></td><td>blender-mcp, roblox-studio, unreal-mcp, unity-mcp, godot-mcp, meshy-3d (6)</td><td>• ask which engine (Roblox, Unity, Unreal, Godot) before installing more than one engine MCP<br>• include Meshy 3D only when the user needs new assets, not when editing an existing project</td></tr></tbody></table></div><div class="callout callout--info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><b>Rules are binding.</b> When picks intersect a pack, the AI must apply that pack's rules in every following response. The suggestion screen lists them under <code>Expansion rules in effect (follow them):</code>. Entries named in a rule are pulled into the picks.</div></div><h2 id="managing-expansions-from-chat">Managing expansions from chat<a class="anchor" href="#managing-expansions-from-chat" aria-label="Link to this section">#</a></h2><h3 id="h-add-settings-1-s17-s20">Add — Settings 1 (S17 → S20)</h3><div class="table-scroll"><table><thead><tr><th>Screen</th><th>Prompt</th><th>Rule</th></tr></thead><tbody><tr><td>S17</td><td><code>Expansion name:</code></td><td>Non-empty. Slug = lowercase, runs of non-alphanumerics → <code>-</code>, trimmed. Empty or slugless repeats the prompt.</td></tr><tr><td>S18</td><td><code>Plugin ids (comma separated):</code></td><td>Known ids are kept in reply order without duplicates; unknown ids are skipped but listed in the result.</td></tr><tr><td>S19</td><td><code>Capacity (extra listing slots, default 100):</code></td><td>Empty or non-integer → 100; negative → 0.</td></tr><tr><td>S20</td><td><code>Rules (semicolon separated, optional):</code></td><td>Split on <code>;</code>, trimmed, empties dropped.</td></tr></tbody></table></div><pre><code>Expansion &#x27;ui-pack&#x27; saved: 3 plugins, capacity 50, 1 rules.
+
+⚙️  Settings
+ ...</code></pre><p>If unknown ids were given, the first line reads <code>Unknown ids (skipped): bad-id, other-id</code>. If no known ids remain, nothing is saved and the reply is that line, a blank line and the Settings menu (S16).</p><h3 id="h-edit-settings-2-s21-s25">Edit — Settings 2 (S21 → S25)</h3><pre><code> 1.) AI Design Studio (5 ids · capacity 100 · 2 rules)
+ 2.) Game &amp; 3D Builder (6 ids · capacity 100 · 2 rules)
+ 3.) ui-pack (3 ids · capacity 50 · 1 rules)
+
+Edit which:</code></pre><pre><code>1.) Add ids  2.) Remove ids  3.) Set capacity  4.) Add rule  5.) Clear rules:</code></pre><p>After picking an expansion and an action: <code>1</code> and <code>2</code> prompt <code>Ids (comma separated):</code>; <code>3</code> prompts <code>Capacity (now &lt;c&gt;):</code> (empty or non-integer keeps the old value, negative becomes 0); <code>4</code> prompts <code>Rule:</code> (non-empty appends); <code>5</code> clears all rules immediately. Every saved edit replies <code>Expansion '&lt;slug&gt;' saved: &lt;n&gt; ids, capacity &lt;c&gt;, &lt;r&gt; rules.</code> then the Settings menu. Invalid choices repeat the same screen.</p><h3 id="h-remove-settings-3-s26-s27">Remove — Settings 3 (S26 → S27)</h3><pre><code> 1.) ai-design-studio
+ 2.) game-3d-builder
+ 3.) ui-pack
+
+Remove which:</code></pre><p>The next prompt is <code>Delete expansion '&lt;name&gt;'? (y/n)</code>. A reply starting with <code>y</code> deletes the file and replies <code>Deleted.</code>; anything else just returns to Settings. An invalid choice repeats the list.</p><h2 id="ideas-for-custom-packs">Ideas for custom packs<a class="anchor" href="#ideas-for-custom-packs" aria-label="Link to this section">#</a></h2><div class="cards-grid"><a class="nav-card" href="settings.html"><span class="nc-kicker">Pack idea</span><span class="nc-title">Frontend QA</span><span class="nc-desc">Bundle taste-skill, web-design-guidelines, playwright-mcp and chrome-devtools with rule “verify at 1440, 768 and 390 widths before saying done”.</span><span class="nc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a><a class="nav-card" href="suggestions.html"><span class="nc-kicker">Pack idea</span><span class="nc-title">Memory stack</span><span class="nc-desc">claude-mem, mem0, basic-memory and memory-bearing MCPs with rule “prefer local Markdown memory unless the user asks for a hosted service”.</span><span class="nc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a><a class="nav-card" href="catalog.html"><span class="nc-kicker">Pack idea</span><span class="nc-title">Research desk</span><span class="nc-desc">deep-research, exa-mcp, firecrawl-mcp, tavily-mcp, repomix with a capacity of 0 if you only want grouping, not extra slots.</span><span class="nc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a></div></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="sessions.html"><span class="dir">← Previous</span><span class="pt">Install &amp; sessions</span></a><a class="pager-link next" href="settings.html"><span class="dir">Next →</span><span class="pt">Settings reference</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#why-expansions-exist">Why expansions exist</a><a href="#file-format">File format</a><a href="#capacity-math">Capacity math</a><a href="#the-two-shipped-packs">The two shipped packs</a><a href="#managing-expansions-from-chat">Managing expansions from chat</a><a href="#ideas-for-custom-packs">Ideas for custom packs</a><a href="#h-add-settings-1-s17-s20" class="toc-sub">Add — Settings 1 (S17 → S20)</a><a href="#h-edit-settings-2-s21-s25" class="toc-sub">Edit — Settings 2 (S21 → S25)</a><a href="#h-remove-settings-3-s26-s27" class="toc-sub">Remove — Settings 3 (S26 → S27)</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

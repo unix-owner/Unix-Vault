@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 07 — Sharing, Importing &amp; Backups · Unix Vault</title>
+<meta name="description" content="Move setups between machines, import MCP configurations, and use backup, restore and reset without losing work. Lessons 61–70 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Module 07 — Sharing, Importing &amp; Backups · Unix Vault">
+<meta property="og:description" content="Move setups between machines, import MCP configurations, and use backup, restore and reset without losing work. Lessons 61–70 of the Unix Vault course, each with explanation, tutorial, how it works and a checkpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a class="active" aria-current="page" href="../learn/index.html">Learn</a><a href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Learn</a><span class="sep">/</span><span class="here">Module 07</span></nav>
+    <details class="mobile-nav"><summary>Course modules</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html" aria-current="page"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></div></details>
+    <div class="learn-layout">
+      <aside class="learn-sidebar" aria-label="Course modules"><div class="side-group"><div class="side-title">Course plan</div><a class="side-link" href="index.html"><span class="sno">≡</span><span>All 100 lessons</span></a></div><div class="side-group"><div class="side-title">Modules</div><a class="side-module" data-module="1" data-lo="1" data-hi="10" href="module-01-orientation.html"><span class="sm-top"><span class="sm-no">01</span><span class="sm-name">Orientation &amp; First Contact</span></span><span class="sm-range">Lessons 1–10</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="2" data-lo="11" data-hi="20" href="module-02-reading-screens.html"><span class="sm-top"><span class="sm-no">02</span><span class="sm-name">Reading Every Screen</span></span><span class="sm-range">Lessons 11–20</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="3" data-lo="21" data-hi="30" href="module-03-manual-picking.html"><span class="sm-top"><span class="sm-no">03</span><span class="sm-name">Manual Picking &amp; the Selected Loop</span></span><span class="sm-range">Lessons 21–30</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="4" data-lo="31" data-hi="40" href="module-04-ai-suggestions.html"><span class="sm-top"><span class="sm-no">04</span><span class="sm-name">AI Suggestions</span></span><span class="sm-range">Lessons 31–40</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="5" data-lo="41" data-hi="50" href="module-05-installing-health.html"><span class="sm-top"><span class="sm-no">05</span><span class="sm-name">Installing &amp; Health Checks</span></span><span class="sm-range">Lessons 41–50</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="6" data-lo="51" data-hi="60" href="module-06-catalog-packs.html"><span class="sm-top"><span class="sm-no">06</span><span class="sm-name">Customizing the Catalog &amp; Packs</span></span><span class="sm-range">Lessons 51–60</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module active" data-module="7" data-lo="61" data-hi="70" href="module-07-sharing-backups.html" aria-current="page"><span class="sm-top"><span class="sm-no">07</span><span class="sm-name">Sharing, Importing &amp; Backups</span></span><span class="sm-range">Lessons 61–70</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="8" data-lo="71" data-hi="80" href="module-08-templates-api.html"><span class="sm-top"><span class="sm-no">08</span><span class="sm-name">Templates, Agents &amp; Web API</span></span><span class="sm-range">Lessons 71–80</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="9" data-lo="81" data-hi="90" href="module-09-workflows-troubleshooting.html"><span class="sm-top"><span class="sm-no">09</span><span class="sm-name">Power Workflows &amp; Troubleshooting</span></span><span class="sm-range">Lessons 81–90</span><span class="sm-bar"><i style="width:0%"></i></span></a><a class="side-module" data-module="10" data-lo="91" data-hi="100" href="module-10-capstone.html"><span class="sm-top"><span class="sm-no">10</span><span class="sm-name">Capstone &amp; Maintenance</span></span><span class="sm-range">Lessons 91–100</span><span class="sm-bar"><i style="width:0%"></i></span></a></div><div class="side-group"><div class="side-title">Go deeper</div><a class="side-link" href="../docs/index.html"><span class="sno">§</span><span>Documentation</span></a><a class="side-link" href="../index.html#simulator"><span class="sno">›</span><span>Live simulator</span></a><a class="side-link" href="../index.html#catalog"><span class="sno">⌕</span><span>Catalog · 91 tools</span></a></div><div class="side-foot">Progress is stored only in this browser (localStorage). Clearing site data resets it.<br><br>Every lesson has four parts: explanation, tutorial, how it works, checkpoint.</div></aside>
+      <div class="course-main">
+        <header class="module-banner">
+          <div class="mb-kicker"><span>Module 07 of 10</span><span>·</span><span>Lessons 61–70</span><span>·</span><span>10 lessons</span></div>
+          <h1>Sharing, Importing &amp; Backups</h1>
+          <p>Move setups between machines, import MCP configurations, and use backup, restore and reset without losing work.</p>
+          <div class="mb-meta"><span class="meta-chip"><b>Outcome</b> Export, import, back up, restore and reset the Vault confidently and safely.</span><span class="meta-chip">~60 min</span><span class="meta-chip">Explanation · Tutorial · How · Checkpoint</span></div>
+          <div class="module-progress">
+            <div class="progress-track"><i data-module-bar="7" style="width:0%"></i></div>
+            <span data-module-progress="7">0 / 10 complete</span>
+          </div>
+        </header>
+
+        <nav class="lesson-jump" aria-label="Lessons in this module"><a href="#lesson-61" title="Export setup (S12): what a portable setup contains">61</a><a href="#lesson-62" title="Import from text catalog files (S11)">62</a><a href="#lesson-63" title="Import an mcp.json file (S11 JSON branch)">63</a><a href="#lesson-64" title="Backup versus export: two archives, different jobs">64</a><a href="#lesson-65" title="Restore latest (S39 → 2): overwrite and its limits">65</a><a href="#lesson-66" title="Reset (S39 → 3, S40) and its guarded confirmation">66</a><a href="#lesson-67" title="Echoes of a setup: import limits and drift">67</a><a href="#lesson-68" title="Moving a setup between machines">68</a><a href="#lesson-69" title="Restore drills and the safe-change habit">69</a><a href="#lesson-70" title="Module 7 recap: plan a safe migration">70</a></nav>
+
+        <article class="lesson-article" id="lesson-61" data-lesson="61">
+  <header class="lesson-head">
+    <div class="lesson-num">61</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 61 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Export setup (S12): what a portable setup contains</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 61 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Export a setup in chat and list which files travel and which deliberately stay home.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>An export is a snapshot of your *instructions*, not your machine: the settings, master catalog, injected instruction files and expansion packs. That is everything needed to reproduce how your Vault thinks and what it offers. Installed binaries, downloaded repos, registry health state, session history and backups stay out.</p><p>The chat result prints the archive path relative to the vault home (<code>exports/&lt;file&gt;.zip</code>), while <code>vault.py</code>&#x27;s interactive export prints the full path. The timestamp is local time in <code>YYYYmmdd-HHMMSS</code>, so exporting twice within one second would target the same filename. Each expansion file goes into the zip under <code>expansions/&lt;filename&gt;.txt</code> (flat, even though the source lives in <code>expansions/expansion database/</code>), so unzipping it over a vault home puts packs beside the other files rather than inside the database folder.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From the Main Menu choose <code>6</code> (<code>Export / share setup</code>). Read <code>Exported: exports/unix-vault-&lt;timestamp&gt;.zip</code> and S01.</li><li>Open the zip (any archive tool) and list its top-level entries: <code>vault.json</code>, <code>plugins.txt</code>, <code>agent.md</code>, <code>rules.md</code>, <code>skill.md</code> and <code>expansions/&lt;file&gt;.txt</code> written flat.</li><li>Confirm what is missing: <code>plugins/database/*.json</code> (registry), <code>sessions/*.md</code>, <code>backups/</code>, <code>exports/</code> itself and <code>plugins/downloaded/</code> are not in an export.</li><li>Match the equivalent in the interactive CLI: Main Menu → <code>6</code> runs <code>export_setup()</code> and prints <code>Exported: &lt;full path&gt;</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>export_setup()</code> in <code>vault.py</code> opens <code>exports/unix-vault-&lt;stamp&gt;.zip</code> for writing and calls <code>zf.write(source, arcname)</code> for five fixed paths plus every <code>*.txt</code> under <code>expansion_dir()</code>. The web API has no export endpoint; <code>/api/vault/state</code> returns a JSON snapshot instead, so disk export remains a CLI/chat feature. No passwords, tokens or environment values ever enter the archive; <code>vault.json</code> stores settings and paths, not secrets.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Name the six kinds of content in an export zip, state the arcname used for expansions, and name two folders you will not find inside it.</div>
+    <button class="done-btn" type="button" data-done="61" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-62" data-lesson="62">
+  <header class="lesson-head">
+    <div class="lesson-num">62</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 62 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Import from text catalog files (S11)</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 62 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Predict how a non-JSON import is parsed, which entries are added and what output appears.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Import is additive and quiet. For any file whose suffix is not <code>.json</code>, the Vault reads it as UTF-8 with replacement characters for undecodable bytes and splits every line on <code>|</code>. Only lines with exactly five fields are considered; blank lines and <code>#</code> comments fail that length check and are ignored, which is harmless. Each accepted line becomes an entry with its id checked against the current catalog.</p><p>Existing ids are skipped rather than overwritten, so importing the same file twice safely adds nothing. Every field is trimmed with <code>strip()</code> before the five-field line becomes an entry, so spaces around a pipe are harmless. A successful import always prints <code>Imported &lt;N&gt; entries.</code> where N is the count actually appended — including zero. No per-line errors are shown, so validate afterwards.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Prepare a small text file, e.g. <code>imports/extra.txt</code> under the vault home, with two five-field lines: one new kebab-case id and one id that already exists in <code>plugins.txt</code>.</li><li>In chat choose <code>5</code> (<code>Import setup</code>), read <code>Path to file (plugins.txt, plugin list.txt, mcp.json):</code> and reply <code>imports/extra.txt</code> (quotes around a path are stripped).</li><li>Read <code>Imported 1 entries.</code> followed by blank and S01: only the new id was appended to <code>plugins.txt</code>. Run <code>python vault.py validate</code> to confirm the catalog stays clean.</li><li>Try an empty or comment-only file: expect <code>Imported 0 entries.</code>. Try a missing path: <code>File not found.</code> followed by blank and S01.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>import_setup()</code> in <code>vault.py</code> checks <code>path.exists()</code> first, then branches on <code>path.suffix == &#x27;.json&#x27;</code>. In the text branch it iterates <code>path.read_text(encoding=&#x27;utf-8&#x27;, errors=&#x27;replace&#x27;).splitlines()</code>, splits each line on <code>|</code>, trims each field with <code>strip()</code>, and appends only <code>len(parts) == 5</code> lines whose id <code>find()</code> has not seen. <code>append_catalog</code> also calls <code>sync_views()</code>, so the generated list files stay current. In chat, paths are resolved relative to the vault home. In the CLI interactive menu, <code>Path(raw.strip(&#x27;&quot;&#x27;))</code> is relative to your current shell directory.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>What does import do with an existing id, a malformed six-field line and a file that adds nothing? Give the exact result line for each case.</div>
+    <button class="done-btn" type="button" data-done="62" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-63" data-lesson="63">
+  <header class="lesson-head">
+    <div class="lesson-num">63</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 63 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Import an mcp.json file (S11 JSON branch)</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 63 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Map common MCP client configuration JSON into catalog entries and handle bad JSON.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The JSON branch targets the common MCP client format but accepts a bare object too. After parsing, it picks <code>data.get(&#x27;mcpServers&#x27;, data)</code> as the server map. For each key whose value is a dictionary and whose id is not already in the catalog, it creates an <code>mcp</code> entry: id and name are the key verbatim (no kebab-case normalization), type is <code>mcp</code>, and the description is <code>imported from &lt;filename&gt;</code>.</p><p>The source mapping is a short priority list: use <code>url</code> if present; otherwise join <code>command</code> with a space and the space-joined <code>args</code>; if neither gives anything, use the literal <code>imported</code>. Because no normalization happens, an invalid key may later be flagged by <code>validate</code> when the catalog is checked. Delete or fix bad lines manually rather than expecting the importer to clean them.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Create <code>imports/mcp.json</code> with a top-level <code>mcpServers</code> object holding one URL server (<code>{&quot;url&quot;:&quot;https://example.com/mcp&quot;}</code>) and one command server (<code>{&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;@scope/tool&quot;]}</code>).</li><li>In chat choose <code>5</code> and reply <code>imports/mcp.json</code>. Read <code>Imported 2 entries.</code>; open <code>plugins.txt</code> to see two new <code>mcp</code> lines with ids equal to the JSON keys verbatim, description <code>imported from mcp.json</code>.</li><li>Edit the file with a trailing comma or other invalid JSON and import again. Expect <code>Not valid JSON.</code> then blank and S01. Existing keys are skipped silently, returning <code>Imported 0 entries.</code>.</li><li>Confirm a top-level object without <code>mcpServers</code> is accepted as the server map, and entries whose values are not objects are skipped.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>import_setup()</code> checks <code>path.suffix == &#x27;.json&#x27;</code> (case-sensitive), catches <code>json.JSONDecodeError</code> and prints <code>Not valid JSON.</code>, then iterates <code>servers.items()</code>: <code>if find(name) or not isinstance(conf, dict): continue</code>; builds <code>args = &#x27; &#x27;.join(conf.get(&#x27;args&#x27;, []))</code>; <code>source = conf.get(&#x27;url&#x27;) or (conf.get(&#x27;command&#x27;, &#x27;&#x27;) + (&#x27; &#x27; + args if args else &#x27;&#x27;)) or &#x27;imported&#x27;</code>; appends <code>Entry(name, &#x27;mcp&#x27;, name, source, f&#x27;imported from {path.name}&#x27;)</code>. The host web API&#x27;s <code>/api/vault/import</code> uses a similar mapping. The CLI itself has no <code>import</code> subcommand; imports happen in the interactive menu, chat S11, or the web page.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>For <code>{&quot;mcpServers&quot;:{&quot;my-server&quot;:{&quot;command&quot;:&quot;uvx&quot;,&quot;args&quot;:[&quot;mcp-fetch&quot;]}}}</code>, write the resulting catalog line; then say what appears for a key with a string value and for a file ending in <code>.JSON</code>.</div>
+    <button class="done-btn" type="button" data-done="63" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-64" data-lesson="64">
+  <header class="lesson-head">
+    <div class="lesson-num">64</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 64 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Backup versus export: two archives, different jobs</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 64 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Decide whether a situation calls for Backup (S39 → 1) or Export (S12) and list the differing files.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>The two commands share their first layer — <code>vault.json</code>, <code>plugins.txt</code>, <code>agent.md</code>, <code>rules.md</code>, <code>skill.md</code> and every expansion text file — then diverge. A backup adds the registry JSON files so a restore brings back which plugins you installed, their enabled flags, key hints, timestamps and last health result. An export leaves the registry out so someone else&#x27;s machine does not inherit your installed-state assumptions.</p><p>Neither archive contains downloaded files, sessions, backups or previous exports. A backup is therefore a record of configuration and install metadata, not a disk image; after restoring on another machine you still run the installer or health checks to materialise folders and refresh health. Backups are cheap, so make one before risky catalog edits, resets or experiments.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Compare purposes: Export shares the catalog and instructions with someone else; Backup restores your vault, including what is installed and its health state.</li><li>From Settings choose <code>10</code> (<code>Backup / restore / reset</code>), then <code>1</code> (<code>Backup</code>). Read <code>Backup: backups/unix-vault-&lt;timestamp&gt;.zip</code> followed by blank and Settings.</li><li>Inspect the zip: it adds <code>plugins/database/&lt;id&gt;.json</code> for every installed entry to the same six core items an export carries. Unlike export, expansion files live at <code>expansions/&lt;file&gt;.txt</code> too, but registry entries live under <code>plugins/database/</code>.</li><li>Run <code>python vault.py backup</code> from the CLI. It prints only the full path of the new zip in <code>backups/</code>.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>cmd_backup()</code> writes <code>vault.json</code>, <code>plugins.txt</code>, <code>agent.md</code>, <code>rules.md</code>, <code>skill.md</code>, <code>expansions/*.txt</code> under <code>expansions/</code>, and <code>plugins/database/*.json</code> under <code>plugins/database/</code> into <code>backups/unix-vault-&lt;stamp&gt;.zip</code>. The web API <code>/api/vault/backup</code> calls the host engine&#x27;s backup, which follows the same shape. <code>export_setup()</code> skips the registry loop entirely. Both use the local clock for the timestamp and neither refuses to overwrite — two runs in the same second share a filename.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Name the one content category present in backups but absent from exports, and state two things neither archive contains.</div>
+    <button class="done-btn" type="button" data-done="64" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-65" data-lesson="65">
+  <header class="lesson-head">
+    <div class="lesson-num">65</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 65 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Restore latest (S39 → 2): overwrite and its limits</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 65 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Explain how restore chooses a file, what it overwrites, and what may still look wrong after it runs.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Restore always means the latest backup, not a picker. The Vault lists <code>backups/*.zip</code>, sorts the names and extracts the last one into the vault home, overwriting files with the same relative paths. Because backup names are timestamped <code>YYYYmmdd-HHMMSS</code>, lexical order matches creation order for ordinary use. The success line prints just the base filename, not the full path.</p><p>Restoration is overwrite-only. Files that exist now but were not in the archive — an extra expansion file created after the backup, an extra catalog id line appended later, a registry JSON for a plugin installed later — remain on disk. That means a restore is not a rollback to a pristine moment. Run <code>python vault.py validate</code> after restoring if you had added or removed catalog entries and packs in between; remove strays or re-import the matching catalog.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Make a backup, then change something visible: remove a catalog entry or clear an expansion&#x27;s rules.</li><li>From Settings → <code>10</code> choose <code>2</code> (<code>Restore latest</code>). Read <code>Restored &lt;file&gt;.zip</code> followed by blank and Settings.</li><li>Check your change is undone. In chat with no <code>backups/*.zip</code> files, choosing <code>2</code> prints <code>No backups.</code> instead, followed by a blank line and Settings (S16); return to the backup sub-menu with <code>10</code> to try again.</li><li>Create two backups with slightly different settings, then restore and note the newest filename wins because the listing is sorted by name and the last file is chosen.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The CLI&#x27;s interactive <code>settings()</code> choice 10 restores the newest archive (<code>backups = sorted((ROOT/&#x27;backups&#x27;).glob(&#x27;*.zip&#x27;))[-1]</code>), extracts it into <code>ROOT</code>, and prints <code>Restored &lt;name&gt;.zip</code>. Zip extraction restores paths relative to the vault root, including <code>plugins/database/&lt;id&gt;.json</code>. Note one quirk in this repository: <code>vault.py</code> writes expansion files into backups at <code>expansions/&lt;name&gt;.txt</code> while the live loader reads <code>expansions/expansion database/*.txt</code>. After restoring, check the live expansion list and move the files into <code>expansion database/</code> if packs seem missing.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>How does restore pick a backup, what does it overwrite, and why can <code>validate</code> complain right after a restore?</div>
+    <button class="done-btn" type="button" data-done="65" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-66" data-lesson="66">
+  <header class="lesson-head">
+    <div class="lesson-num">66</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 66 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Reset (S39 → 3, S40) and its guarded confirmation</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 66 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Use the two-step reset safely and name everything it clears and everything it leaves.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Reset is a factory wipe of installed state, not of your catalog or history. It empties the folders holding downloaded plugins, registry JSON and cached items, leaving the master catalog, expansion packs, instruction files and config in place. It also leaves every <code>sessions/*.md</code>, every <code>backups/*.zip</code> and every export alone, so you can reset and still resume a session outline or restore a backup.</p><p>The confirmation is case-sensitive: only the exact uppercase string <code>RESET</code> proceeds. That extra friction exists because reset deletes downloaded files and the registry; unlike toggling or removing one plugin, there is no per-item prompt. After a reset, Settings → 9 says <code>Nothing installed yet.</code>, and resume (option 2) still shows past session files but reinstalling their catalog ids starts fresh.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>From Settings → <code>10</code> choose <code>3</code> (<code>Reset</code>). Read S40: <code>Type RESET to delete downloaded plugins, registry and cache:</code>.</li><li>First type <code>reset</code> in lowercase or anything else. Read <code>Cancelled.</code> followed by blank and Settings; nothing changed.</li><li>Choose <code>10</code> → <code>3</code> again and reply exactly <code>RESET</code>. Read <code>Reset done.</code> followed by blank and Settings.</li><li>Inspect the folders: <code>plugins/downloaded/</code>, <code>plugins/database/</code> and <code>plugins/cache/</code> are now empty; <code>plugins.txt</code>, expansions, sessions, backups, exports and instruction files are untouched.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In <code>vault.py settings()</code> the reset branch clears each of the three directories by removing and recreating them (<code>downloaded</code>, <code>database</code>, <code>cache</code>) and then shows S16. The chat S39 sub-menu routes choice 3 to S40, whose state machine accepts only the exact text <code>RESET</code>; any other reply produces <code>Cancelled.</code>. The web API&#x27;s <code>POST /api/vault/reset</code> mirrors this guard: it returns HTTP 400 unless the JSON body has <code>confirm: &#x27;RESET&#x27;</code>.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>List the three folders reset empties, the two things it preserves that people often fear losing, and the exact reply needed to confirm.</div>
+    <button class="done-btn" type="button" data-done="66" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-67" data-lesson="67">
+  <header class="lesson-head">
+    <div class="lesson-num">67</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 67 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Echoes of a setup: import limits and drift</h2>
+      <div class="lesson-meta"><span class="meta-chip">8 min</span><span class="meta-chip">Lesson 67 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Spot drift after importing or restoring by tracing duplicates, stale registry entries and unsynced views.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Imports only add. They never update an existing id, never delete entries and never touch installed folders or the registry. Restores overwrite by path but never delete paths absent from the archive. Both properties are safe by default — they never silently destroy current work — but they create drift if you assume the operation replaced the whole world.</p><p>Drift shows up in predictable places. An imported JSON with a non-kebab or duplicate-case key appears in <code>plugins.txt</code> and <code>validate</code> flags the id pattern. An expansion file restored from backup can reference an id whose catalog line was removed afterwards. A registry file can describe an installed plugin no longer in the catalog. Reading the three validation checks — catalog syntax, registry ids in catalog, expansion ids in catalog — tells you exactly which file to edit.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Import a <code>mcp.json</code> whose key already exists. It is skipped silently; the count says <code>Imported 0 entries.</code>. Catalog line, registry and installed folder stay as they were.</li><li>Restore an older backup over a catalog where you removed <code>taste-skill</code>. The old <code>plugins.txt</code> comes back, but expansion files or registry files added later may remain.</li><li>Run <code>python vault.py validate</code> and <code>python vault.py sync</code>. Note which problems validation reports and that syncing views fixes the per-type list text, not the data conflicts themselves.</li><li>Decide a rule for yourself: after any import or restore, always run validate before installing anything.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>validate()</code> combines <code>parse_catalog()</code> errors with two loops: every <code>meta</code> in <code>load_metas()</code> must resolve through <code>find(meta[&#x27;id&#x27;])</code>, and every id in <code>expansions()</code> must resolve too. <code>append_catalog</code> appends the line and its call to <code>sync_views()</code> rewrites the three list files from the current catalog; <code>validate()</code> never edits anything. The web host engine exposes <code>add_entry</code> errors (<code>id must be kebab-case</code>, <code>type must be one of (&#x27;skill&#x27;, &#x27;mcp&#x27;, &#x27;plugin&#x27;, &#x27;agent&#x27;)</code>, <code>id already exists</code>) as HTTP 400 responses for API callers, whereas the local text importer is more permissive (it appends any five-field line with a new id, even a malformed or unknown-type one).</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Name three concrete sources of drift after imports or restores, say which single CLI check detects catalog/registry/expansion inconsistency, and state what <code>sync</code> does and does not repair.</div>
+    <button class="done-btn" type="button" data-done="67" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-68" data-lesson="68">
+  <header class="lesson-head">
+    <div class="lesson-num">68</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 68 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Moving a setup between machines</h2>
+      <div class="lesson-meta"><span class="meta-chip">5 min</span><span class="meta-chip">Lesson 68 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Write an end-to-end transfer recipe using export, import or restore, install and health check.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>Moving a Vault is a configuration transfer followed by a local rebuild. The export carries your catalog, instructions, config and packs, which is the part worth versioning. Installing is machine-specific because binary availability, Node or Python runtimes, network access and environment variables differ from one computer to another. That is why health is checked after install rather than trusted from an old archive.</p><p>Whether you unzip the export or a backup by hand, remember that its expansion entries sit at <code>expansions/&lt;file&gt;.txt</code> while the live loader reads <code>expansions/expansion database/*.txt</code>. Inspect the destination after unzipping and move the pack files into <code>expansion database/</code> if they are not already there. Prefer reading <code>vault.py</code> or using the interactive restore in place over manual unzipping elsewhere.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>On the old machine: export with Main Menu → <code>6</code> (portable setup) and, separately, run <code>python vault.py backup</code> if you also want registry metadata.</li><li>On the new machine with Unix Vault installed: copy the export, then either unzip it over the new vault home or import <code>plugins.txt</code> through chat <code>5</code> (or copy the catalog and expansion files individually).</li><li>Run <code>python vault.py validate</code> and <code>python vault.py sync</code>, then install: <code>python vault.py install all</code> (or pick ids). Re-check health with <code>python vault.py connect all</code>.</li><li>Note what did NOT transfer: downloaded tool files, environment-variable key values, browser-stored course progress and sessions. Set API keys fresh from environment instructions, and never copy secret values into catalog files.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>In the repository, <code>export_setup()</code> writes <code>expansions/&lt;name&gt;.txt</code> while <code>expansion_dir()</code> points at <code>ROOT / &#x27;expansions&#x27; / &#x27;expansion database&#x27;</code>. That mismatch matters when hand-extracting an export or backup: put pack files back under <code>expansions/expansion database/</code> so <code>expansion_infos()</code> finds them. <code>install all</code> installs every catalog entry&#x27;s tool; <code>connect all</code> runs health checks. Host secrets stay in environment variables, so the new machine must define them itself.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Give a five-step transfer checklist, mention the expansion-folder path caveat, and name two categories of state that never travel inside the archive.</div>
+    <button class="done-btn" type="button" data-done="68" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-69" data-lesson="69">
+  <header class="lesson-head">
+    <div class="lesson-num">69</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 69 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Restore drills and the safe-change habit</h2>
+      <div class="lesson-meta"><span class="meta-chip">6 min</span><span class="meta-chip">Lesson 69 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Run a backup → change → restore drill and describe when export, backup or reset is the right tool.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>A restore drill is worth doing once while nothing is broken. It teaches three facts better than reading: restore is newest-only, restore overwrites rather than cleans, and registry state comes back with a backup but not an export. After the drill you know how far back your latest backup is and what an unreviewed later file can leave behind.</p><p>Keep the tools separate in your head. Export = portable instructions. Backup = restore point including installed metadata. Reset = empty installed/downloaded/registry/cache under a typed confirmation. Sync = regenerate per-type list files from <code>plugins.txt</code>. Validate = read-only cross-check. None of them is a version-control system, so for edits that matter, commit the text files in git as well; the repository itself is the most reviewable history.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Take a baseline backup. Note the newest file in <code>backups/</code> and its timestamp.</li><li>Make a visible but harmless change: add a temporary catalog entry or clear all rules from one expansion via chat Settings → 2 → 5.</li><li>Restore latest (Settings → 10 → 2). Confirm the changed file returned to its backed-up content. Run <code>python vault.py validate</code> and remove any extra files created after the backup if validation flags them.</li><li>Match each goal: share your setup (export), undo a bad edit across catalog/registry (backup/restore), wipe installed state (reset), rebuild the picker text after manual catalog edits (sync).</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p><code>cmd_backup()</code> and the restore branch inside <code>settings()</code> (choice 10 → 2; standalone <code>vault.py</code> has no separate <code>restore_latest</code> helper) both target the vault root from <code>ROOT = Path(__file__).resolve().parent</code>, not your shell&#x27;s current directory. Restore picks the newest archive with <code>sorted(glob(&#x27;*.zip&#x27;))[-1]</code>; the host app engine wraps the same step as <code>Vault.restore_latest()</code>. <code>validate()</code> returns exit code 1 on problems, which CI uses. The site&#x27;s course progress lives only in browser <code>localStorage</code> under <code>unix-vault-course-v1</code>, so it moves neither with exports nor backups.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Explain the difference between restoring and resetting in two sentences, then name the command you run after a restore to confirm files agree.</div>
+    <button class="done-btn" type="button" data-done="69" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article><article class="lesson-article" id="lesson-70" data-lesson="70">
+  <header class="lesson-head">
+    <div class="lesson-num">70</div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-kicker">Lesson 70 · Module 07 · Sharing, Importing &amp; Backups</div>
+      <h2 class="lesson-title">Module 7 recap: plan a safe migration</h2>
+      <div class="lesson-meta"><span class="meta-chip">7 min</span><span class="meta-chip">Lesson 70 of 100</span><span class="meta-chip">4 parts</span><span class="meta-chip">Beginner-friendly</span></div>
+    </div>
+  </header>
+  <div class="lesson-goal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><b>Goal</b>Produce a short written migration plan that names commands, archives, risks and checks.</div></div>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Explanation</h3>
+    <p>You now have the full data-movement story. Catalog and packs are text; registry and health are per-machine JSON; exported and backed-up zips package different slices of that state; restore prefers the newest backup and never deletes extra files; reset carefully clears only the installed side. A good migration plan uses export for portability, backup for a local safety net, and validation plus health checks at every handoff.</p><p>What remains is scale and extension: turning scripts and templates into new tools, understanding the host web app&#x27;s <code>/vault</code> route and JSON API, hardening your workflow, and finally building the capstone project. The habits you practised here — read the file, run validate, keep secrets in the environment, prefer reversible steps — carry directly into those modules.</p>
+  </section>
+  <section class="lesson-section">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Tutorial</h3>
+    <ol class="tut-steps"><li>Scenario: you have 14 installed plugins across two machines. List what you will export, what you will back up and in which order.</li><li>Write the destination steps: validate, sync, set needed environment variables, install, connect. Say why keys are not in the archive.</li><li>Name two drift risks from restore/import and the check that catches each, including the expansion folder caveat.</li><li>Check your plan against the actual CLI help: <code>python vault.py --help</code> lists validate, sync, backup, list, add, remove, install, connect, new and menu.</li></ol>
+  </section>
+  <section class="lesson-section how-box">
+    <h3 class="ls-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>How it works</h3>
+    <p>The host app copy in <code>integration/</code> has its own <code>modules/unix_vault.py</code> and <code>routes/vault_api.py</code>; its <code>state()</code> reports home, catalog count by type, installed registry, expansions and listing limit. <code>tests/vault_engine.py</code> and <code>tests/vault_api.py</code> exercise the host engine and routes against temporary homes. For local daily use, <code>vault.py</code> is the self-contained reference. Both engines use Python&#x27;s standard library only (the Flask route tests need the host app&#x27;s dependencies), so <code>python -X utf8 vault.py --help</code> runs without installing anything.</p>
+  </section>
+  <div class="lesson-check">
+    <div class="lc-text"><b>Checkpoint</b>Present your migration plan in six numbered steps with one verification after each transfer and one sentence naming a state category that must be recreated on the destination.</div>
+    <button class="done-btn" type="button" data-done="70" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mark done</span></button>
+  </div>
+</article>
+
+        <nav class="module-pager" aria-label="Module pages"><a class="pager-link prev" href="module-06-catalog-packs.html"><span class="dir">← Module 06</span><span class="pt">Customizing the Catalog &amp; Packs</span></a><a class="pager-link next" href="module-08-templates-api.html"><span class="dir">Module 08 →</span><span class="pt">Templates, Agents &amp; Web API</span></a></nav>
+        <div class="lesson-to-top"><a class="link-btn" href="#top">↑ Back to module top</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

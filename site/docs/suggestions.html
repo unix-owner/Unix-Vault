@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI suggestions · Unix Vault</title>
+<meta name="description" content="There is no hidden model call in the ranker. Suggestions are a deterministic, explainable mirror of vault.py&#x27;s suggest(): tokenise, stop-word filter, whole-word match, sort, fall back to six defaults, then apply binding expansion rules.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="AI suggestions · Unix Vault">
+<meta property="og:description" content="There is no hidden model call in the ranker. Suggestions are a deterministic, explainable mirror of vault.py&#x27;s suggest(): tokenise, stop-word filter, whole-word match, sort, fall back to six defaults, then apply binding expansion rules.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">AI suggestions</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link active" href="suggestions.html" aria-current="page"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link" href="installation.html"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link active" href="suggestions.html" aria-current="page"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Core concepts · 03</span>
+            <h1>How AI suggestions rank the catalog</h1>
+            <p class="lede">There is no hidden model call in the ranker. Suggestions are a deterministic, explainable mirror of vault.py&#x27;s suggest(): tokenise, stop-word filter, whole-word match, sort, fall back to six defaults, then apply binding expansion rules.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>9 min</b> read</span>
+              <span class="meta-chip">6 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="the-algorithm-in-seven-steps">The algorithm in seven steps<a class="anchor" href="#the-algorithm-in-seven-steps" aria-label="Link to this section">#</a></h2><ol><li><strong>Tokenise.</strong> Lowercase the description and pull out every alphanumeric run with a regex (<code>[a-z0-9]+</code>).</li><li><strong>Filter.</strong> Keep words longer than two characters that are not in the 59-word stop list. Deduplicate; order matters only for display.</li><li><strong>Score.</strong> For each of the 91 catalog entries, build the lowercase haystack <code>name + description + type + source</code>. Add 1 for each query word that occurs there as a whole word (<code>\bword\b</code>).</li><li><strong>Rank.</strong> Sort entries with at least one hit by score descending, then by display name A→Z. Take at most <strong>6</strong>.</li><li><strong>Fallback.</strong> If nothing scored, use the six popular defaults: <code>taste-skill</code>, <code>superpowers</code>, <code>context7</code>, <code>playwright-mcp</code>, <code>repomix</code>, <code>planning-with-files</code>.</li><li><strong>Bind expansions.</strong> Walk expansion files sorted by name. When an expansion's ids intersect the <em>current</em> picks, that pack is in effect and its rules are binding. For each rule (lowercased), scan the catalog and append any not-yet-picked entry whose lowercased <code>Name</code> or <code>id</code> appears as a substring of the rule. Appended entries join the picks immediately, so they count for the next rule and the next expansion.</li><li><strong>Display.</strong> Both the suggestion lines and the <code>Selected:</code> block show <em>all</em> picks in picks order, numbered from 1. A pick with matched words gets <code>matches: …</code>; one without (a fallback or a rule-pulled extra) shows <code>popular default</code>.</li></ol><div class="callout callout--info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><b>Deterministic by design.</b> The same description always produces the same picks. That makes the chat protocol testable: the exact expected S05 text can be computed from <code>vault.py suggest()</code>.</div></div><h2 id="stop-words">Stop words<a class="anchor" href="#stop-words" aria-label="Link to this section">#</a></h2><p>The full stop list has 59 words: common verbs, pronouns, prepositions and filler adjectives. They are skipped before scoring, so a prompt like “make me a cool website with good design” leaves only <code>website</code> and <code>design</code> (single letters and two-letter words are dropped before the stop list runs).</p><pre><code>about all also and any are best better but can cool for from good had has have here
+how into its just like make makes more need needs nice not our really should some
+than that the their them then there they this use using very want was were what when
+which who why will with would you your</code></pre><h2 id="reading-a-suggestion-line">Reading a suggestion line<a class="anchor" href="#reading-a-suggestion-line" aria-label="Link to this section">#</a></h2><p>Real output for <em>“art direction for a polished website”</em>:</p><pre><code>Based on your project, I suggest:
+
+ 1.) TasteSkill · skill · art direction + real imagery + browser check at 1440/768/390 · matches: art, direction
+ 2.) Playwright MCP · mcp · real browser control via accessibility snapshots · popular default
+ 3.) Pi · agent · minimal extensible harness · popular default</code></pre><div class="table-scroll"><table><thead><tr><th>Part</th><th>Rule</th></tr></thead><tbody><tr><td>Number</td><td>Starts at 1 and runs in suggestion order.</td></tr><tr><td>Name · type · description</td><td>Verbatim from the catalog.</td></tr><tr><td><code>matches: …</code></td><td>The pick's matched query words, at most 3, in the order they appear in the description, joined by <code>, </code>.</td></tr><tr><td><code>popular default</code></td><td>Shown when a pick has no matched word — fallback picks, and rule-pulled extras that did not match a query word.</td></tr><tr><td>Expansion block</td><td>One <code> - [Expansion name] rule text</code> line for <em>every</em> rule of <em>every</em> expansion, in expansion file order then rule order, at most 8 lines. The whole block is omitted when no expansion has a rule.</td></tr></tbody></table></div><h2 id="writing-a-description-that-scores-well">Writing a description that scores well<a class="anchor" href="#writing-a-description-that-scores-well" aria-label="Link to this section">#</a></h2><p>The ranker matches words, not intent. Use concrete domain nouns that also appear in catalog descriptions and names.</p><div class="table-scroll"><table><thead><tr><th>Goal</th><th>Words that pull relevant entries</th></tr></thead><tbody><tr><td>Web UI / frontend</td><td><code>design</code>, <code>browser</code>, <code>guidelines</code>, <code>figma</code>, <code>interface</code>, <code>motion</code>, <code>a11y</code></td></tr><tr><td>Memory for agents</td><td><code>memory</code>, <code>persistent</code>, <code>notes</code>, <code>knowledge</code>, <code>markdown</code></td></tr><tr><td>Research</td><td><code>web</code>, <code>search</code>, <code>scrape</code>, <code>crawl</code>, <code>research</code>, <code>extraction</code></td></tr><tr><td>3D / games</td><td><code>blender</code>, <code>renders</code>, <code>roblox</code>, <code>unity</code>, <code>unreal</code>, <code>godot</code>, <code>textures</code>, <code>rigging</code>, <code>meshy</code>, <code>scene</code>, <code>materials</code>, <code>model</code></td></tr><tr><td>Repo understanding</td><td><code>repo</code>, <code>codebase</code>, <code>graph</code>, <code>symbol</code>, <code>prompt</code>, <code>context</code></td></tr></tbody></table></div><div class="callout callout--info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><b>Two-letter words never score.</b> The filter keeps only words longer than two characters, so <code>3d</code>, <code>ui</code>, <code>ux</code>, <code>me</code> and <code>it</code> are always dropped before scoring. Write <code>blender</code> or <code>renders</code>, not <code>3d</code>. Matching is also whole-word: <code>render</code> does not match <code>renders</code>, and <code>css</code> happens to match no catalog line.</div></div><h2 id="worked-example">Worked example<a class="anchor" href="#worked-example" aria-label="Link to this section">#</a></h2><p>Description: <em>“A dark-themed portfolio site for a 3D artist, with Blender renders and a contact form.”</em></p><ul><li>Tokens after filtering: <code>dark</code>, <code>themed</code>, <code>portfolio</code>, <code>site</code>, <code>artist</code>, <code>blender</code>, <code>renders</code>, <code>contact</code>, <code>form</code>. The token <code>3d</code> is dropped because it is only two characters; so are <em>a</em>, and the stop words <em>for</em>, <em>with</em>, <em>and</em>.</li><li>Only <code>blender</code> and <code>renders</code> hit anything in the catalog: <strong>Blender MCP</strong> matches both (score 2) and is the only scored pick. Matching is whole-word, so <code>render</code> would not match <code>renders</code>, and <code>themed</code> does not match <code>theme</code>.</li><li>Now expansion bindings run on that one pick. Game &amp; 3D Builder intersects it (<code>blender-mcp</code>), so its rules are binding. Its first rule contains “Un<em>rea</em>l”, which matches the id <code>rea</code>, pulling in <strong>Rea</strong>; its second rule names “Meshy 3D”, pulling in <strong>Meshy 3D</strong>. AI Design Studio is <em>not</em> in effect. Both extras join the picks and show <code>popular default</code> because they matched no query word.</li><li>The <strong>Expansion rules in effect (follow them):</strong> block always lists all four shipped rules, in expansion order, whether or not a pack was touched.</li><li>The final picks are <strong>Blender MCP</strong>, <strong>Rea</strong> and <strong>Meshy 3D</strong>. The <strong>Selected</strong> block is that same list, numbered from 1, without <code>✅</code> or reason suffixes.</li></ul><div class="callout callout--warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><b>Rules can add picks — and match substrings.</b> Matching is literal: an entry is pulled in when its lowercased name or id appears anywhere in a rule. That is why the fallback six become seven (the AI Design Studio rule's word “picked” contains the id <code>pi</code>), and why a Blender pick can pull in <code>rea</code> via “Unreal”. The suggestion and Selected lists both include these extras and number them from 1.</div></div><h2 id="try-it-yourself">Try it yourself<a class="anchor" href="#try-it-yourself" aria-label="Link to this section">#</a></h2><p>Run the ranker from the vault folder:</p><pre><code>python -c &quot;import vault; picks = vault.suggest(&#x27;persistent memory for coding agents&#x27;); [print(&#x27; -&#x27;, e.id, &#x27;|&#x27;, e.name) for e in picks]&quot;</code></pre><p>The returned list is the final picks in order (including any rule extras); <code>suggest()</code> returns entries only, so the <code>matches:</code> / <code>popular default</code> labels are added by the chat contract and the site simulator. Compare the ids with a real S05 — they should match entry for entry.</p></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="picker.html"><span class="dir">← Previous</span><span class="pt">Picker &amp; Selected loop</span></a><a class="pager-link next" href="catalog.html"><span class="dir">Next →</span><span class="pt">Catalog format</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#the-algorithm-in-seven-steps">The algorithm in seven steps</a><a href="#stop-words">Stop words</a><a href="#reading-a-suggestion-line">Reading a suggestion line</a><a href="#writing-a-description-that-scores-well">Writing a description that scores well</a><a href="#worked-example">Worked example</a><a href="#try-it-yourself">Try it yourself</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · Unix Vault</title>
+<meta name="description" content="Unix Vault is a folder, not a service. Get the repo, confirm the files, decide how you want to open it — in chat, in a terminal, or in the web app — and run one validation command.">
+<meta name="theme-color" content="#081014">
+<meta property="og:title" content="Installation · Unix Vault">
+<meta property="og:description" content="Unix Vault is a folder, not a service. Get the repo, confirm the files, decide how you want to open it — in chat, in a terminal, or in the web app — and run one validation command.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="../index.html" aria-label="Unix Vault home">
+      <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+      <span class="brand-name">Unix Vault</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a><a href="../index.html#features">Features</a><a href="../index.html#simulator">Simulator</a><a href="../index.html#catalog">Catalog</a><a href="../learn/index.html">Learn</a><a class="active" aria-current="page" href="../docs/index.html">Docs</a><a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener" aria-label="Unix Vault on GitHub" title="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm btn--nav" href="../index.html#simulator">Open the vault <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Docs</a><span class="sep">/</span><span class="here">Installation</span></nav>
+    <details class="mobile-nav"><summary>Documentation menu</summary><div class="mobile-nav-body"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link active" href="installation.html" aria-current="page"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></div></details>
+    <div class="shell-layout">
+      <aside class="shell-sidebar" aria-label="Documentation navigation"><div class="side-group"><div class="side-title">Start here</div><a class="side-link" href="index.html"><span class="sno">01</span><span>Overview</span></a><a class="side-link active" href="installation.html" aria-current="page"><span class="sno">02</span><span>Installation</span></a><a class="side-link" href="quickstart.html"><span class="sno">03</span><span>Quickstart</span></a><a class="side-link" href="chat-protocol.html"><span class="sno">04</span><span>Chat protocol</span></a></div><div class="side-group"><div class="side-title">How it works</div><a class="side-link" href="how-it-works.html"><span class="sno">05</span><span>How it works</span></a><a class="side-link" href="picker.html"><span class="sno">06</span><span>Picker &amp; Selected loop</span></a><a class="side-link" href="suggestions.html"><span class="sno">07</span><span>AI suggestions</span></a><a class="side-link" href="catalog.html"><span class="sno">08</span><span>Catalog format</span></a><a class="side-link" href="sessions.html"><span class="sno">09</span><span>Install &amp; sessions</span></a></div><div class="side-group"><div class="side-title">Customize</div><a class="side-link" href="expansions.html"><span class="sno">10</span><span>Expansions</span></a><a class="side-link" href="settings.html"><span class="sno">11</span><span>Settings reference</span></a><a class="side-link" href="api-keys.html"><span class="sno">12</span><span>API keys</span></a></div><div class="side-group"><div class="side-title">Share & run</div><a class="side-link" href="import-export.html"><span class="sno">13</span><span>Import &amp; export</span></a><a class="side-link" href="cli.html"><span class="sno">14</span><span>CLI reference</span></a><a class="side-link" href="web-app.html"><span class="sno">15</span><span>Web app &amp; API</span></a><a class="side-link" href="advanced.html"><span class="sno">16</span><span>Advanced guide</span></a></div><div class="side-group"><div class="side-title">Reference</div><a class="side-link" href="screens.html"><span class="sno">17</span><span>Screen reference</span></a><a class="side-link" href="cheatsheet.html"><span class="sno">18</span><span>Cheat sheet</span></a><a class="side-link" href="troubleshooting.html"><span class="sno">19</span><span>Troubleshooting</span></a><a class="side-link" href="docs-faq.html"><span class="sno">20</span><span>Doc FAQ</span></a></div><div class="side-foot">Learning the Vault? Follow the <a href="../learn/index.html">100-lesson course</a> or <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">star the repo</a>.<br><br><code>python vault.py validate</code></div></aside>
+      <div class="doc-layout">
+        <article class="doc-main">
+          <header class="doc-hero">
+            <span class="eyebrow"><span class="dot"></span> Start here · 01</span>
+            <h1>Installation and first launch</h1>
+            <p class="lede">Unix Vault is a folder, not a service. Get the repo, confirm the files, decide how you want to open it — in chat, in a terminal, or in the web app — and run one validation command.</p>
+            <div class="doc-meta">
+              <span class="meta-chip"><b>6 min</b> read</span>
+              <span class="meta-chip">9 sections</span>
+              <span class="meta-chip">Updated Dec 2026</span>
+              <span class="meta-chip">Unix Vault docs</span>
+            </div>
+          </header>
+          <div class="prose"><h2 id="get-the-files">Get the files<a class="anchor" href="#get-the-files" aria-label="Link to this section">#</a></h2><p>Clone the repository or download the ZIP from GitHub and extract it to a folder you can remember.</p><pre><code>git clone https://github.com/larppear67-alt/Unix-Vault.git
+cd Unix-Vault</code></pre><p>The default location expected by the web app fallback is <code>~/Downloads/Unix Vault</code>. The repo works from any folder; set <code>UNIX_VAULT_HOME</code> if the web app should use a different one.</p><pre><code><span class="c"># Windows PowerShell — point the web app at a custom folder</span>
+setx UNIX_VAULT_HOME &quot;D:\Tools\Unix Vault&quot;
+<span class="c">
+# macOS / Linux</span>
+export UNIX_VAULT_HOME=&quot;$HOME/tools/unix-vault&quot;</code></pre><h2 id="check-what-you-have">Check what you have<a class="anchor" href="#check-what-you-have" aria-label="Link to this section">#</a></h2><p>These are the files that matter before your first launch:</p><div class="table-scroll"><table><thead><tr><th>Path</th><th>Why it matters</th></tr></thead><tbody><tr><td><code>plugins.txt</code></td><td>The master catalog. Every picker line and suggestion comes from here.</td></tr><tr><td><code>vault.py</code></td><td>The installer, CLI and terminal menu. Standard library only.</td></tr><tr><td><code>agent.md</code></td><td>The strict S01–S40 chat protocol — the AI reads this.</td></tr><tr><td><code>rules.md</code> / <code>skill.md</code></td><td>Binding rules and the injectable skill card.</td></tr><tr><td><code>expansions/expansion database/</code></td><td>The two shipped packs: AI Design Studio and Game &amp; 3D Builder.</td></tr><tr><td><code>vault.json</code></td><td>Configuration: paths, catalogs, version, name.</td></tr></tbody></table></div><h2 id="verify-the-installation">Verify the installation<a class="anchor" href="#verify-the-installation" aria-label="Link to this section">#</a></h2><p>From the Unix Vault folder, run the validator. It checks catalog ids, types, duplicates, registry entries and expansion ids in one pass.</p><pre><code>python vault.py validate</code></pre><pre><code>Validation: OK (91 entries)</code></pre><div class="callout callout--tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><div><b>You should see 91 entries.</b> If the count differs, you may have added, removed or imported entries — that is normal. Only <code>problem(s)</code> lines mean something is wrong. See <a href="troubleshooting.html">Troubleshooting</a>.</div></div><h2 id="choose-how-to-open-it">Choose how to open it<a class="anchor" href="#choose-how-to-open-it" aria-label="Link to this section">#</a></h2><h3 id="h-option-a-chat-recommended">Option A — Chat (recommended)</h3><p>Make sure your AI session has loaded <code>agent.md</code>, <code>rules.md</code> and <code>skill.md</code>, then type:</p><pre><code>AUV</code></pre><p>The assistant should answer with the S01 Main Menu starting <code>🧰 Unix Vault activated.</code> — never a terminal command. If it does not, paste the three files into its context or re-read the <a href="chat-protocol.html">chat protocol</a>.</p><h3 id="h-option-b-terminal">Option B — Terminal</h3><pre><code>python vault.py            # opens the interactive 1-10 menu</code></pre><h3 id="h-option-c-web-app">Option C — Web app</h3><p>Serve the app that bundles the <code>integration/</code> folder and open <code>/vault</code>. The page resolves its home folder in this order: <code>UNIX_VAULT_HOME</code> → <code>DATA_DIR/vault</code> (when <code>DATA_DIR</code> is set) → <code>~/Downloads/Unix Vault</code> → <code>DATA_DIR/vault</code>.</p><h2 id="optional-keep-installs-out-of-your-real-vault">Optional: keep installs out of your real vault<a class="anchor" href="#optional-keep-installs-out-of-your-real-vault" aria-label="Link to this section">#</a></h2><p>When you experiment with installs, imports, backups or resets, use a disposable copy of the folder. For the web app, point <code>UNIX_VAULT_HOME</code> at the copy. The CLI always uses the folder that contains <code>vault.py</code>, so copy the folder and run <code>python vault.py</code> from inside the copy for a terminal sandbox.</p><pre><code><span class="c"># Windows: clone a disposable test home</span>
+xcopy /E /I &quot;C:\Users\you\Downloads\Unix Vault&quot; &quot;%TEMP%\vault-test-home&quot;</code></pre><h2 id="what-happens-on-first-use">What happens on first use<a class="anchor" href="#what-happens-on-first-use" aria-label="Link to this section">#</a></h2><ul><li>Folders such as <code>plugins/downloaded/</code>, <code>plugins/database/</code>, <code>plugins/cache/</code>, <code>sessions/</code>, <code>backups/</code> and <code>exports/</code> are created when needed.</li><li>Installing a GitHub entry needs <code>git</code> on <code>PATH</code>. Command-sourced MCPs are recorded, not executed; health-checks look for the executable on <code>PATH</code>.</li><li>Nothing is downloaded or installed until you choose <code>1.) Let's start working!</code>.</li></ul></div>
+          <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="index.html"><span class="dir">← Previous</span><span class="pt">Overview</span></a><a class="pager-link next" href="quickstart.html"><span class="dir">Next →</span><span class="pt">Quickstart</span></a></nav>
+        </article>
+        <aside class="doc-toc" aria-label="On this page">
+          <h4>On this page</h4>
+          <a href="#get-the-files">Get the files</a><a href="#check-what-you-have">Check what you have</a><a href="#verify-the-installation">Verify the installation</a><a href="#choose-how-to-open-it">Choose how to open it</a><a href="#optional-keep-installs-out-of-your-real-vault">Optional: keep installs out of your real vault</a><a href="#what-happens-on-first-use">What happens on first use</a><a href="#h-option-a-chat-recommended" class="toc-sub">Option A — Chat (recommended)</a><a href="#h-option-b-terminal" class="toc-sub">Option B — Terminal</a><a href="#h-option-c-web-app" class="toc-sub">Option C — Web app</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="Unix Vault home">
+          <img class="brand-mark" src="../assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">Unix Vault</span>
+        </a>
+        <p>A local-first, open-source vault for AI tooling — MCP servers, skills, plugins and agents, organised by a strict chat protocol, a stdlib Python installer and plain text files.</p>
+        <div class="footer-tagline">AI TOOLING, SEALED. · MIT LICENSED</div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#simulator">Live simulator</a>
+        <a href="../index.html#catalog">Catalog · 91 tools</a>
+        <a href="../learn/index.html">100-lesson course</a>
+        <a href="../index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/quickstart.html">Quickstart</a>
+        <a href="../docs/chat-protocol.html">Chat protocol</a>
+        <a href="../docs/how-it-works.html">How it works</a>
+        <a href="../docs/cli.html">CLI reference</a>
+        <a href="../docs/cheatsheet.html">Cheat sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/larppear67-alt/Unix-Vault" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/issues" target="_blank" rel="noopener">Issues &amp; ideas ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/agent.md" target="_blank" rel="noopener">agent.md ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
+        <a href="https://github.com/larppear67-alt/Unix-Vault/blob/main/LICENSE" target="_blank" rel="noopener">MIT License ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Unix Vault · Open source under the MIT License.</span>
+      <div class="right">
+        <span>Made with plain HTML, CSS &amp; JavaScript — zero dependencies.</span>
+        <span>Visual direction inspired by the BioForge shot on Dribbble.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class=""><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

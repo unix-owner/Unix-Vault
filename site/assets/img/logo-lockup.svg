@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" role="img" aria-label="Unix Vault">
+  <defs>
+    <linearGradient id="lock-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3d44"/>
+      <stop offset="1" stop-color="#0e171b"/>
+    </linearGradient>
+    <linearGradient id="lock-v" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb27d"/>
+      <stop offset="1" stop-color="#ef6f2e"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="26" width="98" height="98" rx="28" fill="url(#lock-tile)" stroke="#cfe4e7" stroke-opacity=".22" stroke-width="1.5"/>
+  <path d="M57 38 90.5 57v38L57 114 23.5 95V57L57 38Z" fill="none" stroke="#d8e7ea" stroke-opacity=".92" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M43 58 57 86 71 58" fill="none" stroke="url(#lock-v)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90.5" cy="57" r="4.6" fill="#7fe3d2" stroke="#0e171b" stroke-width="1.6"/>
+  <text x="132" y="84" font-family="'Space Grotesk', 'Segoe UI', sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5" fill="#f2f7f7">Unix Vault</text>
+  <text x="135" y="112" font-family="'Manrope', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="3.4" fill="#f0a06c">AI TOOLING, SEALED.</text>
+</svg>
