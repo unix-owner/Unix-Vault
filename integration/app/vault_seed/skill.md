@@ -12,7 +12,8 @@ description: use when the user says "Activate Unix Vault" or its shorthand "AUV"
 4. Whitespace is content: multiple spaces are literal (check `agent.md` 1a hotspots,
    e.g. `⚙️  Settings` has two spaces) - never collapse, trim or re-indent them.
 5. Follow the picker, "AI will suggest" and Selected loop exactly; install only after
-   `1.) Let's start working!`.
+   `1.) Let's start working!` (or `y` on a resumed session), offering missing companion
+   apps first when S41 applies.
 6. Apply `rules.md` at all times (chat interface rules 7-13).
 
 ## Notes

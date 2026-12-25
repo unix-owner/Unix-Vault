@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chat protocol · Unix Vault</title>
-<meta name="description" content="agent.md is a contract: 40 numbered screens, exact text templates, one screen per message, and a reply table for every state. This page explains how the assistant and the user cooperate — and why whitespace is content.">
+<meta name="description" content="agent.md is a contract: 41 numbered screens, exact text templates, one screen per message, and a reply table for every state. This page explains how the assistant and the user cooperate — and why whitespace is content.">
 <meta name="theme-color" content="#081014">
 <meta property="og:title" content="Chat protocol · Unix Vault">
-<meta property="og:description" content="agent.md is a contract: 40 numbered screens, exact text templates, one screen per message, and a reply table for every state. This page explains how the assistant and the user cooperate — and why whitespace is content.">
+<meta property="og:description" content="agent.md is a contract: 41 numbered screens, exact text templates, one screen per message, and a reply table for every state. This page explains how the assistant and the user cooperate — and why whitespace is content.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +45,7 @@
           <header class="doc-hero">
             <span class="eyebrow"><span class="dot"></span> Start here · 03</span>
             <h1>The strict chat protocol</h1>
-            <p class="lede">agent.md is a contract: 40 numbered screens, exact text templates, one screen per message, and a reply table for every state. This page explains how the assistant and the user cooperate — and why whitespace is content.</p>
+            <p class="lede">agent.md is a contract: 41 numbered screens, exact text templates, one screen per message, and a reply table for every state. This page explains how the assistant and the user cooperate — and why whitespace is content.</p>
             <div class="doc-meta">
               <span class="meta-chip"><b>9 min</b> read</span>
               <span class="meta-chip">5 sections</span>
@@ -90,7 +90,7 @@ What are we working with?
 Health check: 1 ok, 1 pending
 Session saved: sessions/20261224-101500-a-dark-themed-portfolio.md
 
-What are we building first?</code></pre><h2 id="where-the-protocol-lives">Where the protocol lives<a class="anchor" href="#where-the-protocol-lives" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td><code>agent.md</code></td><td>The 40-screen contract: templates, fill rules, error lines, reply tables, suggestion algorithm and installer mirror.</td></tr><tr><td><code>rules.md</code></td><td>Binding rules 1–13; rules 7–13 make the chat interface non-negotiable.</td></tr><tr><td><code>skill.md</code></td><td>The <code>unix-vault</code> skill card describing when to activate and the first steps.</td></tr></tbody></table></div><p>All three are injected into a session at start. The host app stores byte-identical seed copies of these three files in <code>vault_seed/</code> (its catalog and expansion seeds are snapshots, not byte-identical). See <a href="screens.html">Screen reference</a> for every S-number or <a href="../learn/index.html">the course</a> to practise the edge cases.</p></div>
+What are we building first?</code></pre><h2 id="where-the-protocol-lives">Where the protocol lives<a class="anchor" href="#where-the-protocol-lives" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td><code>agent.md</code></td><td>The 41-screen contract: templates, fill rules, error lines, reply tables, suggestion algorithm, companion-app check and installer mirror.</td></tr><tr><td><code>rules.md</code></td><td>Binding rules 1–13; rules 7–13 make the chat interface non-negotiable.</td></tr><tr><td><code>skill.md</code></td><td>The <code>unix-vault</code> skill card describing when to activate and the first steps.</td></tr></tbody></table></div><p>All three are injected into a session at start. The host app stores byte-identical seed copies of these three files in <code>vault_seed/</code> (its catalog and expansion seeds are snapshots, not byte-identical). See <a href="screens.html">Screen reference</a> for every S-number or <a href="../learn/index.html">the course</a> to practise the edge cases.</p></div>
           <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link prev" href="quickstart.html"><span class="dir">← Previous</span><span class="pt">Quickstart</span></a><a class="pager-link next" href="how-it-works.html"><span class="dir">Next →</span><span class="pt">How it works</span></a></nav>
         </article>
         <aside class="doc-toc" aria-label="On this page">

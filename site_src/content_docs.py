@@ -27,7 +27,7 @@ doc(
     body=(
         "<h2>What Unix Vault is</h2>"
         "<p>Unix Vault is a folder that holds a curated catalog of AI tools, an installer, and a set of rules that tell an AI assistant how to be the Vault's interface. You talk to it in chat: say <code>AUV</code> (short for <code>Activate Unix Vault</code>), and the assistant prints the Main Menu itself, then waits for your number.</p>"
-        "<p>Nothing is installed until you confirm a selection. When you do, the Vault downloads or records each entry, writes a registry file, checks MCP health, saves a session plan and asks what you are building first.</p>"
+        "<p>Nothing is installed until you confirm a selection. When you do, the Vault offers missing companion apps (S41), downloads or records each entry, prepares its dependencies (npm/pnpm/yarn, uv or pip, and an npm cache prefetch for <code>npx</code> MCPs), writes a registry file, checks MCP health, saves a session plan and asks what you are building first.</p>"
         + table(
             ["Face", "Where it lives", "Best for"],
             [
@@ -99,7 +99,7 @@ export UNIX_VAULT_HOME="$HOME/tools/unix-vault\""""
             [
                 ["<code>plugins.txt</code>", "The master catalog. Every picker line and suggestion comes from here."],
                 ["<code>vault.py</code>", "The installer, CLI and terminal menu. Standard library only."],
-                ["<code>agent.md</code>", "The strict S01–S40 chat protocol — the AI reads this."],
+                ["<code>agent.md</code>", "The strict S01–S41 chat protocol — the AI reads this."],
                 ["<code>rules.md</code> / <code>skill.md</code>", "Binding rules and the injectable skill card."],
                 ["<code>expansions/expansion database/</code>", "The two shipped packs: AI Design Studio and Game &amp; 3D Builder."],
                 ["<code>vault.json</code>", "Configuration: paths, catalogs, version, name."],
@@ -128,8 +128,9 @@ xcopy /E /I "C:\\Users\\you\\Downloads\\Unix Vault" "%TEMP%\\vault-test-home\"""
         + "<h2>What happens on first use</h2>"
         "<ul>"
         "<li>Folders such as <code>plugins/downloaded/</code>, <code>plugins/database/</code>, <code>plugins/cache/</code>, <code>sessions/</code>, <code>backups/</code> and <code>exports/</code> are created when needed.</li>"
-        "<li>Installing a GitHub entry needs <code>git</code> on <code>PATH</code>. Command-sourced MCPs are recorded, not executed; health-checks look for the executable on <code>PATH</code>.</li>"
-        "<li>Nothing is downloaded or installed until you choose <code>1.) Let's start working!</code>.</li>"
+        "<li>Installing a GitHub entry needs <code>git</code> on <code>PATH</code>, then its dependencies are prepared (npm/pnpm/yarn, uv or pip) so the clone is ready to run. <code>npx</code> command MCPs are prefetched into the npm cache; other commands are recorded, not executed.</li>"
+        "<li>Optional companion apps (Blender, Roblox Studio, Unity Hub, Epic Games Launcher, Godot, Figma, Chrome) and toolchains (<code>node</code>, <code>uv</code>, <code>python</code>, <code>docker</code>, <code>deno</code>, <code>bun</code>) are detected on your machine and offered for installation with <code>winget</code> (S41) before the install runs.</li>"
+        "<li>Nothing is downloaded or installed until you choose <code>1.) Let's start working!</code> (or confirm a resumed session with <code>y</code>).</li>"
         "</ul>"
     ),
 )
@@ -163,6 +164,12 @@ AI:   Based on your project, I suggest:  (S05)
        3.) Remove some
        4.) Custom message
 You:  1
+AI:   Companion apps for this setup:  (S41 — only if an app is missing)
+       - Blender · drives a running Blender scene · winget id BlenderFoundation.Blender
+       - Node.js LTS · runs npx / node MCP servers · winget id OpenJS.NodeJS.LTS
+
+      Install them now with winget? (y/n)
+You:  y
 AI:   📦 Installing from Unix Vault...  (S07)
        ✅ ...
       Health check: 4 ok, 0 pending
@@ -183,14 +190,14 @@ AI:   📦 Installing from Unix Vault...  (S07)
         + table(
             ["Reply", "What happens"],
             [
-                ["<code>1</code>", "Install the selection, run health checks, write the session file, show S07."],
+                ["<code>1</code>", "Check for missing companion apps (S41 if any), then install the selection, prepare dependencies, run health checks, write the session file, show S07."],
                 ["<code>2</code>", "Back to the picker with your picks marked <code>✅</code>."],
                 ["<code>3</code>", "Remove some — answer with positions such as <code>2</code> or <code>1, 3</code>."],
                 ["<code>4</code>", "Custom message — reply with additional words; they are appended to the original description, the Vault recomputes, prints <code>Re-suggested from your message.</code> and shows the new S05."],
             ],
         )
         + "<h2>Step 5 — Install</h2>"
-        "<p>Reply <code>1</code>. The Vault mirrors <code>vault.py</code>: GitHub sources are shallow-cloned, commands and URLs get a marker file, external sources get a source note, every entry receives a registry JSON file, and every entry gets a health check (MCPs probe their URL or command; other types check that their folder is non-empty). Lines read <code>✅ … installed</code>, <code>⏸ … needs a key -&gt; env var …</code> or <code>❌ … failed</code>.</p>"
+        "<p>Reply <code>1</code>. If a picked MCP needs a companion app that isn't installed, the Vault first sends S41 listing each app and its <code>winget</code> id; reply <code>y</code> to install them, or anything else to skip. Then it mirrors <code>vault.py</code>: GitHub sources are shallow-cloned and their dependencies prepared (npm/pnpm/yarn, uv or pip), <code>npx</code> command MCPs are prefetched into the npm cache, other commands and URLs get a marker file, external sources get a source note, every entry receives a registry JSON file, and every entry gets a health check (MCPs probe their URL or command; other types check that their folder is non-empty). Lines read <code>✅ … installed</code>, <code>⏸ … needs a key -&gt; env var …</code> or <code>❌ … failed</code>.</p>"
         + "<p>A session file is saved under <code>sessions/</code>, and the assistant asks <strong>What are we building first?</strong> From there you are back in normal conversation — the Vault returns the next time you say <code>AUV</code>.</p>"
         + "<h2>Try the other menu options</h2>"
         + cards(
@@ -212,7 +219,7 @@ doc(
     group="Start here",
     eyebrow="Start here · 03",
     title="The strict chat protocol",
-    lede="agent.md is a contract: 40 numbered screens, exact text templates, one screen per message, and a reply table for every state. This page explains how the assistant and the user cooperate — and why whitespace is content.",
+    lede="agent.md is a contract: 41 numbered screens, exact text templates, one screen per message, and a reply table for every state. This page explains how the assistant and the user cooperate — and why whitespace is content.",
     read=9,
     body=(
         "<h2>Triggers</h2>"
@@ -304,7 +311,7 @@ What are we building first?"""
         + table(
             ["File", "Role"],
             [
-                ["<code>agent.md</code>", "The 40-screen contract: templates, fill rules, error lines, reply tables, suggestion algorithm and installer mirror."],
+                ["<code>agent.md</code>", "The 41-screen contract: templates, fill rules, error lines, reply tables, suggestion algorithm, companion-app check and installer mirror."],
                 ["<code>rules.md</code>", "Binding rules 1–13; rules 7–13 make the chat interface non-negotiable."],
                 ["<code>skill.md</code>", "The <code>unix-vault</code> skill card describing when to activate and the first steps."],
             ],
@@ -344,18 +351,18 @@ expansions/expansion database/*.txt  ──► capacity + rules   plugins/databa
         "<li><strong>AI will suggest (S04 → S05):</strong> describe the project; the deterministic keyword ranker scores all 91 entries in <code>name + description + type + source</code>, selects up to six scored (or fallback) picks with reasons, then applies binding expansion rules that can append extra picks.</li>"
         "</ul>"
         "<p>Both routes finish at the same <code>Selected:</code> block with four options. Nothing installs until <code>1.) Let's start working!</code>.</p>"
-        + "<h2>4 — Install mirror</h2>"
-        "<p>On confirmation the chat installer mirrors <code>vault.py install_one</code> exactly:</p>"
+        + "<h2>4 — Companion apps and install mirror</h2>"
+        "<p>On reply <code>1</code> (or <code>y</code> on a resumed session), the Vault first checks whether the picked MCPs need a desktop app or toolchain that is missing on this machine. If so it sends <strong>S41</strong> listing each app with its <code>winget</code> id; replying <code>y</code> installs them with <code>winget</code>, anything else skips them. Then the chat installer mirrors <code>vault.py install_one</code> exactly:</p>"
         + table(
-            ["Source looks like…", "Kind", "What is written to <code>plugins/downloaded/&lt;id&gt;/</code>"],
+            ["Source looks like…", "Kind", "What is written to <code>plugins/downloaded/&lt;id&gt;/</code> and prepared"],
             [
                 ["<code>http://</code> or <code>https://</code>", "<code>url</code>", "<code>source.txt</code> containing the source URL"],
-                ["first word is <code>npx</code>, <code>uvx</code>, <code>node</code>, <code>python</code>, <code>python3</code>, <code>docker</code>, <code>deno</code> or <code>bun</code>", "<code>command</code>", "<code>command.txt</code> containing the command"],
-                ["starts with <code>github.com/</code>", "<code>git</code>", "A shallow <code>git clone</code> of <code>https://&lt;source&gt;</code>; a failure leaves an empty folder and is not fatal"],
+                ["first word is <code>npx</code>, <code>uvx</code>, <code>node</code>, <code>python</code>, <code>python3</code>, <code>docker</code>, <code>deno</code> or <code>bun</code>", "<code>command</code>", "<code>command.txt</code> containing the command; an <code>npx</code> package is prefetched with <code>npm cache add</code>"],
+                ["starts with <code>github.com/</code>", "<code>git</code>", "A shallow <code>git clone</code> of <code>https://&lt;source&gt;</code>, then dependencies are prepared (npm/pnpm/yarn, uv or pip; Cargo is only noted). A failed clone leaves an empty folder and is not fatal"],
                 ["anything else (built-in connectors, local paths…)", "<code>external</code>", "<code>source.txt</code> containing the source"],
             ],
         )
-        + "<p>If both <code>plugins/database/&lt;id&gt;.json</code> and <code>plugins/downloaded/&lt;id&gt;/</code> already exist, the existing registry file is reused and nothing is re-downloaded. One failed install never stops the rest of the batch.</p>"
+        + "<p>If both <code>plugins/database/&lt;id&gt;.json</code> and <code>plugins/downloaded/&lt;id&gt;/</code> already exist, the existing registry file is reused and nothing is re-downloaded. One failed install never stops the rest of the batch, and a failed preparation or prefetch is recorded in the registry without failing the entry.</p>"
         + "<h2>5 — Registry and health</h2>"
         "<p>Each installed entry gets <code>plugins/database/&lt;id&gt;.json</code>:</p>"
         + code(
@@ -371,15 +378,18 @@ expansions/expansion database/*.txt  ──► capacity + rules   plugins/databa
   "keyEnv": null,
   "health": "ok",
   "command": "npx @playwright/mcp@latest",
-  "url": null
+  "url": null,
+  "prepared": true,
+  "prepManager": "npm",
+  "prepDetail": "npm cache ok"
 }"""
         )
-        + "<p>Health rules: non-MCP entries are <code>ok</code> when their downloaded folder exists and is non-empty, otherwise <code>waiting</code>. MCP entries with a <code>url</code> are probed with a 5-second HTTP GET and are <code>ok</code> only when it succeeds with a 2xx/3xx response (a 4xx/5xx error or timeout leaves them <code>waiting</code>). MCP entries with a <code>command</code> are <code>ok</code> when the first word is found on <code>PATH</code>. Any other MCP is <code>waiting</code>.</p>"
+        + "<p>Health rules: non-MCP entries are <code>ok</code> when their downloaded folder exists and is non-empty, otherwise <code>waiting</code>. MCP entries with a <code>url</code> are probed with a 5-second HTTP GET and are <code>ok</code> only when it succeeds with a 2xx/3xx response (a 4xx/5xx error or timeout leaves them <code>waiting</code>). MCP entries with a <code>command</code> are <code>ok</code> when the first word is found on <code>PATH</code>. Any other MCP is <code>external</code> when its source kind is <code>external</code> (built-in connector), otherwise <code>waiting</code>.</p>"
         + "<h2>6 — Sessions</h2>"
-        "<p>Every install writes <code>sessions/&lt;YYYYmmdd-HHMMSS&gt;-&lt;slug&gt;.md</code> with the project description, the plugin ids, a Plan checklist and a Progress checklist. <code>2.) Resume last session</code> reads the newest session file and re-installs the catalog ids found on its <code>plugins:</code> line.</p>"
+        "<p>Every install writes <code>sessions/&lt;YYYYmmdd-HHMMSS&gt;-&lt;slug&gt;.md</code> with the project description, the plugin ids, a Plan checklist and a Progress checklist. <code>2.) Resume last session</code> reads the newest session file, checks missing companion apps (S41 if any) and re-installs the catalog ids found on its <code>plugins:</code> line.</p>"
         + "<h2>7 — Injection and the host app</h2>"
         "<p>The web app injects <code>agent.md</code>, <code>rules.md</code> and <code>skill.md</code> into a session's context so any connected AI sees the same contract. The same engine powers the <code>/vault</code> page and <code>/api/vault/*</code> endpoints.</p>"
-        + callout("info", "Read the source.", "Everything described here lives in a single 1,031-line <code>vault.py</code> and the three Markdown instruction files. The <a href=\"advanced.html\">Advanced guide</a> shows where to extend each part.")
+        + callout("info", "Read the source.", "Everything described here lives in a single 1,282-line <code>vault.py</code> and the three Markdown instruction files. The <a href=\"advanced.html\">Advanced guide</a> shows where to extend each part.")
     ),
 )
 
@@ -589,10 +599,10 @@ context7 | mcp | Context7 | https://mcp.context7.com/mcp | up-to-date version-sp
         + table(
             ["Kind", "Detected when", "Install result"],
             [
-                ["<code>git</code>", "Starts with <code>github.com/</code>", "Shallow clone into <code>plugins/downloaded/&lt;id&gt;/</code>; failure is not fatal."],
-                ["<code>command</code>", "First word is one of <code>npx</code>, <code>uvx</code>, <code>node</code>, <code>python</code>, <code>python3</code>, <code>docker</code>, <code>deno</code>, <code>bun</code>", "<code>command.txt</code> holds the command; MCP health checks the executable on PATH."],
+                ["<code>git</code>", "Starts with <code>github.com/</code>", "Shallow clone into <code>plugins/downloaded/&lt;id&gt;/</code>, then dependencies are prepared (npm/pnpm/yarn, uv or pip); failure of either step is not fatal."],
+                ["<code>command</code>", "First word is one of <code>npx</code>, <code>uvx</code>, <code>node</code>, <code>python</code>, <code>python3</code>, <code>docker</code>, <code>deno</code>, <code>bun</code>", "<code>command.txt</code> holds the command; <code>npx</code> packages are prefetched into the npm cache; MCP health checks the executable on PATH."],
                 ["<code>url</code>", "Starts with <code>http://</code> or <code>https://</code>", "<code>source.txt</code> holds the URL; MCP health does a 5-second GET (ok only on a 2xx/3xx response)."],
-                ["<code>external</code>", "Anything else", "<code>source.txt</code> holds the source; recorded only."],
+                ["<code>external</code>", "Anything else", "<code>source.txt</code> holds the source; recorded only. External MCP connectors report health <code>external</code>."],
             ],
         )
         + "<h2>Generated list views</h2>"
@@ -654,10 +664,39 @@ doc(
     group="How it works",
     eyebrow="Core concepts · 05",
     title="Installing, the registry and session files",
-    lede="What actually happens after you type 1 on the Selected screen: the download or marker step, registry JSON, health check marks and the Markdown session plan you can resume later.",
+    lede="What actually happens after you type 1 on the Selected screen: the companion-app offer (S41), the download or marker step, dependency preparation, registry JSON, health check marks and the Markdown session plan you can resume later.",
     read=8,
     body=(
-        "<h2>The install report (S07)</h2>"
+        "<h2>Before the install: companion apps (S41)</h2>"
+        "<p>When you reply <code>1</code> on Selected (or <code>y</code> on a resumed session), the Vault first checks whether the picked MCPs need a desktop app or toolchain that is not installed yet. If something is missing, it sends S41 instead of installing immediately:</p>"
+        + code(
+            """Companion apps for this setup:
+ - Blender · drives a running Blender scene · winget id BlenderFoundation.Blender
+ - Node.js LTS · runs npx / node MCP servers · winget id OpenJS.NodeJS.LTS
+
+Install them now with winget? (y/n)"""
+        )
+        + "<p>Replying <code>y</code> runs <code>winget install --exact --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity --id &lt;Winget id&gt;</code> for each listed app in order (900 s each; one failure never stops the rest). Any other reply skips the apps. Either way the Vault then installs the selection and sends S07 — the install report never mentions apps.</p>"
+        + table(
+            ["Picked MCP", "Companion app", "Winget id"],
+            [
+                ["<code>blender-mcp</code>", "Blender", "<code>BlenderFoundation.Blender</code>"],
+                ["<code>roblox-studio</code>", "Roblox Studio", "<code>Roblox.RobloxStudio</code>"],
+                ["<code>unity-mcp</code>", "Unity Hub", "<code>Unity.UnityHub</code>"],
+                ["<code>unreal-mcp</code>", "Epic Games Launcher (Unreal Engine)", "<code>EpicGames.EpicGamesLauncher</code>"],
+                ["<code>godot-mcp</code>", "Godot", "<code>GodotEngine.GodotEngine</code>"],
+                ["<code>figma-console</code>", "Figma", "<code>Figma.Figma</code>"],
+                ["<code>claude-in-chrome</code>, <code>chrome-devtools</code>", "Google Chrome", "<code>Google.Chrome</code>"],
+                ["Command MCP starting <code>npx</code> / <code>node</code>", "Node.js LTS", "<code>OpenJS.NodeJS.LTS</code>"],
+                ["Command MCP starting <code>uvx</code>", "uv", "<code>astral-sh.uv</code>"],
+                ["Command MCP starting <code>python</code> / <code>python3</code>", "Python 3.12", "<code>Python.Python.3.12</code>"],
+                ["Command MCP starting <code>docker</code>", "Docker Desktop", "<code>Docker.DockerDesktop</code>"],
+                ["Command MCP starting <code>deno</code>", "Deno", "<code>DenoLand.Deno</code>"],
+                ["Command MCP starting <code>bun</code>", "Bun", "<code>Oven-sh.Bun</code>"],
+            ],
+        )
+        + "<p>An app counts as installed when a command is on PATH (<code>node</code>/<code>npm</code>, <code>python</code>/<code>python3</code>/<code>py</code>, <code>uv</code>/<code>uvx</code>, <code>docker</code>, <code>deno</code>, <code>bun</code>) or a known Windows path exists (for example <code>%PROGRAMFILES%\\Blender Foundation\\Blender *\\blender.exe</code>). On non-Windows systems, or when <code>winget</code> is missing, the app step is skipped with a note and the install continues.</p>"
+        + "<h2>The install report (S07)</h2>"
         + code(
             """📦 Installing from Unix Vault...
 
@@ -684,13 +723,24 @@ What are we building first?"""
         + table(
             ["Artifact", "Path", "Notes"],
             [
-                ["Downloaded folder", "<code>plugins/downloaded/&lt;id&gt;/</code>", "Clone (git) or a small marker file: <code>source.txt</code> or <code>command.txt</code>."],
+                ["Downloaded folder", "<code>plugins/downloaded/&lt;id&gt;/</code>", "Shallow clone (git, then dependencies prepared) or a small marker file: <code>source.txt</code> or <code>command.txt</code>."],
                 ["Registry file", "<code>plugins/database/&lt;id&gt;.json</code>", "One JSON object per installed entry, matching <code>plugins/registry.schema.json</code>."],
                 ["Cache", "<code>plugins/cache/</code>", "Temporary clone target; cleared by reset."],
             ],
         )
+        + "<h3>Preparing dependencies after the clone</h3>"
+        + table(
+            ["Manifest in the clone", "What the Vault runs", "Recorded as"],
+            [
+                ["<code>package.json</code>", "<code>pnpm install --prod --ignore-scripts</code> with a pnpm lockfile and pnpm on PATH; else <code>yarn install --production --ignore-scripts</code> with a yarn lockfile and yarn on PATH; else <code>npm install --omit=dev --no-audit --no-fund --ignore-scripts</code>. Skipped when <code>node_modules/</code> already exists.", "<code>prepManager</code> <code>npm</code>/<code>pnpm</code>/<code>yarn</code>"],
+                ["<code>pyproject.toml</code> or <code>requirements.txt</code>", "<code>uv sync</code> when <code>pyproject.toml</code> exists and uv is on PATH; otherwise <code>python -m venv .venv</code> then <code>.venv/…/python -m pip install -r requirements.txt</code>. Skipped when <code>.venv/</code> already exists.", "<code>prepManager</code> <code>uv</code> or <code>pip</code>"],
+                ["<code>Cargo.toml</code>", "Nothing is built; the note says <code>Rust project - run cargo build --release</code>.", "<code>prepManager</code> <code>cargo</code>"],
+                ["No manifest", "Nothing to do.", "<code>prepDetail</code> <code>nothing to prepare</code>"],
+            ],
+        )
+        + "<p>Preparation runs with <code>CI=true</code> and a timeout (300 s for npm/pnpm/yarn/uv, 180 s for venv, 600 s for pip). A failure is recorded in the registry and never marks the entry failed or stops other installs. For command MCPs whose source starts with <code>npx</code>, the Vault also runs <code>npm cache add &lt;package&gt; --no-audit --no-fund</code> so the package is already in the npm cache; other commands are recorded as <code>runs on first use</code>.</p>"
         + "<h3>Reusing an existing install</h3>"
-        "<p>If both the registry file and downloaded folder already exist for an id, the installer reuses the registry file and does not download again. Remove the entry first (or use the CLI with <code>--force</code>) when you want a fresh copy.</p>"
+        "<p>If both the registry file and downloaded folder already exist for an id, the installer reuses the registry file and does not download or prepare again. Remove the entry first (or use the CLI with <code>--force</code>) when you want a fresh copy or another preparation pass.</p>"
         + "<h2>Registry file fields</h2>"
         + table(
             ["Key", "Value"],
@@ -701,9 +751,12 @@ What are we building first?"""
                 ["<code>enabled</code>", "<code>true</code> when installed; toggled from Settings 6."],
                 ["<code>requiresKey</code>", "<code>true</code> only for MCP entries whose id hints at a key."],
                 ["<code>keyEnv</code>", "Environment variable name when <code>requiresKey</code>, otherwise <code>null</code>."],
-                ["<code>health</code>", "<code>ok</code> or <code>waiting</code> from the health rules."],
+                ["<code>health</code>", "<code>ok</code>, <code>waiting</code> or <code>external</code> from the health rules."],
                 ["<code>command</code>", "Source string when type is <code>mcp</code> and kind is <code>command</code>; else <code>null</code>."],
                 ["<code>url</code>", "Source string when type is <code>mcp</code> and kind is <code>url</code>; else <code>null</code>."],
+                ["<code>prepared</code>", "<code>true</code> when dependency preparation or the npm prefetch succeeded."],
+                ["<code>prepManager</code>", "<code>npm</code>, <code>pnpm</code>, <code>yarn</code>, <code>pip</code>, <code>uv</code>, <code>cargo</code> or <code>null</code>."],
+                ["<code>prepDetail</code>", "Short result text such as <code>npm ok</code>, <code>npm cache ok</code>, <code>node_modules already present</code> or <code>nothing to prepare</code>."],
             ],
         )
         + "<h2>Health rules</h2>"
@@ -713,7 +766,7 @@ What are we building first?"""
                 ["Not MCP", "Downloaded folder exists and is non-empty", "<code>waiting</code>"],
                 ["MCP with URL", "HTTP GET succeeds (2xx/3xx) within 5 seconds; a 4xx/5xx status counts as waiting", "<code>waiting</code>"],
                 ["MCP with command", "First word of the command is executable on PATH", "<code>waiting</code>"],
-                ["Any other MCP", "—", "<code>waiting</code>"],
+                ["Any other MCP", "Source kind is <code>external</code> (built-in connector)", "<code>external</code>; otherwise <code>waiting</code>"],
             ],
         )
         + callout("info", "Re-check anytime.", "Settings → <code>8.) Health check</code> (S37) or <code>python vault.py connect &lt;id|all&gt;</code> re-runs the rules and saves the new health value.")
@@ -746,7 +799,7 @@ Continue with these plugins? (y/n)"""
         + "<ul>"
         "<li>Main menu → <code>2.) Resume last session</code> picks the newest <code>sessions/*.md</code> by filename (timestamp order).</li>"
         "<li>If there are no session files, the Vault replies <code>No sessions yet.</code> then the Main Menu.</li>"
-        "<li>Replying <code>y</code> (anything starting with y) installs the ids on the session's <code>plugins:</code> line that still exist in the catalog and shows S07. Any other reply returns to the Main Menu.</li>"
+        "<li>Replying <code>y</code> (anything starting with y) checks missing companion apps (S41 if any), then installs the ids on the session's <code>plugins:</code> line that still exist in the catalog and shows S07. Any other reply returns to the Main Menu.</li>"
         "</ul>"
     ),
 )

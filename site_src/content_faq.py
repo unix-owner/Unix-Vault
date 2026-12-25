@@ -42,8 +42,8 @@ FAQ = [
         "Expansions are named packs of catalog ids with optional binding rules. The picker lists up to 100 entries plus 100 for every expansion with capacity 100. Two packs ship in the repo — AI Design Studio and Game & 3D Builder — so today’s listing capacity is 300 slots for 91 entries. <a href=\"docs/expansions.html\">Expansions explained →</a>",
     ),
     (
-        "Where do downloaded plugins go?",
-        "Under the vault folder: GitHub sources are shallow-cloned into <code>plugins/downloaded/&lt;id&gt;/</code>. URL, command and external sources get a small <code>source.txt</code> or <code>command.txt</code> marker instead. Every installed entry also gets <code>plugins/database/&lt;id&gt;.json</code> in the registry. Nothing is installed until you confirm <code>1.) Let’s start working!</code>",
+        "Where do downloaded plugins go, and are they ready to use?",
+        "Yes — as ready as command-line tools can be. GitHub sources are shallow-cloned into <code>plugins/downloaded/&lt;id&gt;/</code> and their dependencies are installed (npm, pnpm, yarn, uv or pip). <code>npx</code> MCPs are prefetched into the npm cache. URL, other command and external sources get a small <code>source.txt</code> or <code>command.txt</code> marker. Missing companion apps the MCPs drive (Blender, Roblox Studio, Unity Hub, Unreal, Godot, Figma, Chrome) and toolchains are offered for install with <code>winget</code> (S41). Every installed entry also gets <code>plugins/database/&lt;id&gt;.json</code>. Nothing installs until you confirm <code>1.) Let’s start working!</code>",
     ),
     (
         "Are my API keys stored by Unix Vault?",
@@ -55,7 +55,7 @@ FAQ = [
     ),
     (
         "Why does a health check say “waiting”?",
-        "For non-MCP tools the downloaded folder is missing or empty. For an MCP with a URL, the 5-second HTTP GET did not succeed. For an MCP with a command, the first word of the command is not found on your <code>PATH</code>. Fix the cause, then re-run Settings → 8 or <code>python vault.py connect all</code>.",
+        "For non-MCP tools the downloaded folder is missing or empty. For an MCP with a URL, the probe did not succeed (a 5-second HTTP GET in <code>vault.py</code>; an MCP <code>initialize</code> handshake in the web app). For an MCP with a command, the first word of the command is not found on your <code>PATH</code>. External built-in connectors such as Claude in Chrome report <code>external</code> instead. Fix the cause, then re-run Settings → 8 or <code>python vault.py connect all</code>.",
     ),
     (
         "Can I resume an install later?",

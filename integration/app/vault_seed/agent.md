@@ -37,6 +37,7 @@ are plain-text replies you print yourself. You never use a terminal to show them
 | S22 actions | `1.) Add ids  2.) Remove ids  3.) Set capacity  4.) Add rule  5.) Clear rules:` - 2 spaces between options, none at line start |
 | S39 options | ` 1.) Backup  2.) Restore latest  3.) Reset` - 2 spaces between options |
 | S07 report lines | prefix is one space then the mark: ` ✅ <...>`, ` ⏸ <...>`, ` ❌ <...>` |
+| S41 app lines | prefix is one space then a dash: ` - <App name> · <why> · winget id <Winget id>` |
 3. **Nothing around it.** The first character of your reply is the first character of
    the template; the last line is the last line of the template. No greeting, no
    "Here is...", no explanation, no closing question, no markdown (no ```` ``` ````, no
@@ -250,7 +251,7 @@ Error: `Pick 1-4.`
 
 | Reply | Do (silent) | Next | State |
 |---|---|---|---|
-| `1` | install section 5 | **S07** | DONE |
+| `1` | check missing apps (section 5); if any → **S41**, else install and **S07** | **S41** or **S07** | APPS_PROMPT or DONE |
 | `2` | — | **S02** rebuilt (current picks marked ✅) | PICKER |
 | `3` | — | `Remove which numbers (comma separated):` (**S06R**) | SELECTED_REMOVE |
 | `4` | — | `Custom message:` (**S06C**) | SELECTED_CUSTOM |
@@ -277,6 +278,31 @@ recompute picks (section 4), send:
 Re-suggested from your message.
 ```
 then blank line and **S05** (state SELECTED). Empty reply: re-send S06C.
+
+## S41 COMPANION_APPS — prompt, state: APPS_PROMPT
+
+Shown only when reply `1` in Selected or `y` in S09 finds missing companion apps
+(section 5). If no app is missing, skip S41 entirely and send S07 after the install.
+
+```text
+Companion apps for this setup:
+ - <App name> · <why> · winget id <Winget id>
+
+Install them now with winget? (y/n)
+```
+
+**Fill:** one ` - ` line per missing app, in the order collected (section 5), then a
+blank line and the question. `<why>` is the short phrase from the app table in section 5
+(for example `drives a running Blender scene`). Omit the block only when nothing is
+missing.
+
+**Reply:**
+- starts with `y` or `Y` → install every listed app with winget (section 5; one failure
+  never stops the rest; non-Windows or missing winget → continue), then do the install in
+  section 5 (description `resumed session` when S41 followed S09) and send **S07**
+  (state DONE).
+- anything else (including empty) → skip the apps, then do the install in section 5
+  (description `resumed session` when S41 followed S09) and send **S07** (state DONE).
 
 ## S07 INSTALL_REPORT — state: DONE
 
@@ -329,8 +355,10 @@ Continue with these plugins? (y/n)
 If `sessions/` has no `.md` file: send `No sessions yet.` + blank + **S01** and state MAIN.
 Otherwise `<file>.md` = newest session file, `<session file text>` = its content whole.
 Reply starting `y`: ids = ids from its `plugins:` line that exist in the catalog; if any,
-install them (section 5, description `resumed session`) and send **S07** (state DONE);
-if none, send **S01** (state MAIN). Any other reply: **S01**, state MAIN.
+check missing companion apps (section 5): if any are missing send **S41** (state
+APPS_PROMPT), otherwise install them (section 5, description `resumed session`) and send
+**S07** (state DONE); if none, send **S01** (state MAIN). Any other reply: **S01**, state
+MAIN.
 
 ## S10 BROWSE — result screen, then state MAIN
 
@@ -691,6 +719,49 @@ Given project description D:
 
 # 5. Silent work behind the screens
 
+- **Companion apps (S41)** - after reply `1` in Selected or `y` in S09, before installing
+  anything, collect the desktop apps / toolchains the picked MCPs need that are NOT
+  already installed:
+  - MCP → companion apps: `blender-mcp` → Blender; `roblox-studio` → Roblox Studio;
+    `unity-mcp` → Unity Hub; `unreal-mcp` → Epic Games Launcher (Unreal Engine);
+    `godot-mcp` → Godot; `figma-console` → Figma;
+    `claude-in-chrome` and `chrome-devtools` → Google Chrome.
+  - Command MCP (kind `command`) whose source starts with `npx` or `node` → Node.js LTS;
+    `uvx` → uv; `python` or `python3` → Python 3.12; `docker` → Docker Desktop;
+    `deno` → Deno; `bun` → Bun.
+  - Collect in Selected order (each pick's companion apps first, then its toolchain app),
+    skipping duplicates. An app is installed when a command is on PATH (`node`, `npm` for
+    Node.js LTS; `python`, `python3`, `py` for Python 3.12; `uv`, `uvx` for uv; `docker`;
+    `deno`; `bun`) or a path glob matches:
+    `%PROGRAMFILES%\Blender Foundation\Blender *\blender.exe` (Blender);
+    `%LOCALAPPDATA%\Roblox\Versions\*\RobloxStudioBeta.exe` (Roblox Studio);
+    `%PROGRAMFILES%\Unity Hub\Unity Hub.exe` (Unity Hub);
+    `%PROGRAMFILES%\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe`
+    (Epic Games Launcher); `%PROGRAMFILES%\Godot*\Godot*.exe` or
+    `%LOCALAPPDATA%\Programs\Godot*\Godot*.exe` (Godot); `%LOCALAPPDATA%\Figma\Figma.exe`
+    (Figma); `%PROGRAMFILES%\Google\Chrome\Application\chrome.exe`,
+    `%PROGRAMFILES(X86)%\Google\Chrome\Application\chrome.exe` or
+    `%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe` (Google Chrome).
+  - It is a missing-app check against your own machine. If you cannot check the machine,
+    assume the apps are already installed and skip S41 (never invent missing apps).
+  - None missing → no S41; install and send **S07** as usual.
+  - Some missing → send **S41** listing every missing app and stop. On the reply: starts
+    with `y`/`Y` → run `winget install --exact --source winget
+    --accept-package-agreements --accept-source-agreements --disable-interactivity --id
+    <Winget id>` for each listed app in order (900 s each; one failure never stops the
+    rest; non-Windows or no winget → skip and continue); anything else → skip. Then do
+    the install and send **S07** (S07 never mentions apps).
+  - Winget ids and why: Blender `BlenderFoundation.Blender` (drives a running Blender
+    scene); Roblox Studio `Roblox.RobloxStudio` (edits a live Studio place); Unity Hub
+    `Unity.UnityHub` (opens Unity projects the MCP editor bridge connects to); Epic Games
+    Launcher `EpicGames.EpicGamesLauncher` (installs and launches Unreal Engine); Godot
+    `GodotEngine.GodotEngine` (edits the running Godot project); Figma `Figma.Figma` (runs
+    the Figma desktop app and its local console); Google Chrome `Google.Chrome` (drives a
+    Chrome window); Node.js LTS `OpenJS.NodeJS.LTS` (runs npx / node MCP servers);
+    Python 3.12 `Python.Python.3.12` (runs uvx / python MCP servers); uv `astral-sh.uv`
+    (runs uvx MCP servers); Docker Desktop `Docker.DockerDesktop` (runs Docker-based MCP
+    servers); Deno `DenoLand.Deno` (runs Deno MCP servers); Bun `Oven-sh.Bun` (runs Bun
+    MCP servers).
 - **Install (S07)** - exact mirror of `vault.py`:
   - If `plugins/database/<id>.json` exists and `plugins/downloaded/<id>/` exists: reuse
     that registry file (already installed), no re-download.
@@ -698,11 +769,36 @@ Given project description D:
     - starts `http://` or `https://` → kind `url`: write
       `plugins/downloaded/<id>/source.txt` containing `source` + newline.
     - first word in `npx uvx node python python3 docker deno bun` → kind `command`:
-      write `plugins/downloaded/<id>/command.txt` containing `source` + newline.
+      write `plugins/downloaded/<id>/command.txt` containing `source` + newline. Then
+      prefetch (next bullet).
     - starts `github.com/` → kind `git`: `git clone --depth 1 https://<source>` into
-      `plugins/downloaded/<id>/` (on failure leave an empty folder; not fatal).
+      `plugins/downloaded/<id>/` (on failure leave an empty folder; not fatal). Then
+      prepare the clone (next bullet).
     - anything else → kind `external`: write `plugins/downloaded/<id>/source.txt`
       containing `source` + newline.
+  - **Prepare after a successful `git` clone** (dependencies only; never changes `health`
+    or the S07 line; a failure or timeout never marks the entry failed and never stops
+    other entries):
+    - `package.json` in the clone: `node_modules/` already present → skip. Otherwise if
+      `pnpm-lock.yaml` and `pnpm` on PATH → `pnpm install --prod --ignore-scripts`; else
+      if `yarn.lock` and `yarn` on PATH → `yarn install --production --ignore-scripts`;
+      else `npm install --omit=dev --no-audit --no-fund --ignore-scripts` (`npm not
+      found` when npm is missing). Run in the clone with `CI=true`, 300 s timeout; a
+      `package.json` that is not valid JSON is recorded and skipped.
+    - Else `pyproject.toml` or `requirements.txt`: `.venv/` already present → skip;
+      `pyproject.toml` with `uv` on PATH → `uv sync` (300 s); otherwise `requirements.txt`
+      → `python -m venv .venv` (180 s) then `.venv`'s python `-m pip install -r
+      requirements.txt` (600 s); `pyproject.toml` without `uv` → recorded
+      `uv not found - install uv first`.
+    - Else `Cargo.toml` → recorded `Rust project - run cargo build --release` (nothing is
+      built). Else → `nothing to prepare`.
+  - **Prefetch for kind `command`** (never changes `health` or the S07 line; a failure
+    never marks the entry failed): when the source starts with `npx` and has a second
+    word `<spec>`, run `npm cache add <spec> --no-audit --no-fund` (300 s, `CI=true`).
+    `npm` missing → recorded `npm not found`; success → `prepared` true, `prepManager`
+    `npm`, `prepDetail` `npm cache ok`; failure → `prepared` false with the first error
+    line (for example `npm failed: 404 ...`). Any other command → `prepared` false,
+    `prepManager` null, `prepDetail` `runs on first use`.
   - `requiresKey` = TRUE only when `type` is `mcp` AND the `id` contains one of:
     `supabase notion figma firecrawl exa tavily apify github meshy context7 openai
     anthropic`; then `keyEnv` = `UNIX_VAULT_` + id uppercased with `-` → `_` + `_KEY`
@@ -710,12 +806,17 @@ Given project description D:
     Otherwise `requiresKey` false and `keyEnv` null.
   - Write `plugins/database/<id>.json` with keys: `id`, `type`, `name`, `source`,
     `version` `"1"`, `installedAt` (ISO UTC), `enabled` true, `requiresKey`, `keyEnv`,
-    `health`, `command`, `url`. Set `url` = source only for type `mcp` + kind `url`; set
-    `command` = source only for type `mcp` + kind `command`; otherwise both null.
+    `health`, `command`, `url`, `prepared` (true/false), `prepManager` (`npm`, `pnpm`,
+    `yarn`, `pip`, `uv`, `cargo` or null), `prepDetail` (short text such as `npm ok`,
+    `npm cache ok`, `runs on first use`, `node_modules already present`,
+    `nothing to prepare`). Set `url` = source only for
+    type `mcp` + kind `url`; set `command` = source only for type `mcp` + kind `command`;
+    otherwise both null.
   - `health`: type not `mcp` → `ok` if the downloaded folder exists and is non-empty,
     else `waiting`; type `mcp` with `url` → `ok` if an HTTP GET succeeds (5 s),
     else `waiting`; type `mcp` with `command` → `ok` if the first word is an executable
-    on PATH, else `waiting`; any other mcp → `waiting`.
+    on PATH, else `waiting`; any other mcp → `external` when its source kind is
+    `external` (for example `claude-in-chrome`), else `waiting`.
   - S07 line per selected entry, in Selected order:
     - `requiresKey` true → ` ⏸ <Name> · <type> · needs a key -> env var <keyEnv>`
     - healthy (`health` is `ok` or `external`) → ` ✅ <Name> · <type> · installed`

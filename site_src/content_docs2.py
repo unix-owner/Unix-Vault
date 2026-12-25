@@ -296,14 +296,14 @@ python vault.py --help          # list subcommands"""
         + table(
             ["Command", "What it does", "Output"],
             [
-                ["<code>menu</code>", "Opens the interactive terminal menu (options 1–10, <code>q</code> quits).", "Plainer terminal wording of the same flow; chat uses the exact S01–S40 templates"],
+                ["<code>menu</code>", "Opens the interactive terminal menu (options 1–10, <code>q</code> quits).", "Plainer terminal wording of the same flow; chat uses the exact S01–S41 templates. Before installing it offers missing companion apps with winget"],
                 ["<code>validate</code>", "Checks catalog fields, id format, types, duplicates, registry entries and expansion ids.", "<code>Validation: OK (N entries)</code> or a problem list and exit code 1"],
                 ["<code>sync</code>", "Regenerates <code>plugins/plugin list.txt</code>, <code>skill list.txt</code> and <code>mcp list.txt</code>.", "<code>Synced N entries.</code>"],
                 ["<code>backup</code>", "Zips catalogs, instructions, expansions and registry.", "Prints the zip path, e.g. <code>...\\backups\\unix-vault-&lt;stamp&gt;.zip</code>"],
                 ["<code>list [--type T] [--installed]</code>", "Lists catalog entries as id / type / name / description columns; <code>--type</code> filters. With <code>--installed</code> lists registry entries as id / type / health / on|off.", "Plain aligned columns"],
                 ["<code>add &lt;id&gt; &lt;type&gt; &lt;name&gt; &lt;source&gt; [description]</code>", "Appends an entry to <code>plugins.txt</code> and regenerates views.", "<code>Added &lt;id&gt;.</code> (or <code>&lt;id&gt; already in the catalog.</code>)"],
                 ["<code>remove &lt;id&gt; [--installed]</code>", "Removes the catalog entry and syncs views; <code>--installed</code> also deletes files and registry JSON.", "<code>Removed &lt;id&gt; from catalog.</code> and optionally <code>Installed files deleted.</code>"],
-                ["<code>install &lt;id|all&gt; [--force]</code>", "Installs one entry or all; <code>--force</code> re-downloads.", "Per-entry line: mark, name, health, detail, plus <code>needs a key -&gt; env var …</code> when relevant"],
+                ["<code>install &lt;id|all&gt; [--force] [--apps]</code>", "Installs one entry or all; <code>--force</code> re-downloads. Git clones get dependencies prepared and <code>npx</code> commands are prefetched into the npm cache. <code>--apps</code> first installs missing companion apps with <code>winget</code>.", "Per-entry line: mark, name, health, detail, plus <code>needs a key -&gt; env var …</code> and <code>deps: …</code> when relevant; <code>install all</code> ends with <code>Health check: …</code>"],
                 ["<code>connect &lt;id|all&gt;</code>", "Re-runs health checks and saves the new health.", "Lines like <code> ✅ Name   ok</code> or <code> ⏸ Name   waiting</code>"],
                 ["<code>new &lt;id&gt; [--type T] [--name ...] [--source ...] [--description ...]</code>", "Scaffolds an entry from <code>templates/</code> into <code>plugins/downloaded/&lt;id&gt;/</code> and adds it to the catalog.", "<code>Scaffolded &lt;id&gt; (&lt;type&gt;) in plugins/downloaded/&lt;id&gt;</code>"],
             ],
@@ -325,6 +325,7 @@ python vault.py remove my-skill --installed
 # Install and re-check
 python vault.py install all
 python vault.py install my-skill --force
+python vault.py install blender-mcp --apps     # also winget-install missing Blender
 python vault.py connect all
 
 # Scaffold a new plugin from templates
@@ -337,8 +338,8 @@ python vault.py backup"""
         + table(
             ["Kind", "Files"],
             [
-                ["git (<code>github.com/…</code>)", "<code>plugins/downloaded/&lt;id&gt;/</code> is a shallow clone"],
-                ["command", "<code>plugins/downloaded/&lt;id&gt;/command.txt</code>"],
+                ["git (<code>github.com/…</code>)", "<code>plugins/downloaded/&lt;id&gt;/</code> is a shallow clone, then dependencies are installed (npm/pnpm/yarn, uv/pip) and recorded in <code>prepared</code>, <code>prepManager</code>, <code>prepDetail</code>"],
+                ["command", "<code>plugins/downloaded/&lt;id&gt;/command.txt</code>; <code>npx</code> packages are prefetched with <code>npm cache add</code>"],
                 ["url / external", "<code>plugins/downloaded/&lt;id&gt;/source.txt</code>"],
                 ["always", "<code>plugins/database/&lt;id&gt;.json</code> registry entry"],
             ],
@@ -388,7 +389,7 @@ doc(
                 ["API routes", "<code>routes/vault_api.py</code> — Flask blueprint for <code>/api/vault/*</code>"],
                 ["Page + static", "template for <code>/vault</code>, <code>static/js/vault.js</code>, <code>static/css/vault.css</code>"],
                 ["Seeds", "<code>vault_seed/agent.md</code>, <code>rules.md</code>, <code>skill.md</code> (byte-identical to the vault's copies), plus seed snapshots of <code>plugins.txt</code> and the two expansion packs"],
-                ["Tests", "<code>tests/vault_engine.py</code> (28 checks) and the app's <code>tests/vault_api.py</code> (24 checks)"],
+                ["Tests", "<code>tests/vault_engine.py</code> (55 checks, including dependency preparation and companion apps) and the app's <code>tests/vault_api.py</code> (26 checks)"],
             ],
         )
         + "<h2>Home folder resolution</h2>"
@@ -407,7 +408,8 @@ else                            → DATA_DIR/vault  (first-run fallback)"""
                 ["GET / POST", "<code>/api/vault/catalog</code>", "Read catalog entries / add a catalog entry"],
                 ["DELETE", "<code>/api/vault/catalog/&lt;entry_id&gt;?installed=1</code>", "Remove a catalog entry (and its installed files)"],
                 ["POST", "<code>/api/vault/suggest</code>", "Keyword suggestions for a description"],
-                ["POST", "<code>/api/vault/install</code>", "Install selected ids (runs health checks)"],
+                ["POST", "<code>/api/vault/install</code>", "Install selected ids: clone or marker, prepare dependencies / prefetch <code>npx</code> packages, write registry, run health checks"],
+                ["POST", "<code>/api/vault/apps</code>", "<code>{ids}</code> lists missing companion apps and toolchains for the picked MCPs; <code>{ids, install: true}</code> installs them with <code>winget</code> and returns per-app results"],
                 ["POST", "<code>/api/vault/toggle</code>", "Flip <code>enabled</code> for an installed entry"],
                 ["POST", "<code>/api/vault/health</code>", "Re-check every installed entry"],
                 ["POST", "<code>/api/vault/context</code>", "Build the injected instruction context"],
@@ -432,7 +434,8 @@ python integration/app/tests/vault_engine.py
 python -m py_compile vault.py integration/app/modules/unix_vault.py integration/app/routes/vault_api.py
 node --check integration/app/static/js/vault.js"""
         )
-        + "<p>CI runs on pushes to <code>main</code>/<code>master</code> and pull requests with Python 3.12 and Node 20. The 28 engine checks cover catalog parsing, suggest, install, toggle, expansions, capacity, session, catalog edit, state and bootstrap seed. The web app adds its own API checks for the routes above.</p>"
+        + "<p>CI runs on pushes to <code>main</code>/<code>master</code> and pull requests with Python 3.12 and Node 20. The 55 engine checks cover catalog parsing, suggest, install, dependency preparation, companion apps, npm prefetch, toggle, expansions, capacity, session, catalog edit, state and bootstrap seed. The web app adds its own API checks for the routes above, including <code>/api/vault/apps</code>.</p>"
+        + "<p>In the web UI, pressing install first calls <code>/api/vault/apps</code>; if apps are missing it shows a confirmation listing them and, on OK, calls it again with <code>install: true</code> before <code>/api/vault/install</code>. The install list shows each entry's dependency status next to its health badge.</p>"
     ),
 )
 
@@ -535,7 +538,7 @@ doc(
     nav="Screen reference",
     group="Reference",
     eyebrow="Reference · 01",
-    title="All 40 chat screens at a glance",
+    title="All 41 chat screens at a glance",
     lede="Every response the AI can send while the Vault is active is one of these numbered templates in agent.md. Use this index to jump from a state to its screen and expected next state.",
     read=9,
     body=(
@@ -547,10 +550,11 @@ doc(
                 ["S02", "Picker (AI option + entries)", "<code>PICKER</code>", "numbers toggle · s → S03 · d → S06 · b → S01"],
                 ["S03", "Picker search prompt", "<code>PICKER_SEARCH</code>", "query → S02 filtered"],
                 ["S04", "Describe your project prompt", "<code>SUGGEST_PROMPT</code>", "description → S05"],
-                ["S05", "Suggestions (all picks incl. rule extras) + every expansion rule + Selected", "<code>SELECTED</code>", "1 → S07 · 2 → S02 · 3 → S06R · 4 → S06C"],
-                ["S06", "Selected (manual picker)", "<code>SELECTED</code>", "1 → S07 · 2 → S02 · 3 → S06R · 4 → S06C"],
+                ["S05", "Suggestions (all picks incl. rule extras) + every expansion rule + Selected", "<code>SELECTED</code>", "1 → S41 or S07 · 2 → S02 · 3 → S06R · 4 → S06C"],
+                ["S06", "Selected (manual picker)", "<code>SELECTED</code>", "1 → S41 or S07 · 2 → S02 · 3 → S06R · 4 → S06C"],
                 ["S06R", "Remove some prompt", "<code>SELECTED_REMOVE</code>", "numbers → S06 or S02"],
                 ["S06C", "Custom message prompt", "<code>SELECTED_CUSTOM</code>", "text → re-suggested S05"],
+                ["S41", "Companion apps prompt (only when apps/toolchains are missing)", "<code>APPS_PROMPT</code>", "y → install apps with winget, then install + S07 · anything else → install + S07"],
                 ["S07", "Install report", "<code>DONE</code>", "normal conversation; trigger reopens"],
                 ["S08", "Vault closed.", "<code>OFF</code>", "normal conversation"],
             ],
@@ -559,7 +563,7 @@ doc(
         + table(
             ["Screen", "Name / purpose", "State after"],
             [
-                ["S09", "Newest session file + Continue with these plugins? (y/n)", "<code>RESUME_PROMPT</code>"],
+                ["S09", "Newest session file + Continue with these plugins? (y/n)", "<code>RESUME_PROMPT</code>; y → S41 or S07"],
                 ["S10", "Catalog list: <code>Catalog: &lt;N&gt; entries</code> + lines + S01", "<code>MAIN</code>"],
                 ["S11", "Import path prompt", "<code>IMPORT_PATH</code>"],
                 ["S12", "Export result: <code>Exported: exports/…zip</code> + S01", "<code>MAIN</code>"],
@@ -593,6 +597,7 @@ S08  Vault closed.
 S16  ⚙️  Settings  (two spaces after the gear)
 S39   1.) Backup  2.) Restore latest  3.) Reset   (two spaces between options)
 S40  Type RESET to delete downloaded plugins, registry and cache:
+S41  Companion apps for this setup:  →  Install them now with winget? (y/n)
 S03  Search:"""
         )
         + callout("info", "Canonical source of truth", "Templates live in <code>agent.md</code>. This table is an index, not a replacement — when writing a reply always copy the fenced template from <code>agent.md</code>.")
@@ -618,8 +623,8 @@ doc(
         + table(
             ["Reply", "Option", "You get"],
             [
-                ["<code>1</code>", "Start a project", "Picker S02 → Selected loop → install S07"],
-                ["<code>2</code>", "Resume last session", "S09 newest session file + y/n"],
+                ["<code>1</code>", "Start a project", "Picker S02 → Selected loop → S41 (if apps missing) → install S07"],
+                ["<code>2</code>", "Resume last session", "S09 newest session file + y/n → S41 or S07"],
                 ["<code>3</code>", "Browse catalog", "S10 all 91 entries with ids"],
                 ["<code>4</code>", "Settings", "S16"],
                 ["<code>5</code>", "Import setup", "S11 path prompt → Imported N entries"],
@@ -682,7 +687,7 @@ UNIX_VAULT_CONTEXT7_KEY             example for context7"""
         + "<h2>Numbers worth remembering</h2>"
         + code(
             """91 catalog entries     29 plugins · 28 MCPs · 18 skills · 16 agents
-40 chat screens        S01–S40
+41 chat screens        S01–S41
 100 base listing slots + 100 per shipped expansion = 300 capacity
 up to 6 initial suggestion picks + rule extras    59 stop words
 5-second timeout      MCP URL health checks (ok only on 2xx/3xx)
@@ -756,8 +761,13 @@ doc(
             [
                 ["<code>⏸ … needs a key -&gt; env var …</code>", "MCP id contains a key hint", "Set the variable (see API keys) and re-run Health check."],
                 ["<code>⏸ … · waiting</code> after health check", "Folder empty, URL request failed or returned 4xx/5xx within 5s, or command not on PATH", "Run <code>python vault.py install &lt;id&gt; --force</code>, check network or install the executable."],
-                ["<code>❌ … failed</code> in the chat install report", "A selected non-key entry did not end installed and healthy, or an install error occurred; the chat template shows its failed form (the CLI's own <code>install</code> output uses marks instead of this line)", "Retry the entry or run <code>python vault.py install &lt;id&gt; --force</code>; other entries in the batch are still processed."],
+                ["<code>❌ … failed</code> in the chat install report", "A selected non-key entry did not end installed and healthy, or an install error occurred; the chat template shows its failed form (the CLI's own <code>install</code> output uses marks instead of this line). External connectors with health <code>external</code> count as installed", "Retry the entry or run <code>python vault.py install &lt;id&gt; --force</code>; other entries in the batch are still processed."],
                 ["GitHub clone empty", "No git, no network, or bad repo path", "Install git / check the URL in the source field; retry install."],
+                ["S41 lists an app you already have", "The app is installed somewhere the detector doesn't check (non-standard drive, portable build) or wasn't detected on PATH", "Answer n to skip it, or use <code>python vault.py install &lt;id&gt; --apps</code> only when needed. Detection checks PATH commands and the standard Windows install folders."],
+                ["Companion app failed in CLI / web install", "<code>winget</code> missing, non-Windows system, or winget exited non-zero (timeout 900 s per app)", "Install the app from its own site, then re-run health checks; the Vault install itself still finishes."],
+                ["<code>deps: npm not found</code> / <code>uv not found - install uv first</code> / <code>npm failed: …</code>", "Dependency preparation ran after a clone but the toolchain was missing or the install command failed. The entry is still installed; <code>prepared</code> stays false and <code>prepDetail</code> records why", "Install Node.js / uv (Settings or S41 offers the toolchain), then remove and reinstall the entry, or run the package manager manually in <code>plugins/downloaded/&lt;id&gt;/</code>."],
+                ["<code>deps: npm failed: 404 …</code> for an <code>npx</code> command MCP", "The package isn't published on npm under that name, or npm is offline. The command marker is written and health still depends on <code>npx</code> being on PATH", "Check the source string or run the command once manually; prefetch failure never marks the MCP failed."],
+                ["<code>package.json is not valid JSON</code>", "The cloned repo's manifest is malformed", "Fix the clone or use another source; nothing was installed into <code>node_modules/</code>."],
                 ["A keyed entry needs a different env var claimed by another tool", "Naming is fixed", "Rename the variable via your client config, or alias it in the shell."],
             ],
         )
@@ -782,7 +792,7 @@ Validation: 2 problem(s)
             [
                 ["AI asks you to run <code>python vault.py</code> after AUV", "It hasn't loaded <code>agent.md</code>/<code>rules.md</code>/<code>skill.md</code> — inject them and say AUV again."],
                 ["AI collapses spacing (e.g. one space in Settings)", "Re-read section 1a (whitespace hotspots) in agent.md; copy templates from the file."],
-                ["AI installs before Selected → 1", "Binding rule 13: install only on <code>1.) Let's start working!</code>. Reset the state with AUV."],
+                ["AI installs before Selected → 1", "Binding rule 13: install only on <code>1.) Let's start working!</code> (or y on S09). S41 only installs apps after its own y reply. Reset the state with AUV."],
                 ["AI explains what happened after a screen", "Contract rule 2/3: one screen per message, no extra text."],
             ],
         )

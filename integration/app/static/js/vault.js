@@ -173,14 +173,29 @@
     if (!ids.length) return toast('Nothing selected');
     show('v-install');
     $('#v-results').innerHTML = '<div class="vrow"><span class="vdesc">Installing...</span></div>';
+    let appResults = [];
+    const check = await api('/api/vault/apps', { method: 'POST', body: { ids, install: false } });
+    if (check.needed && check.needed.length) {
+      const list = check.needed.map(a => `${a.name} (${a.why})`).join('\n');
+      if (window.confirm(`This setup can use these companion apps that are not installed yet:\n\n${list}\n\nInstall them now with winget?`)) {
+        $('#v-results').innerHTML = '<div class="vrow"><span class="vdesc">Installing companion apps...</span></div>';
+        const applied = await api('/api/vault/apps', { method: 'POST', body: { ids, install: true } });
+        appResults = applied.results || [];
+      }
+    }
     const out = await api('/api/vault/install', {
       method: 'POST', body: { ids, description: S.description },
     });
     S.context = out.context || '';
-    $('#v-results').innerHTML = out.results.map(r => `<div class="vrow">
+    const appRows = appResults.map(a => `<div class="vrow">
+      <span class="vname">${esc(a.name)}</span>
+      <span class="badge ${a.ok ? 'ok' : 'bad'} mini">${a.ok ? 'app installed' : 'app skipped'}</span>
+      <span class="vdesc">${esc(a.detail || '')} &middot; winget ${esc(a.winget)}</span>
+    </div>`).join('');
+    $('#v-results').innerHTML = appRows + out.results.map(r => `<div class="vrow">
       <span class="vname">${esc(r.name)}</span>
       <span class="badge ${tone(r.health)} mini">${esc(r.status)}</span>
-      <span class="vdesc">${esc(r.detail || '')}${r.requiresKey ? ' - key: ' + esc(r.keyEnv) : ''}</span>
+      <span class="vdesc">${esc(r.detail || '')}${r.prepDetail && r.prepDetail !== 'nothing to prepare' ? ' - deps: ' + esc(r.prepDetail) : ''}${r.requiresKey ? ' - key: ' + esc(r.keyEnv) : ''}</span>
     </div>`).join('');
     const ok = out.results.filter(r => r.health === 'ok' || r.health === 'external').length;
     $('#v-install-sum').textContent = ok + ' ok, ' + (out.results.length - ok) + ' pending';

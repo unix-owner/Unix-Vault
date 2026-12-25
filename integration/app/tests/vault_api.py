@@ -7,6 +7,7 @@ developer's Downloads vault is never touched.
 import os
 import sys
 import tempfile
+from unittest import mock
 
 TMP = tempfile.mkdtemp(prefix='unichk-vault-api-')
 os.environ['DATA_DIR'] = TMP
@@ -15,7 +16,7 @@ os.environ['UNIX_VAULT_HOME'] = os.path.join(TMP, 'vault')
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app import accounts, app  # noqa: E402
+from app import accounts, app, unix_vault  # noqa: E402
 
 n = 0
 
@@ -77,6 +78,23 @@ def test_install_context():
        and '## agent.md' in data['context'])
 
 
+def test_apps_endpoint():
+    c = client()
+    Vault = type(unix_vault)
+    with mock.patch.object(Vault, '_app_installed', return_value=False):
+        r = c.post('/api/vault/apps', json={'ids': ['blender-mcp', 'unknown-id', 7]})
+        data = r.get_json()
+        ok('apps check lists missing companion apps', r.status_code == 200
+           and [a['id'] for a in data['needed']] == ['blender']
+           and data['results'] == [])
+        with mock.patch.object(Vault, '_install_app', side_effect=[(True, 'installed'), (False, 'winget failed (1)')]) as ia:
+            r = c.post('/api/vault/apps', json={'ids': ['blender-mcp', 'playwright-mcp'], 'install': True})
+            data = r.get_json()
+            ok('apps install runs winget wrapper per needed app',
+               r.status_code == 200 and ia.call_count == 2
+               and [x['ok'] for x in data['results']] == [True, False])
+
+
 def test_toggle():
     c = client()
     r = c.post('/api/vault/toggle', json={'id': 'playwright-mcp'})
@@ -119,8 +137,8 @@ def test_backup_restore():
 
 if __name__ == '__main__':
     for fn in (test_gate, test_state, test_catalog_cap, test_suggest_rules,
-               test_install_context, test_toggle, test_expansion_roundtrip,
-               test_import, test_backup_restore):
+               test_install_context, test_apps_endpoint, test_toggle,
+               test_expansion_roundtrip, test_import, test_backup_restore):
         fn()
         print(f'{fn.__name__}: ok')
     print(f'unix vault api: {n}/{n} checks passed')

@@ -54,6 +54,17 @@ def install():
     return jsonify({'results': results, 'session': session, 'context': context})
 
 
+@bp.route('/api/vault/apps', methods=['POST'])
+def apps():
+    """List the companion apps the picked MCPs need; install them with winget on request."""
+    body = _body()
+    ids = [i for i in body.get('ids') or [] if isinstance(i, str)][:50]
+    entries = [e for e in (unix_vault.entry(i) for i in ids) if e]
+    needed = unix_vault.needed_apps(entries)
+    results = unix_vault.install_apps(needed) if body.get('install') and needed else []
+    return jsonify({'needed': needed, 'results': results})
+
+
 @bp.route('/api/vault/health', methods=['POST'])
 def health():
     return jsonify(unix_vault.check_all())

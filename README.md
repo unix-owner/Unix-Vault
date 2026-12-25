@@ -9,6 +9,7 @@ Unix Vault is a local catalog and installer for AI tooling - MCP servers, skills
 - [Main menu reference](#main-menu-reference)
 - [Settings menu reference](#settings-menu-reference)
 - [How AI suggestions work](#how-ai-suggestions-work)
+- [Companion apps and dependency preparation](#companion-apps-and-dependency-preparation)
 - [Catalog format](#catalog-format)
 - [Expansions](#expansions)
 - [Registry and health](#registry-and-health)
@@ -25,7 +26,7 @@ Unix Vault is a local catalog and installer for AI tooling - MCP servers, skills
 
 **Unix Vault** is a local catalog and installer for AI tooling - MCP servers, skills, plugins and agents. To use it in chat, say `Activate Unix Vault` or its shorthand `AUV` (you can also say `open Unix Vault` or `/vault`): the assistant itself replies with the Vault menu, starting `🧰 Unix Vault activated.`, and waits for your reply. The Main Menu is `1.) Start a project`, `2.) Resume last session`, `3.) Browse catalog`, `4.) Settings`, `5.) Import setup`, `6.) Export / share setup`, `7.) Search plugins`, `8.) Help`, `9.) Update catalog`, `10.) Close vault` (or `q`). Reply with a number to choose; to open the same menu from a terminal or the web app, run `python vault.py` or visit `/vault`.
 
-Choose `1.) Start a project` to open the picker: `1.) ✨ AI will suggest` is always first, followed by catalog entries numbered from `2.)` as `Name · type · what it does`. Reply with a number to toggle a pick (`✅` marks it), `s` to search, `d` when you are done, or `b` to go back. Picking `1.) AI will suggest` asks you to describe your project; reply with a prompt (a long one is fine) and the Vault suggests ranked entries with reasons, plus any entries required by binding expansion rules. The `Selected:` screen then repeats `1.) Let's start working!`, `2.) Add more`, `3.) Remove some` and `4.) Custom message` until you choose `1` - only then does it install the picks into `plugins/downloaded/`, register them in `plugins/database/`, health-check every entry (MCPs probe their URL or command; other types check that their folder is non-empty), save the session under `sessions/`, and ask what you are building first.
+Choose `1.) Start a project` to open the picker: `1.) ✨ AI will suggest` is always first, followed by catalog entries numbered from `2.)` as `Name · type · what it does`. Reply with a number to toggle a pick (`✅` marks it), `s` to search, `d` when you are done, or `b` to go back. Picking `1.) AI will suggest` asks you to describe your project; reply with a prompt (a long one is fine) and the Vault suggests ranked entries with reasons, plus any entries required by binding expansion rules. The `Selected:` screen then repeats `1.) Let's start working!`, `2.) Add more`, `3.) Remove some` and `4.) Custom message` until you choose `1`. Only then does it ask about anything missing: if a picked MCP needs a companion app (Blender, Roblox Studio, Unity Hub, Epic Games Launcher, Godot, Figma, Google Chrome) or toolchain (Node.js LTS, uv, Python 3.12, Docker Desktop, Deno, Bun) that is not installed, screen S41 lists every missing app with its `winget` id and asks `Install them now with winget? (y/n)`. Then it installs the picks into `plugins/downloaded/` (GitHub repos are shallow-cloned and their dependencies prepared with npm/pnpm/yarn, uv or pip; `npx` MCP packages are prefetched into the npm cache), registers them in `plugins/database/`, health-checks every entry (MCPs probe their URL or command; other types check that their folder is non-empty), saves the session under `sessions/`, and asks what you are building first.
 
 `4.) Settings` manages the rest: add, edit or remove expansions; add or remove catalog plugins; enable or disable installed plugins; view API key instructions; run a health check; view installed entries; and back up, restore or reset. API keys are never stored in catalog or registry files - set the environment variable shown (for example `setx UNIX_VAULT_GITHUB_MCP_KEY "your-key"` on Windows) and restart the tool. From a terminal, `python vault.py validate` checks the catalog, registry and expansions, `python vault.py sync` regenerates the per-type list files, and `.\sync-integration.ps1` mirrors the web app copy in `integration/`.
 
@@ -35,18 +36,18 @@ Choose `1.) Start a project` to open the picker: `1.) ✨ AI will suggest` is al
 
 - **Triggers** (case-insensitive): `Activate Unix Vault`, `Activate the Unix Vault`, `AUV` (short for Activate Unix Vault), `Open Unix Vault`, `/vault`.
 - **One screen per message.** The assistant prints the current screen itself from `agent.md`, then stops and waits. It never opens a terminal or asks you to run `vault.py`.
-- **Strict templates.** Screens are numbered `S01`-`S40` in `agent.md`. Each has an exact text template, a fill rule, an error line and a `Reply -> Next -> State` table. `AUV`-triggered Main Menu is `S01`.
+- **Strict templates.** Screens are numbered `S01`-`S41` in `agent.md`. Each has an exact text template, a fill rule, an error line and a `Reply -> Next -> State` table. `AUV`-triggered Main Menu is `S01`. S41 is the optional companion-apps prompt that can appear between Selected (or a resumed session) and the install report; it is skipped entirely when nothing is missing.
 - **No extra text.** While the Vault is open, replies carry only the template text (placeholders filled); multiple spaces are literal (for example `⚙️  Settings` has two spaces).
 - **Invalid replies.** A menu screen is re-sent with its error line (for example `Pick 1-4.`); a prompt is re-sent unchanged.
-- **`rules.md`** makes these rules binding and adds safety rules: no secrets in chat, one failed install never blocks the batch, every MCP is health-checked.
+- **`rules.md`** makes these rules binding and adds safety rules: no secrets in chat, one failed install or dependency preparation never blocks the batch, every MCP is health-checked, and missing companion apps are only installed after the S41 `y` confirmation.
 - **`skill.md`** is the `unix-vault` skill card describing when and how to render the Vault menu.
 
 ## Main menu reference
 
 | Option | What it does |
 |---|---|
-| `1.) Start a project` | Opens the catalog picker (`1.) ✨ AI will suggest` + entries). Picks go to the Selected screen and install after `1.) Let's start working!`. |
-| `2.) Resume last session` | Shows the newest `sessions/*.md` file and asks `Continue with these plugins? (y/n)`. On `y` it re-installs those catalog entries as a resumed session. |
+| `1.) Start a project` | Opens the catalog picker (`1.) ✨ AI will suggest` + entries). Picks go to the Selected screen and install after `1.) Let's start working!` (with S41 first when companion apps or toolchains are missing). |
+| `2.) Resume last session` | Shows the newest `sessions/*.md` file and asks `Continue with these plugins? (y/n)`. On `y` it checks missing companion apps (S41 if any), then re-installs those catalog entries as a resumed session. |
 | `3.) Browse catalog` | Prints `Catalog: <N> entries` and one line per entry: ` Name · type · what it does  [id]`. |
 | `4.) Settings` | Opens the Settings menu (see below). |
 | `5.) Import setup` | Asks for a path to `plugins.txt`, `plugin list.txt` or `mcp.json`; imports new entries and reports `Imported <N> entries.` |
@@ -67,7 +68,7 @@ Choose `1.) Start a project` to open the picker: `1.) ✨ AI will suggest` is al
 | `5.) Remove plugins` | Removes an entry from `plugins.txt`; optionally also deletes `plugins/downloaded/<id>/` and `plugins/database/<id>.json`. |
 | `6.) Enable / disable plugins` | Lists installed entries as `<Name> [<id>] - on/off` and toggles the chosen one. |
 | `7.) API keys & tokens` | Lists installed entries that need a key and shows the `setx <ENV_VAR> "your-key-here"` command. Never prints or stores key values. |
-| `8.) Health check` | Re-checks every installed entry and saves each as `ok` or `waiting`, showing `✅` / `⏸` marks. |
+| `8.) Health check` | Re-checks every installed entry and saves each as `ok`, `waiting` or `external`, showing `✅` / `⏸` / `ℹ️` marks. |
 | `9.) View installed` | Lists installed entries with mark, name, type, on/off state and `installedAt` timestamp. |
 | `10.) Backup / restore / reset` | `1.` Backup zip (catalogs, instructions, expansions and registry), `2.` Restore latest backup (extracts the newest zip into the Vault root; reports `No backups.` when none exist), `3.` Reset (requires typing `RESET`; empties `plugins/downloaded`, `plugins/database` and `plugins/cache`). |
 | `b.) Back` | Returns to the Main Menu. |
@@ -153,30 +154,70 @@ playwright-mcp
 - Shipped expansions: `ai-design-studio.txt` (**AI Design Studio**, 5 ids, capacity 100) and `game-3d-builder.txt` (**Game & 3D Builder**, 6 ids, capacity 100).
 - Full format notes: `expansions/expansion rules.txt`.
 
+## Companion apps and dependency preparation
+
+A clone gives you source files, not a ready tool, so the installer prepares what it can after a successful install. Nothing here runs before you confirm a selection (S41 or `1.) Let's start working!`), and failures are recorded without failing the entry.
+
+**Companion apps (S41).** After reply `1` on Selected (or `y` on a resumed session), the Vault collects the desktop apps and toolchains the picked MCPs need that are not already installed. `needed_apps()` deduplicates them in Selected order:
+
+| Picked MCP | Missing app offered | `winget` id |
+|---|---|---|
+| `blender-mcp` | Blender | `BlenderFoundation.Blender` |
+| `roblox-studio` | Roblox Studio | `Roblox.RobloxStudio` |
+| `unity-mcp` | Unity Hub | `Unity.UnityHub` |
+| `unreal-mcp` | Epic Games Launcher (Unreal Engine) | `EpicGames.EpicGamesLauncher` |
+| `godot-mcp` | Godot | `GodotEngine.GodotEngine` |
+| `figma-console` | Figma | `Figma.Figma` |
+| `claude-in-chrome`, `chrome-devtools` | Google Chrome | `Google.Chrome` |
+| Command MCP starting `npx` or `node` | Node.js LTS | `OpenJS.NodeJS.LTS` |
+| Command MCP starting `uvx` | uv | `astral-sh.uv` |
+| Command MCP starting `python` or `python3` | Python 3.12 | `Python.Python.3.12` |
+| Command MCP starting `docker` | Docker Desktop | `Docker.DockerDesktop` |
+| Command MCP starting `deno` | Deno | `DenoLand.Deno` |
+| Command MCP starting `bun` | Bun | `Oven-sh.Bun` |
+
+An app counts as installed when a command is on `PATH` (`node`/`npm`, `python`/`python3`/`py`, `uv`/`uvx`, `docker`, `deno`, `bun`) or a standard Windows install path exists (for example `%PROGRAMFILES%\Blender Foundation\Blender *\blender.exe`). When nothing is missing, S41 is skipped and the install report follows directly. Replying `y` on S41 runs `winget install --exact --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity --id <id>` for each listed app, one at a time, with a 900 s timeout; one failure never stops the rest. Any other reply skips the apps. On non-Windows systems or when `winget` is absent the step is skipped with a note and the install continues. `python vault.py install <id|all> --apps` and `POST /api/vault/apps` expose the same gate.
+
+**Repo dependencies.** After a successful `git clone`, `prepare_entry()` looks for a manifest in the clone:
+
+| Manifest | Command | `prepManager` |
+|---|---|---|
+| `package.json` | `pnpm install --prod --ignore-scripts` when `pnpm-lock.yaml` exists and pnpm is on `PATH`; else `yarn install --production --ignore-scripts` when `yarn.lock` exists and yarn is on `PATH`; else `npm install --omit=dev --no-audit --no-fund --ignore-scripts`. Skipped when `node_modules/` already exists. | `npm`, `pnpm` or `yarn` |
+| `pyproject.toml` / `requirements.txt` | `uv sync` when `pyproject.toml` exists and uv is on `PATH`; else `python -m venv .venv` then `.venv/Scripts/python -m pip install -r requirements.txt` (`.venv/bin/python` on Unix). Skipped when `.venv/` already exists. | `uv` or `pip` |
+| `Cargo.toml` | Nothing is built; the note reads `Rust project - run cargo build --release`. | `cargo` |
+| none | Nothing to do. | `null` |
+
+Preparation runs with `CI=true` (300 s timeout for npm/pnpm/yarn/uv, 180 s for the venv, 600 s for pip). The result is stored in the registry as `prepared` (boolean), `prepManager` and `prepDetail` (for example `npm ok`, `node_modules already present`, `npm failed: <first error line>`, `uv not found - install uv first`, `nothing to prepare`). A malformed `package.json` is reported as `package.json is not valid JSON`. Preparation never changes an entry's `health` and never fails an install.
+
+**Command MCP prefetch.** When the source of a `kind = command` MCP starts with `npx`, `prepare_command()` runs `npm cache add <spec> --no-audit --no-fund` (300 s) so the package is already in the npm cache. Success is recorded as `prepared: true`, `prepManager: "npm"`, `prepDetail: "npm cache ok"`; a missing npm as `npm not found`; a failure with the first error line (for example `npm failed: 404 ...`). Other command MCPs record `runs on first use`. The CLI prints an indented `deps: <prepDetail>` line whenever `prepManager` is set; the chat S07 report never shows preparation lines.
+
 ## Registry and health
 
 Installing an entry creates one JSON file per entry in `plugins/database/<id>.json`, matching `plugins/registry.schema.json`:
 
 ```json
 {
-  "id": "context7",
+  "id": "playwright-mcp",
   "type": "mcp",
-  "name": "Context7",
-  "source": "https://mcp.context7.com/mcp",
+  "name": "Playwright MCP",
+  "source": "npx @playwright/mcp@latest",
   "version": "1",
   "installedAt": "2026-12-23T19:10:00Z",
   "enabled": true,
   "requiresKey": false,
   "keyEnv": null,
   "health": "ok",
-  "command": null,
-  "url": "https://mcp.context7.com/mcp"
+  "command": "npx @playwright/mcp@latest",
+  "url": null,
+  "prepared": true,
+  "prepManager": "npm",
+  "prepDetail": "npm cache ok"
 }
 ```
 
-- **Files:** `plugins/downloaded/<id>/` holds the clone or a `command.txt` / `source.txt`; `plugins/database/<id>.json` is the registry entry.
-- **Health values:** the health check stores `ok` or `waiting`. The schema also allows `external` and `failed`, and marks are `✅` ok, `⏸` waiting, `ℹ️` external, `❌` failed (used in the chat install report).
-- **Checks:** non-MCP entries are `ok` when their downloaded folder is non-empty; MCP URLs are checked with a 5-second HTTP GET and are `ok` only when it succeeds with a 2xx/3xx response (a 4xx/5xx status leaves them `waiting`); MCP commands are `ok` when the executable is on `PATH`; any other MCP is `waiting`.
+- **Files:** `plugins/downloaded/<id>/` holds the clone (with its prepared `node_modules/` or `.venv/`) or a `command.txt` / `source.txt`; `plugins/database/<id>.json` is the registry entry.
+- **Health values:** the health check stores `ok`, `waiting` or `external`; the schema also allows `failed`, and marks are `✅` ok, `⏸` waiting, `ℹ️` external, `❌` failed (used in the chat install report).
+- **Checks:** non-MCP entries are `ok` when their downloaded folder is non-empty; MCP URLs are checked with a 5-second HTTP GET and are `ok` only when it succeeds with a 2xx/3xx response (a 4xx/5xx status leaves them `waiting`); MCP commands are `ok` when the executable is on `PATH`; any other MCP is `external` when its source kind is `external` (for example `claude-in-chrome`), otherwise `waiting`.
 - **Enable/disable:** toggling flips `enabled` in the registry without deleting files.
 - **Re-check:** `python vault.py connect <id|all>` or Settings -> `8.) Health check`.
 
@@ -199,7 +240,7 @@ plugins: taste-skill, playwright-mcp
 
 - `<slug>` is the lowercase project description reduced to alphanumeric runs joined by `-`, trimmed and cut to 40 characters (or `session` when empty).
 - If no description was given, the project line reads `(not described)`.
-- `2.) Resume last session` opens the newest session file and reinstalls the catalog entries listed after `plugins:` when you reply `y`.
+- `2.) Resume last session` opens the newest session file, checks missing companion apps (S41 if any) and reinstalls the catalog entries listed after `plugins:` when you reply `y`.
 
 ## API keys
 
@@ -222,7 +263,7 @@ Unix Vault/
 ├─ vault.py                    CLI + interactive menu (stdlib only)
 ├─ vault.json                  config: name, version, home, catalogs, instruction files, paths
 ├─ plugins.txt                 master catalog (91 entries)
-├─ agent.md                    chat protocol + screen templates S01-S40 (injected)
+├─ agent.md                    chat protocol + screen templates S01-S41 (injected)
 ├─ rules.md                    binding Vault rules (injected)
 ├─ skill.md                    unix-vault skill card (injected)
 ├─ templates/                  scaffolding for `vault new` (mcp.json, plugin.json, skill.md)
@@ -261,7 +302,7 @@ Unix Vault/
 | `python vault.py list [--type skill\|mcp\|plugin\|agent] [--installed]` | Lists catalog entries, or installed entries with health and on/off state. |
 | `python vault.py add <id> <type> <name> <source> [description]` | Adds an entry to `plugins.txt` and regenerates the list views (`Added <id>.`). |
 | `python vault.py remove <id> [--installed]` | Removes an entry from the catalog; `--installed` also deletes its downloaded folder and registry JSON. |
-| `python vault.py install <id\|all> [--force]` | Downloads/registers entries and runs health checks; `--force` re-downloads an existing install. |
+| `python vault.py install <id\|all> [--force] [--apps]` | Downloads/registers entries and runs health checks: clones get their dependencies prepared, `npx` commands are prefetched into the npm cache, `--force` re-downloads and re-prepares, `--apps` first offers missing companion apps for `winget`. `install all` ends with `Health check: O ok, P pending`. |
 | `python vault.py connect <id\|all>` | Re-runs health checks on installed entries and prints marks (`✅`, `⏸`, `ℹ️`). |
 | `python vault.py new <id> [--type skill\|mcp\|plugin\|agent] [--name ...] [--source ...] [--description ...]` | Scaffolds a new entry from `templates/` into `plugins/downloaded/<id>/` and adds it to the catalog. |
 | `python vault.py backup` | Zips catalogs, instructions, expansions and registry into `backups/unix-vault-<timestamp>.zip` and prints the path. |
@@ -296,7 +337,7 @@ python site_src/build.py
 - `site_src/` - `build.py`, `layout.py`, `landing.py`, `docs.py`, `learn.py`, `curriculum.py`, `content_docs.py`, `content_docs2.py`, `content_faq.py`, and lesson modules `lessons_a.py`...`lessons_j.py` (10 lessons per module).
 - `site/` - generated HTML plus `assets/` (self-hosted OFL fonts, `site.css`, `site.js`, logo SVGs). See `site/README.md` for a quick guide.
 - `figcraft/` - design artifacts created in FigCraft: `unix-vault-website.figcraft` and `unix-vault-card.figcraft` (editable), `unix-vault-homepage.png` and `unix-vault-logo-lockup.svg`.
-- **Simulator caveats:** the browser simulator is a demo only and writes nothing to disk. It uses the real 91-entry catalog and mirrors suggestion scoring, fallback picks and binding expansion rules, but implements only Settings 7-10 and `b` (not Settings 1-6 or 1a-6a), and ignores empty replies.
+- **Simulator caveats:** the browser simulator is a demo only and writes nothing to disk. It uses the real 91-entry catalog and mirrors suggestion scoring, fallback picks, binding expansion rules and the S41 companion-apps prompt (always listing the apps the picked MCPs need, because the browser cannot inspect your machine; simulated `y` writes nothing), but implements only Settings 7-10 and `b` (not Settings 1-6 or 1a-6a), and ignores empty replies.
 - **Course progress:** each lesson has a `Mark done` button. Progress is stored only in your browser's `localStorage` under `unix-vault-course-v1` as `{"version":1,"done":{"1":true}}`; it is not sent anywhere and does not sync between browsers.
 - **Checks:** after a rebuild run `node --check site/assets/js/site.js` and `node --check site/assets/js/catalog-data.js`; the site is plain static HTML, so any static host can serve `site/`.
 
@@ -325,7 +366,7 @@ node --check integration/app/static/js/vault.js
 ```
 
 - `python vault.py validate` - 91 entries, registry and expansion ids consistent.
-- `python integration/app/tests/vault_engine.py` - engine checks (28 checks: catalog, suggest, install, toggle, expansions, capacity, session, catalog edit, state, bootstrap seed).
+- `python integration/app/tests/vault_engine.py` - engine checks (55 checks: catalog, suggest, install, dependency preparation, companion apps, npm prefetch, toggle, expansions, capacity, session, catalog edit, state, bootstrap seed).
 - The API tests (`tests/vault_api.py` in the web app repo) need the web app's dependencies.
 - After editing `plugins.txt` by hand, run `python vault.py sync`; after editing an expansion by hand, run `python vault.py validate`.
 - Keep `plugins.txt` ids kebab-case and unique, and never commit real API keys.

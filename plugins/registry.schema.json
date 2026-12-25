@@ -16,6 +16,9 @@
     "keyEnv": { "type": ["string", "null"] },
     "health": { "enum": ["ok", "waiting", "external", "failed"] },
     "command": { "type": ["string", "null"] },
-    "url": { "type": ["string", "null"] }
+    "url": { "type": ["string", "null"] },
+    "prepared": { "type": "boolean" },
+    "prepManager": { "enum": ["npm", "pnpm", "yarn", "pip", "uv", "cargo", null] },
+    "prepDetail": { "type": "string" }
   }
 }

@@ -25,11 +25,11 @@ The generated pages and `assets/js/catalog-data.js` come from `site_src/` and th
 python site_src/build.py
 ```
 
-Run this after editing `site_src/`, `plugins.txt` or the lessons. Do not hand-edit generated HTML. Hand-written assets live under `site/assets/` (`css/site.css`, `js/site.js`, fonts, logo SVGs). Design artifacts from FigCraft are in `../figcraft/`.
+Run this after editing `site_src/`, `plugins.txt` or the lessons (use `python -X utf8 site_src/build.py` on Windows). Do not hand-edit generated HTML. Hand-written assets live under `site/assets/` (`css/site.css`, `js/site.js`, fonts, logo SVGs). Design artifacts from FigCraft are in `../figcraft/`.
 
 ## Notes
 
-- **Simulator:** demo only - it writes nothing to disk, ignores empty replies, and only implements Settings 7-10 and `b`. It uses the real 91-entry catalog and mirrors the chat protocol's suggestion scoring, fallback picks and binding expansion rules.
+- **Simulator:** demo only - it writes nothing to disk, ignores empty replies, and only implements Settings 7-10 and `b`. It uses the real 91-entry catalog and mirrors the chat protocol's suggestion scoring, fallback picks, binding expansion rules and the S41 companion-apps prompt. Because the browser cannot inspect your machine, S41 always lists the apps and toolchains the picked MCPs need; simulated `y`/`n` install nothing.
 - **Course progress:** stored only in browser `localStorage` under `unix-vault-course-v1` (`{"version":1,"done":{"1":true}}`). Marking lessons done updates the plan, module and sidebar progress bars.
 - **Catalog explorer:** `assets/js/catalog-data.js` is generated from `plugins.txt` by the build script; edit the catalog and rebuild instead of editing that file.
 - **Fonts:** Space Grotesk, Manrope and JetBrains Mono, self-hosted under the SIL Open Font License.

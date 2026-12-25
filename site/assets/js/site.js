@@ -348,6 +348,46 @@
       { name: 'AI Design Studio', ids: ['awesome-design-md', 'impeccable', 'taste-skill', 'web-design-guidelines', 'playwright-mcp'], rules: ['when a design skill is picked, also offer Playwright MCP so the result can be checked in a browser', 'prefer skill-type entries over agents for UI work'] },
       { name: 'Game & 3D Builder', ids: ['blender-mcp', 'roblox-studio', 'unreal-mcp', 'unity-mcp', 'godot-mcp', 'meshy-3d'], rules: ['ask which engine (Roblox, Unity, Unreal, Godot) before installing more than one engine MCP', 'include Meshy 3D only when the user needs new assets, not when editing an existing project'] }
     ];
+    // Companion apps an MCP drives, plus the toolchain a command MCP needs (mirrors vault.py).
+    const APPS = {
+      blender: { name: 'Blender', winget: 'BlenderFoundation.Blender', why: 'drives a running Blender scene' },
+      'roblox-studio': { name: 'Roblox Studio', winget: 'Roblox.RobloxStudio', why: 'edits a live Studio place' },
+      unity: { name: 'Unity Hub', winget: 'Unity.UnityHub', why: 'opens Unity projects the MCP editor bridge connects to' },
+      unreal: { name: 'Epic Games Launcher (Unreal Engine)', winget: 'EpicGames.EpicGamesLauncher', why: 'installs and launches Unreal Engine' },
+      godot: { name: 'Godot', winget: 'GodotEngine.GodotEngine', why: 'edits the running Godot project' },
+      figma: { name: 'Figma', winget: 'Figma.Figma', why: 'runs the Figma desktop app and its local console' },
+      chrome: { name: 'Google Chrome', winget: 'Google.Chrome', why: 'drives a Chrome window' },
+      node: { name: 'Node.js LTS', winget: 'OpenJS.NodeJS.LTS', why: 'runs npx / node MCP servers' },
+      python: { name: 'Python 3.12', winget: 'Python.Python.3.12', why: 'runs uvx / python MCP servers' },
+      uv: { name: 'uv', winget: 'astral-sh.uv', why: 'runs uvx MCP servers' },
+      docker: { name: 'Docker Desktop', winget: 'Docker.DockerDesktop', why: 'runs Docker-based MCP servers' },
+      deno: { name: 'Deno', winget: 'DenoLand.Deno', why: 'runs Deno MCP servers' },
+      bun: { name: 'Bun', winget: 'Oven-sh.Bun', why: 'runs Bun MCP servers' }
+    };
+    const APP_HINTS = {
+      'blender-mcp': ['blender'], 'roblox-studio': ['roblox-studio'], 'unity-mcp': ['unity'],
+      'unreal-mcp': ['unreal'], 'godot-mcp': ['godot'], 'figma-console': ['figma'],
+      'claude-in-chrome': ['chrome'], 'chrome-devtools': ['chrome']
+    };
+    const COMMAND_APPS = { npx: ['node'], node: ['node'], uvx: ['uv'], python: ['python'], python3: ['python'], docker: ['docker'], deno: ['deno'], bun: ['bun'] };
+    function neededApps(sel) {
+      const want = [];
+      sel.forEach((e) => {
+        const ids = (APP_HINTS[e.id] || []).slice();
+        if (e.type === 'mcp') {
+          const first = (e.source || '').split(/\s+/)[0];
+          (COMMAND_APPS[first] || []).forEach((id) => ids.push(id));
+        }
+        ids.forEach((id) => { if (!want.includes(id)) want.push(id); });
+      });
+      return want.map((id) => APPS[id]).filter(Boolean);
+    }
+    function buildS41(apps) {
+      const lines = ['Companion apps for this setup:'];
+      apps.forEach((a) => lines.push(` - ${a.name} · ${a.why} · winget id ${a.winget}`));
+      lines.push('', 'Install them now with winget? (y/n)');
+      return lines.join('\n');
+    }
     const byId = new Map(CATALOG.map((e) => [e.id, e]));
     let mode = 'MAIN';
     let picked = new Set();
@@ -355,6 +395,7 @@
     let description = '';
     let selection = [];
     let installed = [];
+    let pendingApps = [];
     let busy = false;
 
     function stamp() {
@@ -609,8 +650,15 @@
 
       if (mode === 'SELECTED') {
         if (low === '1') {
-          setMode('DONE');
-          await say(buildS07(), ['AUV'], 'Reply normally, or say AUV to reopen…');
+          const apps = neededApps(selection);
+          if (apps.length) {
+            pendingApps = apps;
+            setMode('APPS_PROMPT');
+            await say(buildS41(apps), ['y', 'n'], 'Reply y or n…');
+          } else {
+            setMode('DONE');
+            await say(buildS07(), ['AUV'], 'Reply normally, or say AUV to reopen…');
+          }
         } else if (low === '2') {
           picked = new Set(selection.map((e) => e.id)); view = CATALOG.slice();
           setMode('PICKER');
@@ -624,6 +672,14 @@
         } else {
           await say(buildS06() + '\n\nPick 1-4.', ['1', '2', '3', '4'], 'Pick 1-4…');
         }
+        return;
+      }
+
+      if (mode === 'APPS_PROMPT') {
+        // y or n both continue to the install in the simulator; nothing is executed or written.
+        pendingApps = [];
+        setMode('DONE');
+        await say(buildS07(), ['AUV'], 'Reply normally, or say AUV to reopen…');
         return;
       }
 

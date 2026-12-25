@@ -7,11 +7,13 @@ Downloads/Unix Vault folder, then DATA_DIR/vault. Standard library only.
 
 from __future__ import annotations
 
+import glob
 import json
 import os
 import re
 import shutil
 import subprocess
+import sys
 import urllib.request
 import zipfile
 from dataclasses import asdict, dataclass
@@ -22,6 +24,74 @@ TYPES = ("skill", "mcp", "plugin", "agent")
 KEY_HINTS = ("supabase", "notion", "figma", "firecrawl", "exa", "tavily",
              "apify", "github", "meshy", "context7", "openai", "anthropic")
 COMMAND_PREFIXES = ("npx", "uvx", "node", "python", "python3", "docker", "deno", "bun")
+# Companion desktop apps an MCP entry drives, and the toolchain a command MCP needs.
+# Mirrors vault.py: id, name, winget package id, why, and detection (command or glob).
+APPS = {
+    "blender": {"id": "blender", "name": "Blender", "winget": "BlenderFoundation.Blender",
+                "why": "drives a running Blender scene",
+                "paths": ["%PROGRAMFILES%\\Blender Foundation\\Blender *\\blender.exe"]},
+    "roblox-studio": {"id": "roblox-studio", "name": "Roblox Studio", "winget": "Roblox.RobloxStudio",
+                      "why": "edits a live Studio place",
+                      "paths": ["%LOCALAPPDATA%\\Roblox\\Versions\\*\\RobloxStudioBeta.exe"]},
+    "unity": {"id": "unity", "name": "Unity Hub", "winget": "Unity.UnityHub",
+              "why": "opens Unity projects the MCP editor bridge connects to",
+              "paths": ["%PROGRAMFILES%\\Unity Hub\\Unity Hub.exe"]},
+    "unreal": {"id": "unreal", "name": "Epic Games Launcher (Unreal Engine)",
+               "winget": "EpicGames.EpicGamesLauncher",
+               "why": "installs and launches Unreal Engine",
+               "paths": ["%PROGRAMFILES%\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe"]},
+    "godot": {"id": "godot", "name": "Godot", "winget": "GodotEngine.GodotEngine",
+              "why": "edits the running Godot project",
+              "paths": ["%PROGRAMFILES%\\Godot*\\Godot*.exe", "%LOCALAPPDATA%\\Programs\\Godot*\\Godot*.exe"]},
+    "figma": {"id": "figma", "name": "Figma", "winget": "Figma.Figma",
+              "why": "runs the Figma desktop app and its local console",
+              "paths": ["%LOCALAPPDATA%\\Figma\\Figma.exe"]},
+    "chrome": {"id": "chrome", "name": "Google Chrome", "winget": "Google.Chrome",
+               "why": "drives a Chrome window",
+               "paths": ["%PROGRAMFILES%\\Google\\Chrome\\Application\\chrome.exe",
+                         "%PROGRAMFILES(X86)%\\Google\\Chrome\\Application\\chrome.exe",
+                         "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"]},
+    "node": {"id": "node", "name": "Node.js LTS", "winget": "OpenJS.NodeJS.LTS",
+             "why": "runs npx / node MCP servers",
+             "commands": ["node", "npm"],
+             "paths": ["%PROGRAMFILES%\\nodejs\\node.exe"]},
+    "python": {"id": "python", "name": "Python 3.12", "winget": "Python.Python.3.12",
+               "why": "runs uvx / python MCP servers",
+               "commands": ["python", "python3", "py"],
+               "paths": ["%LOCALAPPDATA%\\Programs\\Python\\Python3*\\python.exe"]},
+    "uv": {"id": "uv", "name": "uv", "winget": "astral-sh.uv",
+           "why": "runs uvx MCP servers",
+           "commands": ["uv", "uvx"],
+           "paths": ["%USERPROFILE%\\.local\\bin\\uv.exe"]},
+    "docker": {"id": "docker", "name": "Docker Desktop", "winget": "Docker.DockerDesktop",
+               "why": "runs Docker-based MCP servers",
+               "commands": ["docker"],
+               "paths": ["%PROGRAMFILES%\\Docker\\Docker\\Docker Desktop.exe"]},
+    "deno": {"id": "deno", "name": "Deno", "winget": "DenoLand.Deno",
+             "why": "runs Deno MCP servers", "commands": ["deno"],
+             "paths": ["%USERPROFILE%\\.deno\\bin\\deno.exe"]},
+    "bun": {"id": "bun", "name": "Bun", "winget": "Oven-sh.Bun",
+            "why": "runs Bun MCP servers", "commands": ["bun"],
+            "paths": ["%USERPROFILE%\\.bun\\bin\\bun.exe"]},
+}
+
+APP_HINTS = {
+    "blender-mcp": ["blender"],
+    "roblox-studio": ["roblox-studio"],
+    "unity-mcp": ["unity"],
+    "unreal-mcp": ["unreal"],
+    "godot-mcp": ["godot"],
+    "figma-console": ["figma"],
+    "claude-in-chrome": ["chrome"],
+    "chrome-devtools": ["chrome"],
+}
+
+COMMAND_APPS = {"npx": ["node"], "node": ["node"], "uvx": ["uv"], "python": ["python"],
+                "python3": ["python"], "docker": ["docker"], "deno": ["deno"], "bun": ["bun"]}
+
+WINGET_ARGS = ["install", "--exact", "--source", "winget", "--accept-package-agreements",
+               "--accept-source-agreements", "--disable-interactivity"]
+
 STOP_WORDS = {"with", "the", "and", "for", "your", "from", "that", "this", "into",
               "using", "use", "can", "will", "would", "should", "need", "needs",
               "want", "like", "just", "more", "some", "any", "all", "are", "was",
@@ -254,6 +324,137 @@ class Vault:
         shutil.rmtree(tmp, ignore_errors=True)
         return True, url
 
+    @staticmethod
+    def _app_installed(app: dict) -> bool:
+        for cmd in app.get("commands", []):
+            if shutil.which(cmd):
+                return True
+        for pattern in app.get("paths", []):
+            if glob.glob(os.path.expandvars(pattern)):
+                return True
+        return False
+
+    def needed_apps(self, entries: list[Entry]) -> list[dict]:
+        """Companion apps/toolchains the picked entries need that are not installed yet."""
+        want: list[str] = []
+        for entry in entries:
+            ids = list(APP_HINTS.get(entry.id, []))
+            if entry.type == "mcp" and self._source_kind(entry.source) == "command":
+                ids += COMMAND_APPS.get(entry.source.split()[0], [])
+            for app_id in ids:
+                if app_id not in want:
+                    want.append(app_id)
+        return [APPS[a] for a in want if not self._app_installed(APPS[a])]
+
+    @staticmethod
+    def _install_app(app: dict) -> tuple[bool, str]:
+        if os.name != "nt":
+            return False, "not Windows - install it from its website"
+        winget = shutil.which("winget")
+        if not winget:
+            return False, "winget not found - install it manually"
+        try:
+            proc = subprocess.run([winget, *WINGET_ARGS, "--id", app["winget"]],
+                                  capture_output=True, text=True, timeout=900)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return False, f"winget error: {exc}"
+        if proc.returncode != 0:
+            return False, f"winget failed ({proc.returncode})"
+        return True, "installed"
+
+    def install_apps(self, apps: list[dict]) -> list[dict]:
+        """Install every listed app in order; a failure never stops the rest."""
+        results = []
+        for app in apps:
+            ok, detail = self._install_app(app)
+            results.append({"id": app["id"], "name": app["name"], "winget": app["winget"],
+                            "ok": ok, "detail": detail})
+        return results
+
+    @staticmethod
+    def _run_prepare(cmd: list[str], cwd: Path, timeout: int = 300) -> tuple[bool, str]:
+        exe = cmd[0] if os.path.isabs(cmd[0]) else shutil.which(cmd[0])
+        if not exe:
+            return False, f"{cmd[0]} not found"
+        env = dict(os.environ)
+        env["CI"] = "1"
+        try:
+            proc = subprocess.run([exe, *cmd[1:]], cwd=str(cwd), capture_output=True,
+                                  text=True, timeout=timeout, env=env)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return False, f"{cmd[0]} error: {exc}"
+        if proc.returncode != 0:
+            lines = [ln.strip() for ln in (proc.stderr or proc.stdout or "").splitlines() if ln.strip()]
+            pick = next((ln for ln in lines if "error" in ln.lower() and "complete log" not in ln.lower()),
+                        lines[0] if lines else "")
+            pick = re.sub(r"^npm (error|ERR!)\s*", "", pick)
+            detail = pick[:90] if pick else f"exit code {proc.returncode}"
+            return False, f"{cmd[0]} failed: {detail}"
+        return True, f"{cmd[0]} ok"
+
+    def _prepare_entry(self, folder: Path, entry: Entry) -> dict:
+        """Install the dependencies of a downloaded repo so it is ready to run."""
+        result = {"prepared": False, "manager": None, "detail": "nothing to prepare"}
+        if not folder.exists() or not any(folder.iterdir()):
+            result["detail"] = "not downloaded"
+            return result
+        if (folder / "package.json").exists():
+            manager, cmd = "npm", ["npm", "install", "--omit=dev", "--no-audit", "--no-fund",
+                                   "--ignore-scripts"]
+            if (folder / "pnpm-lock.yaml").exists() and shutil.which("pnpm"):
+                manager, cmd = "pnpm", ["pnpm", "install", "--prod", "--ignore-scripts"]
+            elif (folder / "yarn.lock").exists() and shutil.which("yarn"):
+                manager, cmd = "yarn", ["yarn", "install", "--production", "--ignore-scripts"]
+            if (folder / "node_modules").exists():
+                result.update(prepared=True, manager=manager, detail="node_modules already present")
+                return result
+            try:
+                json.loads((folder / "package.json").read_text(encoding="utf-8", errors="replace"))
+            except ValueError:
+                result.update(manager=manager, detail="package.json is not valid JSON")
+                return result
+            ok, detail = self._run_prepare(cmd, folder)
+            result.update(prepared=ok, manager=manager, detail=detail)
+            return result
+        has_pyproject = (folder / "pyproject.toml").exists()
+        has_reqs = (folder / "requirements.txt").exists()
+        if has_pyproject or has_reqs:
+            if (folder / ".venv").exists():
+                result.update(prepared=True, manager="uv" if has_pyproject else "pip",
+                              detail=".venv already present")
+                return result
+            if has_pyproject and shutil.which("uv"):
+                ok, detail = self._run_prepare(["uv", "sync"], folder)
+                result.update(prepared=ok, manager="uv", detail=detail)
+                return result
+            if has_reqs:
+                vpy = folder / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
+                ok, detail = self._run_prepare([sys.executable, "-m", "venv", ".venv"], folder, 180)
+                if ok:
+                    ok, detail = self._run_prepare([str(vpy), "-m", "pip", "install",
+                                                    "-r", "requirements.txt"], folder, 600)
+                result.update(prepared=ok, manager="pip", detail=detail)
+                return result
+            result.update(manager="uv", detail="uv not found - install uv first")
+            return result
+        if (folder / "Cargo.toml").exists():
+            result.update(manager="cargo", detail="Rust project - run cargo build --release")
+        return result
+
+    def _prepare_command(self, entry: Entry, folder: Path) -> dict:
+        """Prefetch an npx package into the npm cache so the command MCP is ready to run."""
+        result = {"prepared": False, "manager": None, "detail": "runs on first use"}
+        parts = entry.source.split()
+        if len(parts) > 1 and parts[0] == "npx":
+            spec = parts[1]
+            if not shutil.which("npm"):
+                result.update(manager="npm", detail="npm not found")
+                return result
+            ok, detail = self._run_prepare(["npm", "cache", "add", spec, "--no-audit", "--no-fund"],
+                                           folder, 300)
+            result.update(prepared=ok, manager="npm", detail="npm cache ok" if ok else detail)
+        return result
+
     def health(self, meta: dict) -> str:
         if meta.get("type") != "mcp":
             folder = self.p("downloaded") / meta["id"]
@@ -262,7 +463,9 @@ class Vault:
             return "ok" if self._mcp_handshake(meta["url"]) else "waiting"
         command = meta.get("command") or ""
         exe = command.split()[0] if command else ""
-        return "ok" if exe and shutil.which(exe) else "waiting"
+        if exe:
+            return "ok" if shutil.which(exe) else "waiting"
+        return "external" if self._source_kind(meta.get("source", "")) == "external" else "waiting"
 
     def _mcp_handshake(self, url: str) -> bool:
         """Speak the first MCP message (initialize) instead of just pinging.
@@ -296,23 +499,35 @@ class Vault:
         folder = self.p("downloaded") / entry_id
         if meta and folder.exists() and not force:
             return {"id": entry_id, "name": entry.name, "status": "installed",
-                    "detail": "already installed", "health": meta.get("health", "waiting")}
+                    "detail": "already installed", "health": meta.get("health", "waiting"),
+                    "requiresKey": meta.get("requiresKey", False), "keyEnv": meta.get("keyEnv"),
+                    "prepared": meta.get("prepared", False),
+                    "prepDetail": meta.get("prepDetail", "")}
         kind = self._source_kind(entry.source)
         requires_key, key_env = self._key_info(entry)
         detail = ""
+        prep = {"prepared": False, "manager": None, "detail": "nothing to prepare"}
         if kind == "git":
             ok, detail = self._git_download(entry)
+            if ok:
+                prep = self._prepare_entry(folder, entry)
+            else:
+                folder.mkdir(parents=True, exist_ok=True)
         else:
             folder.mkdir(parents=True, exist_ok=True)
             filename = {"url": "source.txt", "command": "command.txt"}.get(kind, "source.txt")
             (folder / filename).write_text(entry.source + "\n", encoding="utf-8")
             detail = {"url": "remote MCP endpoint registered",
                       "command": "command registered"}.get(kind, "built-in / external")
+            if kind == "command":
+                prep = self._prepare_command(entry, folder)
         meta = {
             "id": entry.id, "type": entry.type, "name": entry.name,
             "source": entry.source, "version": "1", "installedAt": now_iso(),
             "enabled": True, "requiresKey": requires_key, "keyEnv": key_env,
             "health": "waiting", "command": None, "url": None,
+            "prepared": bool(prep.get("prepared")), "prepManager": prep.get("manager"),
+            "prepDetail": prep.get("detail", ""),
         }
         if entry.type == "mcp":
             if kind == "url":
@@ -325,9 +540,16 @@ class Vault:
             meta["health"], "installed")
         return {"id": entry_id, "name": entry.name, "status": status,
                 "detail": detail, "health": meta["health"],
-                "requiresKey": requires_key, "keyEnv": key_env}
+                "requiresKey": requires_key, "keyEnv": key_env,
+                "prepared": bool(prep.get("prepared")),
+                "prepDetail": prep.get("detail", "")}
 
-    def install_many(self, ids: list[str]) -> list[dict]:
+    def install_many(self, ids: list[str], apps: bool = False) -> list[dict]:
+        if apps:
+            entries = [e for e in (self.entry(i) for i in ids[:50]) if e]
+            needed = self.needed_apps(entries)
+            if needed:
+                self.install_apps(needed)
         results = []
         for entry_id in ids[:50]:
             try:

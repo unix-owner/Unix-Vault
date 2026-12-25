@@ -22,8 +22,9 @@
    Reply table of the screen you sent last. Never print two screens at once, never
    answer for the user and never skip steps.
 10. The Selected screen and its `1.) Let's start working!  2.) Add more  3.) Remove some
-    4.) Custom message` loop repeat until the user picks `1`; only then install,
-    register, health-check and save the session (S07 report).
+    4.) Custom message` loop repeat until the user picks `1`; only then check for
+    missing companion apps (S41 if any), install, prepare dependencies, register,
+    health-check and save the session (S07 report).
 11. Keep numbering literal: picker `1.)` is always `✨ AI will suggest`; catalog entries
     run continuously from `2.)`; picked entries show `✅` right before their number.
 12. Invalid menu reply: send the same screen template again, one blank line, and that

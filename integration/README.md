@@ -17,7 +17,7 @@ compile check and a JS syntax check on every push.
 
 | path | role |
 |---|---|
-| `modules/unix_vault.py` | Vault engine: catalog, registry, install, MCP handshake, expansions, sessions, backup |
+| `modules/unix_vault.py` | Vault engine: catalog, registry, install with dependency preparation, companion apps, MCP handshake, expansions, sessions, backup |
 | `routes/vault_api.py` | `/vault` page + JSON API (`/api/vault/*`), admin-gated |
 | `templates/vault.html` | Menu, picker, AI suggest, confirm loop, install, settings |
 | `static/js/vault.js` | Vanilla JS driving the page |
@@ -51,7 +51,8 @@ app.register_blueprint(vault_api.bp)
 | GET | `/api/vault/state` | counts, listing limit, expansions, rules, installed, session |
 | GET | `/api/vault/catalog` | catalog capped at the listing limit |
 | POST | `/api/vault/suggest` | `{description}` -> ranked picks with reasons |
-| POST | `/api/vault/install` | `{ids, description}` -> results, session file, session context |
+| POST | `/api/vault/apps` | `{ids}` -> missing companion apps / toolchains; `{ids, install: true}` installs them with `winget` -> `{needed, results}` |
+| POST | `/api/vault/install` | `{ids, description}` -> results (with `prepared`, `prepDetail`), session file, session context |
 | POST | `/api/vault/health` | re-test every installed MCP |
 | POST | `/api/vault/toggle` | `{id}` enable/disable |
 | POST | `/api/vault/context` | `{ids}` -> composed session context |

@@ -159,7 +159,7 @@ def hero():
       </div>
       <div class="hero-stats reveal" style="--delay:250ms">
         <div class="stat"><span class="stat-value" data-count="91">91</span><span class="stat-label">Curated tools</span></div>
-        <div class="stat"><span class="stat-value" data-count="40">40</span><span class="stat-label">Chat screens</span></div>
+        <div class="stat"><span class="stat-value" data-count="41">41</span><span class="stat-label">Chat screens</span></div>
         <div class="stat"><span class="stat-value" data-count="300">300</span><span class="stat-label">Listing capacity</span></div>
         <div class="stat"><span class="stat-value" data-count="0">0</span><span class="stat-label">Telemetry</span></div>
       </div>
@@ -172,7 +172,7 @@ def hero():
 
 
 def ticker():
-    items = ["MCP servers", "Agent skills", "Plugins", "Agents", "AI Design Studio", "Game &amp; 3D Builder", "40 chat screens", "91 curated tools", "Local-first", "MIT licensed", "Zero telemetry", "Key-safe by design"]
+    items = ["MCP servers", "Agent skills", "Plugins", "Agents", "AI Design Studio", "Game &amp; 3D Builder", "41 chat screens", "91 curated tools", "Local-first", "MIT licensed", "Zero telemetry", "Key-safe by design"]
     group = "".join(f'<span class="ticker-item">{x}</span><span class="ticker-star" aria-hidden="true">✦</span>' for x in items)
     return f'''<div class="ticker" aria-hidden="true">
   <div class="ticker-track">
@@ -197,7 +197,7 @@ def features():
       <article class="b-card b-card--7 b-card--feature reveal">
         <span class="b-card-icon">{svg("chat", 20)}</span>
         <h3>Say AUV. The Vault answers.</h3>
-        <p>No terminal incantations. <code>agent.md</code> defines 40 exact screens, so any AI session that loads it becomes the Vault’s interface: same menu, same spacing, same next question every time. Invalid replies reprint the screen — never a guessed install.</p>
+        <p>No terminal incantations. <code>agent.md</code> defines 41 exact screens, so any AI session that loads it becomes the Vault’s interface: same menu, same spacing, same next question every time. Invalid replies reprint the screen — never a guessed install.</p>
         <div class="mini-chat" aria-hidden="true">
           <div class="u">AUV</div>
           <div class="b"><span class="lead">🧰 Unix Vault activated.</span>
@@ -265,8 +265,8 @@ What are we working with?
 
       <article class="b-card reveal" style="--delay:70ms">
         <span class="b-card-icon">{svg("clock", 20)}</span>
-        <h3>Every install leaves a plan.</h3>
-        <p>Each run writes a Markdown session with the description, ids and checklists. Option 2 resumes the newest one and re-installs what still exists.</p>
+        <h3>Downloaded, prepared, ready to run.</h3>
+        <p>Repos are cloned, their dependencies installed (npm, pnpm, yarn, uv or pip) and <code>npx</code> MCP packages prefetched into the npm cache. Missing companion apps (Blender, Unity Hub, Godot, Figma…) are offered with <code>winget</code>, and every install writes a resumable Markdown session.</p>
         <div class="session-snip" aria-hidden="true">
           <div class="h"># Session 20261224-101500</div>
           <div><span class="k">project:</span> dark portfolio for a 3D artist</div>
@@ -334,7 +334,7 @@ def workflow():
         <span class="step-ghost" aria-hidden="true">04</span>
         <span class="step-no">REMEMBER</span>
         <h3>Keep the plan</h3>
-        <p>Sources land in <code>plugins/downloaded/</code>, registry JSON in <code>plugins/database/</code>, health is checked and a session file is saved for later.</p>
+        <p>Sources land in <code>plugins/downloaded/</code> with their dependencies prepared, missing companion apps are offered via <code>winget</code> at S41, registry JSON goes to <code>plugins/database/</code>, health is checked and a session file is saved.</p>
         <div class="step-code"><span class="tok tok--teal">sessions/…md</span><span class="tok">health ✓</span></div>
       </div>
     </div>
@@ -348,14 +348,14 @@ def simulator():
     <div class="console-copy reveal">
       <span class="eyebrow eyebrow--teal"><span class="dot"></span> Live simulator</span>
       <h2 class="section-title">Drive the real menu.<br>Nothing to install.</h2>
-      <p>This is a faithful, browser-only mirror of the scripted protocol. It boots at <code>AUV</code>, uses a copy of the real 91-entry catalog and runs the actual <code>suggest()</code> rules — tokenising, stop words, fallback picks and expansion bindings.</p>
+      <p>This is a faithful, browser-only mirror of the scripted protocol. It boots at <code>AUV</code>, uses a copy of the real 91-entry catalog and runs the actual <code>suggest()</code> rules — tokenising, stop words, fallback picks and expansion bindings. When a cart includes MCPs that need companion apps, it shows the S41 prompt first — always listing them, because the browser cannot inspect your machine.</p>
       <ul class="console-points">
         <li><span class="tick">{svg("check", 11)}</span><span>Start a project, browse, search, open Settings and try a backup or reset.</span></li>
         <li><span class="tick">{svg("check", 11)}</span><span>Type replies or tap the suggestion chips; numbers toggle picks, <code>s</code> searches, <code>d</code> is done.</span></li>
-        <li><span class="tick">{svg("check", 11)}</span><span>Try <code>1 → 1 →</code> “a dark portfolio site for a 3D artist with Blender renders”.</span></li>
+        <li><span class="tick">{svg("check", 11)}</span><span>Try <code>1 → 1 →</code> “a dark portfolio site for a 3D artist with Blender renders”, then answer the S41 apps prompt with <code>y</code> or <code>n</code>.</span></li>
         <li><span class="tick">{svg("check", 11)}</span><span>Say <code>AUV</code> at any time to jump back to the Main Menu.</span></li>
       </ul>
-      <p class="console-note">Demo only: the installer is simplified and writes nothing to disk. The real Vault is <code>vault.py</code> + <code>agent.md</code> in the repository.</p>
+      <p class="console-note">Demo only: the installer is simplified, simulated app installs list missing apps without detecting them, and nothing is written to disk. The real Vault is <code>vault.py</code> + <code>agent.md</code> in the repository.</p>
     </div>
     <div class="chat-window reveal" style="--delay:100ms">
       <div class="chat-head">
